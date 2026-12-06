@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB" data-duration="5">
+<head>
+<meta charset="utf-8">
+<title>Title card</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Params:
+     eyebrow   one to four words, uppercase, in coral (optional)
+     title     the headline, 12 words at most, from facts.md
+     sub       one supporting sentence, from facts.md (optional)
+     theme     "light" (canvas) or "dark" (ink)
+     wave      true puts the web kit's voice wave under the words (light only)
+     duration  default 5 s */
+  .copy { position: absolute; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); display: grid; align-content: center; gap: 36px; max-width: 1500px; }
+  .copy .display { max-width: 1380px; }
+  .copy .lead { max-width: 1180px; text-wrap: pretty; }
+  html[data-theme="dark"] .copy .display { color: #fff; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; }
+  html[data-size="16x9"] .copy:has(~ .band) { inset: var(--safe-top) var(--safe-x) 300px; }
+  html[data-size="9x16"] .copy { align-content: center; gap: 40px; }
+  html[data-size="9x16"] .band { bottom: 0; height: 420px; }
+  html[data-size="1x1"] .band { height: 220px; }
+  html[data-size="1x1"] .copy:has(~ .band) { inset: var(--safe-top) var(--safe-x) 220px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { compose, esc } from './kit.js'
+  compose({ eyebrow: '', title: 'Every call answered. Every lead called back.', sub: '', theme: 'light', wave: true }, async ({ params, root, stage, voiceWave }) => {
+    stage.innerHTML = `
+      <div class="copy">
+        ${params.eyebrow ? `<p class="eyebrow rise" style="--at:0.3">${esc(params.eyebrow)}</p>` : ''}
+        <h1 class="display rise" style="--at:0.3; --d:${params.eyebrow ? 120 : 0}">${esc(params.title)}</h1>
+        ${params.sub ? `<p class="lead rise" style="--at:0.3; --d:360">${esc(params.sub)}</p>` : ''}
+      </div>
+      ${params.wave && params.theme !== 'dark' ? '<div class="band fade" style="--at:0.8" id="band"></div>' : ''}`
+    const band = document.getElementById('band')
+    if (band) await voiceWave(band)
+    root.dataset.duration = Number(params.duration || 5)
+  })
+</script>
+</body>
+</html>

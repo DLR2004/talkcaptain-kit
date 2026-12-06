@@ -1,0 +1,36 @@
+{
+  "name": "talkcaptain-product-ui-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TalkCaptain's product UI kit: the screens inside the product and its conversation widgets. kit/ and docs/ are the copy-in source; app/ is the playground.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-brand.mjs",
+    "postinstall": "node scripts/sync-brand.mjs",
+    "predev": "node scripts/sync-brand.mjs",
+    "dev": "next dev --port 3320",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "build": "next build",
+    "start": "next start --port 3321",
+    "pretypecheck": "node scripts/sync-brand.mjs",
+    "typecheck": "tsc --noEmit",
+    "screens": "node scripts/screens.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB" data-duration="12">
+<head>
+<meta charset="utf-8">
+<title>Transcript reveal</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="parts/transcript.css">
+<style>
+  /* A call transcript, turn by turn, with the voice wave under whoever is speaking. Params:
+     kind      "example" (a scripted call voiced by AI) or "real" (a recorded AI-to-AI call): picks
+               the badge and the disclosure, which come word for word from facts.md section 8.
+               A sample call is never shown without them, and never as a customer's call.
+     agent     the agent's name (Jack, Amy or Zoe); Jack is drawn by the Captain
+     tag       a badge after the name, "AI agent" by default
+     context   one line about the call, as the call page gives it (optional)
+     lines     [{ "speaker": "agent" | "caller", "text": "…" }], copied from a published sample
+               call on talkcaptain.com/calls, word for word. Name no caller: they're "Caller".
+     source    where the lines come from (for the person checking; not shown)
+     pace      seconds a word stays on screen (default 0.26); turns last 1.6 to 8 s
+     duration  default: the last turn plus 1.8 s */
+  .card { left: 50%; top: var(--safe-top); bottom: var(--safe-bottom); width: 1360px; translate: -50% 0; }
+  html[data-size="9x16"] .card { width: auto; left: var(--safe-x); right: var(--safe-x); translate: none; }
+  html[data-size="1x1"] .card { width: auto; left: var(--safe-x); right: var(--safe-x); translate: none; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="card" id="card"></div></div>
+<script type="module">
+  import { compose } from './kit.js'
+  import { transcript } from './parts/transcript.js'
+  compose({ kind: 'example', agent: 'Jack', tag: 'AI agent', context: '', lines: [] }, async (kit) => {
+    const { end } = await transcript(document.getElementById('card'), kit.params, kit, { at: 0.2 })
+    kit.root.dataset.duration = Number(kit.params.duration || (end + 1.8).toFixed(2))
+  })
+</script>
+</body>
+</html>

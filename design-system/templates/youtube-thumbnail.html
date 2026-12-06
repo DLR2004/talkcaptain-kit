@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TalkCaptain YouTube thumbnail (1280 × 720)</title>
+<!--
+  A YouTube thumbnail: few words, set big, and the Captain. 1280 × 720 (YouTube's size, 16:9).
+  YouTube puts the video's length over the bottom-right corner, so nothing that matters sits there.
+  Edit the words below, then render from the kit's root:
+    sh tools/still.sh design-system/templates/youtube-thumbnail.html design-system/templates/previews/youtube-thumbnail.png 1280 720
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   Every line comes from design-system/brand/facts.md, word for word. Never invent a claim.
+   Keep the headline to about 45 characters: it must read at the size of a phone thumbnail.
+   Wrap one phrase in *stars* to set it in coral (one per thumbnail, or none).
+   captain: one of the 12 expressions in design-system/captain/expressions/. */
+const WORDS = {
+  headline: "Every call answered. Every lead *called back*.",
+  captain: "talking",
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  html, body { margin: 0 }
+  body {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--tc-color-canvas); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); -webkit-font-smoothing: antialiased;
+  }
+  .logo { position: absolute; left: 72px; top: 64px; height: 42px; display: block }
+  h1 {
+    position: absolute; left: 72px; top: 166px; width: 640px; margin: 0;
+    font-weight: 500; font-size: 108px; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance;
+  }
+  .hl { color: var(--tc-color-coral) }
+  .stage {
+    position: absolute; right: 56px; top: 56px; bottom: 56px; width: 452px;
+    border-radius: var(--tc-radius-band); background: var(--tc-color-coral-soft); overflow: hidden;
+  }
+  .captain { position: absolute; left: 50%; top: 62px; width: 360px; transform: translateX(-50%); display: block }
+  .bars { position: absolute; left: 44px; right: 44px; bottom: 48px; height: 84px; display: flex; align-items: center; gap: 8px }
+  .bars span { flex: 1; border-radius: 100px; background: var(--tc-color-wave) }
+  .bars span:first-child { background: var(--tc-color-coral) }
+</style>
+</head>
+<body>
+  <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+  <h1 data-w="headline"></h1>
+  <div class="stage" aria-hidden="true">
+    <div class="bars" data-bars="26"></div>
+    <img class="captain" data-captain alt="">
+  </div>
+<script>
+  // Fill the words (one *phrase* in coral), the Captain and the voice bars.
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const fmt = (s) => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = WORDS[el.dataset.w];
+    if (v == null || v === "") el.remove(); else el.innerHTML = fmt(v);
+  });
+  document.querySelectorAll("[data-captain]").forEach((img) => { img.src = `../captain/expressions/captain-${WORDS.captain || "smile"}.svg`; });
+  document.querySelectorAll("[data-bars]").forEach((row) => {
+    const n = Number(row.dataset.bars);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const h = i === 0 ? 34 : Math.round(18 + 70 * Math.sin(Math.PI * t) ** 0.9 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7))));
+      const bar = document.createElement("span");
+      bar.style.height = h + "%";
+      row.append(bar);
+    }
+  });
+</script>
+</body>
+</html>

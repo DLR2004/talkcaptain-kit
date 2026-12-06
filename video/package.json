@@ -1,0 +1,17 @@
+{
+  "name": "talkcaptain-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TalkCaptain video: HTML compositions rendered frame by frame in Chrome and encoded to MP4 with ffmpeg.",
+  "scripts": {
+    "render": "node render.mjs",
+    "preview": "node render.mjs --preview"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

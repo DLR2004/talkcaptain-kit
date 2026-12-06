@@ -1,0 +1,4 @@
+TalkCaptain web kit
+Made 2026-10-03 from the website at b709f85 (site/components/ui/character, site/public/characters)
+and brand/system/source/webkit/. The animated logos come from brand/system/source/motion.mjs via web.mjs.
+Guide: brand/system/ANIMATIONS.md

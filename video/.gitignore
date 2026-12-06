@@ -1,0 +1,5 @@
+node_modules/
+.frames/
+.tmp/
+# ProRes overlays (--alpha) are large: render them when an editor needs them
+renders/*-alpha.mov

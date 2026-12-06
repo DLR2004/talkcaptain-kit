@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1024 484" width="1024" height="484" role="img" aria-labelledby="cf-title cf-desc" font-family="Satoshi, ui-sans-serif, system-ui, sans-serif">
+  <title id="cf-title">An inbound call: answered and booked, or handed to your team</title>
+  <desc id="cf-desc">A caller rings and the agent answers, saying it's an AI. For a question or a booking it answers from your knowledge, books into your calendar and, when the call ends, sends a summary, updates the CRM and alerts the right person; that path is highlighted. If the caller asks for a person, or the answer isn't there, the agent transfers the call where your phone system allows a live transfer. If the transfer fails, nobody picks up or it's out of hours, the agent takes the caller's details, books a callback and your team gets the details.</desc>
+  <!-- TalkCaptain diagram style (documentation/diagrams.md): rounded boxes with 1 px #E3DFD6 borders on
+       white, pills for where a call starts and ends, ink text in Satoshi, grey #8A8F97 arrows, and coral
+       #F04E23 for the one highlighted path. Every statement comes from design-system/brand/facts.md. -->
+  <style>
+    @import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap");
+    .cf-box { fill: #FFFFFF; stroke: #E3DFD6; stroke-width: 1; }
+    .cf-end { fill: #F6F4EF; stroke: #E3DFD6; stroke-width: 1; }
+    .cf-t { font-size: 16px; font-weight: 500; fill: #121417; letter-spacing: -0.01em; }
+    .cf-sub { font-size: 13.5px; font-weight: 400; fill: #4A4F57; }
+    .cf-edge { fill: none; stroke: #8A8F97; stroke-width: 1.25; stroke-linecap: round; }
+    .cf-hot { fill: none; stroke: #F04E23; stroke-width: 2; stroke-linecap: round; }
+    .cf-label { font-size: 13.5px; font-weight: 400; fill: #4A4F57; }
+  </style>
+  <defs>
+    <marker id="cf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#8A8F97" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="cf-arrow-hot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#F04E23" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Edges first, so the boxes sit on top -->
+  <g>
+    <path class="cf-hot" d="M205 58 H261" marker-end="url(#cf-arrow-hot)"/>
+    <path class="cf-hot" d="M470 58 H526" marker-end="url(#cf-arrow-hot)"/>
+    <path class="cf-hot" d="M735 58 H791" marker-end="url(#cf-arrow-hot)"/>
+    <path class="cf-hot" d="M897.5 96 V196" marker-end="url(#cf-arrow-hot)"/>
+    <path class="cf-edge" d="M367.5 96 V196" marker-end="url(#cf-arrow)"/>
+    <path class="cf-edge" d="M470 248 H526" marker-end="url(#cf-arrow)"/>
+    <path class="cf-edge" d="M367.5 296 V376" marker-end="url(#cf-arrow)"/>
+    <path class="cf-edge" d="M470 418 H526" marker-end="url(#cf-arrow)"/>
+  </g>
+
+  <!-- Edge labels: verbs and conditions, beside their line -->
+  <text class="cf-label" x="380" y="141">asks for a person, or</text>
+  <text class="cf-label" x="380" y="159">the answer isn't there</text>
+  <text class="cf-label" x="380" y="331">the transfer fails, nobody</text>
+  <text class="cf-label" x="380" y="349">picks up, or it's out of hours</text>
+  <text class="cf-label" x="885" y="150" text-anchor="end">when the call ends</text>
+
+  <!-- Row 1: the highlighted path -->
+  <rect class="cf-end" x="0" y="20" width="205" height="76" rx="38"/>
+  <text class="cf-t" text-anchor="middle" x="102.5" y="53">A caller rings</text>
+  <text class="cf-t" text-anchor="middle" x="102.5" y="74">your number</text>
+
+  <rect class="cf-box" x="265" y="20" width="205" height="76" rx="14"/>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="53">The agent answers</text>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="74">and says it's an AI</text>
+
+  <rect class="cf-box" x="530" y="20" width="205" height="76" rx="14"/>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="53">Answers questions</text>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="74">from your knowledge</text>
+
+  <rect class="cf-box" x="795" y="20" width="205" height="76" rx="14"/>
+  <text class="cf-t" text-anchor="middle" x="897.5" y="53">Books straight into</text>
+  <text class="cf-t" text-anchor="middle" x="897.5" y="74">your calendar</text>
+
+  <!-- Row 2 -->
+  <rect class="cf-box" x="265" y="200" width="205" height="96" rx="14"/>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="226">Live transfer to</text>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="247">the right person</text>
+  <text class="cf-sub" text-anchor="middle" x="367.5" y="268">where your phone</text>
+  <text class="cf-sub" text-anchor="middle" x="367.5" y="285">system allows it</text>
+
+  <rect class="cf-end" x="530" y="210" width="205" height="76" rx="38"/>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="243">Your colleague</text>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="264">takes the call</text>
+
+  <rect class="cf-end" x="795" y="200" width="205" height="96" rx="38"/>
+  <text class="cf-t" text-anchor="middle" x="897.5" y="232">A summary, the CRM</text>
+  <text class="cf-t" text-anchor="middle" x="897.5" y="253">updated and an alert</text>
+  <text class="cf-t" text-anchor="middle" x="897.5" y="274">to the right person</text>
+
+  <!-- Row 3 -->
+  <rect class="cf-box" x="265" y="380" width="205" height="76" rx="14"/>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="413">Takes their details</text>
+  <text class="cf-t" text-anchor="middle" x="367.5" y="434">and books a callback</text>
+
+  <rect class="cf-end" x="530" y="380" width="205" height="76" rx="38"/>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="413">Your team gets</text>
+  <text class="cf-t" text-anchor="middle" x="632.5" y="434">the caller's details</text>
+
+  <!-- Legend -->
+  <path class="cf-hot" d="M0 396 H30"/>
+  <text class="cf-label" x="42" y="401">Answered and booked</text>
+  <path class="cf-edge" d="M0 426 H30"/>
+  <text class="cf-label" x="42" y="431">Handed to your team</text>
+</svg>

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../kit/tokens.css";
+/* The brand's web kit: the live Captain and crew, and the voice wave (copied by scripts/sync-brand.mjs) */
+@import "../vendor/web-kit/character/character.css";
+@import "../vendor/web-kit/wave/voice-wave.css";

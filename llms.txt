@@ -1,0 +1,108 @@
+# TalkCaptain kit
+
+> TalkCaptain's brand, writing system, documentation system, product UI kit, characters and video system, for people and AI agents. Read AGENTS.md first (the rules), then CONTEXT.md (where to go), and load only the files it names. Every claim must come from design-system/brand/facts.md, word for word.
+
+Repository: https://github.com/DLR2004/talkcaptain-kit
+Knowledge bundle (six files for chat assistants): https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/bundle/
+
+## Start here
+
+- [TalkCaptain kit: instructions for agents](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/AGENTS.md)
+- [Changelog](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/CHANGELOG.md)
+- [CLAUDE.md](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/CLAUDE.md)
+- [Where to go](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/CONTEXT.md)
+- [Licence](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/LICENSE.md)
+- [TalkCaptain kit](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/README.md)
+- [TalkCaptain kit](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/SKILL.md)
+
+## Brand and design system
+
+- [TalkCaptain design system](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/README.md)
+- [TalkCaptain brand guidelines](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/brand/brand-guidelines.md)
+- [Facts we can state](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/brand/facts.md)
+- [Voice and copy](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/brand/voice-and-copy.md)
+- [The Captain](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/captain/README.md)
+- [Colour](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/color/color.md)
+- [Components](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/components/components.md)
+- [Conversation components](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/components/conversation-components.md)
+- [TalkCaptain documents (A4 and PDF)](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/documents/README.md)
+- [Icons and imagery](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/icons-and-imagery/icons-and-imagery.md)
+- [Layout, spacing and shape](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/layout/layout.md)
+- [Logo](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/logo/README.md)
+- [Motion files](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/motion/README.md)
+- [Motion](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/motion/motion.md)
+- [Social files](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/social/README.md)
+- [Templates](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/templates/README.md)
+- [Tokens](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/tokens/README.md)
+- [Typography](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/typography/typography.md)
+- [Web kit: the brand's live animations](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/design-system/web-kit/README.md)
+
+## Writing
+
+- [Writing](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/CONTEXT.md)
+- [Agent conversations](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/agent-conversations.md)
+- [Articles](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/articles.md)
+- [Client stories](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/case-studies.md)
+- [Email](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/email.md)
+- [LinkedIn](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/linkedin.md)
+- [Product copy](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/product-copy.md)
+- [Video scripts](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/video-scripts.md)
+- [Website pages](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/website-pages.md)
+- [X](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/channels/x.md)
+- [Before and after](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/examples.md)
+- [Mechanics](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/mechanics.md)
+- [No slop](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/no-slop.md)
+- [Review](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/writing/review.md)
+
+## Documentation
+
+- [Documentation](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/CONTEXT.md)
+- [Diagrams](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/diagrams.md)
+- [Document types](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/doc-types.md)
+- [Formats](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/formats.md)
+- [Documentation principles](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/principles.md)
+- [[NEEDED: agent name], [NEEDED: role] for [NEEDED: business name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/agent-spec.md)
+- [Test plan: [NEEDED: agent name] for [NEEDED: business name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/agent-test-plan.md)
+- [Call flow: [NEEDED: the job]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/call-flow.md)
+- [[NEEDED: the headline from facts.md]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/case-study.md)
+- [[NEEDED: the decision, as a statement]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/decision-record.md)
+- [Go-live checklist: [NEEDED: agent name] for [NEEDED: business name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/go-live-checklist.md)
+- [Handover: [NEEDED: agent name] for [NEEDED: business name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/handover.md)
+- [[NEEDED: a verb and the task, or the question]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/help-article.md)
+- [[NEEDED: meeting], [NEEDED: date]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/meeting-notes.md)
+- [[NEEDED: the agent] for [NEEDED: business name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/proposal.md)
+- [[NEEDED: name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/readme.md)
+- [What changed in [NEEDED: agent name]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/release-notes.md)
+- [[NEEDED: the procedure]](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/runbook.md)
+- [Working with your AI agent](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/documentation/templates/user-guide.md)
+
+## Product UI
+
+- [Changelog](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/product-ui-kit/CHANGELOG.md)
+- [TalkCaptain product UI kit](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/product-ui-kit/README.md)
+- [Parts: props and use](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/product-ui-kit/parts.md)
+
+## Video
+
+- [Video](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/video/CONTEXT.md)
+- [TalkCaptain video](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/video/README.md)
+- [Motion for video](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/video/motion-for-video.md)
+
+## Workspaces
+
+- [Workspaces](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/CONTEXT.md)
+- [Conversation](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/conversation/CONTEXT.md)
+- [Demo](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/demo/CONTEXT.md)
+- [Design](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/design/CONTEXT.md)
+- [Document](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/document/CONTEXT.md)
+- [Video](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/video/CONTEXT.md)
+- [Write](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/workspaces/write/CONTEXT.md)
+
+## Agents
+
+- [Agents](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/CONTEXT.md)
+- [Instructions for a chat assistant](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/instructions.md)
+- [Recipes](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/recipes.md)
+- [ChatGPT](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/setup-chatgpt.md)
+- [Claude](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/setup-claude.md)
+- [Codex, Cursor, Copilot, Gemini and others](https://raw.githubusercontent.com/DLR2004/talkcaptain-kit/main/agents/setup-other-agents.md)

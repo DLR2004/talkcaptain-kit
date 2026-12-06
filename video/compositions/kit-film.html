@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB" data-duration="39">
+<head>
+<meta charset="utf-8">
+<title>The TalkCaptain kit</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="parts/transcript.css">
+<style>
+  /* The kit film: six scenes, one idea each, about 39 s, no sound. 16:9, 9:16 and 1:1 from one page.
+     1 the logo (the reveal, then E2)   2 colour and type   3 the Captain's expressions
+     4 a sample call, with its disclosure   5 the agent cast   6 the end card, on ink
+     Every sentence on screen is quoted from facts.md, through params/kit-film.json; the rest are
+     the kit's own labels (colour names, hex values, the typeface, expression and agent names).
+     Scene times are worked out in the script below and set as --at and --out on each scene. */
+
+  /* 1. The logo */
+  .s-logo { display: grid; place-content: center; justify-items: center; gap: 64px; text-align: center; }
+  .s-logo .mark { width: 1060px; }
+  .s-logo .lead { color: var(--ink-soft); }
+  html[data-size="9x16"] .s-logo .mark { width: 880px; }
+  html[data-size="9x16"] .s-logo .lead { max-width: 760px; }
+  html[data-size="1x1"] .s-logo .mark { width: 820px; }
+
+  /* 2. Colour and type */
+  .s-brand { display: grid; grid-template-rows: auto auto; align-content: center; gap: 64px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .sw { border-radius: var(--r-tile); overflow: hidden; background: var(--white); box-shadow: 0 0 0 var(--stroke) var(--line); }
+  .sw .chip { height: 250px; }
+  .sw .meta { display: grid; gap: 6px; padding: 22px 26px 24px; border-top: var(--stroke) solid var(--line); }
+  .sw .n { font-size: 32px; line-height: 1.1; font-weight: 500; }
+  .sw .hex { font-size: 26px; line-height: 1.2; color: var(--ink-soft); }
+  .type { display: flex; align-items: center; gap: 56px; }
+  .type .aa { font-size: 220px; line-height: 0.8; letter-spacing: -0.04em; font-weight: 500; }
+  .type .name { font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+  .type .weights { margin-top: 14px; display: flex; gap: 14px; }
+  html[data-size="9x16"] .swatches { grid-template-columns: 1fr 1fr; gap: 24px; }
+  html[data-size="9x16"] .sw .chip { height: 230px; }
+  html[data-size="9x16"] .type .aa { font-size: 200px; }
+  html[data-size="9x16"] .type { gap: 40px; }
+  html[data-size="1x1"] .swatches { grid-template-columns: 1fr 1fr; gap: 20px; }
+  html[data-size="1x1"] .sw .chip { height: 120px; }
+  html[data-size="1x1"] .sw .meta { padding: 14px 20px 16px; }
+  html[data-size="1x1"] .type .aa { font-size: 150px; }
+  html[data-size="1x1"] .s-brand { gap: 44px; }
+
+  /* 3. The Captain's expressions */
+  .s-captain { display: grid; align-content: center; gap: 56px; }
+  .faces { display: grid; grid-template-columns: repeat(3, 280px); gap: 34px 96px; }
+  .s-captain { justify-content: center; }
+  .face { display: grid; gap: 14px; justify-items: center; }
+  .face .frame { position: relative; width: 100%; aspect-ratio: 855 / 980; }
+  .face .frame img { position: absolute; }
+  .face .n { font-size: 28px; line-height: 1; color: var(--ink-soft); font-weight: 500; }
+  html[data-size="9x16"] .faces { grid-template-columns: repeat(2, 290px); gap: 36px 96px; }
+  html[data-size="1x1"] .faces { grid-template-columns: repeat(3, 230px); gap: 24px 48px; }
+
+  /* 4. A sample call */
+  .s-call .card { position: absolute; left: 50%; top: 0; bottom: 0; width: 1360px; translate: -50% 0; }
+  html[data-size="9x16"] .s-call .card, html[data-size="1x1"] .s-call .card { width: auto; left: 0; right: 0; translate: none; }
+  html[data-size="9x16"] .s-call .card { top: 50%; bottom: auto; height: 1120px; translate: 0 -50%; }
+
+  /* 5. The cast */
+  .s-cast { display: grid; align-content: center; gap: 56px; }
+  .s-cast .title { max-width: 1400px; }
+  .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .member { display: grid; justify-items: center; align-content: start; gap: 18px; padding: 40px 36px 40px; text-align: center;
+    background: var(--white); border-radius: var(--r-band); box-shadow: 0 0 0 var(--stroke) var(--line); }
+  .member .who { width: 230px; }
+  .member .n { margin-top: 6px; font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; }
+  .member .r { font-size: 22px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); }
+  .member .l { margin-top: 6px; font-size: 30px; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
+  html[data-size="9x16"] .cast { grid-template-columns: 1fr; gap: 24px; }
+  html[data-size="9x16"] .member { grid-template-columns: 200px 1fr; grid-template-rows: auto auto 1fr; justify-items: start; text-align: left; gap: 10px 36px; padding: 32px 36px; }
+  html[data-size="9x16"] .member .who { width: 200px; grid-row: 1 / 4; align-self: center; }
+  html[data-size="9x16"] .member .n { margin-top: 0; }
+  html[data-size="1x1"] .cast { gap: 18px; }
+  html[data-size="1x1"] .member { padding: 28px 20px; gap: 12px; }
+  html[data-size="1x1"] .member .who { width: 150px; }
+  html[data-size="1x1"] .member .n { font-size: 36px; }
+  html[data-size="1x1"] .member .r { font-size: 22px; letter-spacing: 0.04em; }
+  html[data-size="1x1"] .member .l { font-size: 24px; }
+
+  /* 6. The end card, on ink */
+  .s-end-bg { position: absolute; inset: 0; background: var(--ink); }
+  .s-end { display: grid; place-content: center; justify-items: center; text-align: center; }
+  .s-end .mark { width: 860px; }
+  .s-end .line { margin: 84px 0 0; max-width: 1240px; font-size: 52px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: #fff; text-wrap: balance; }
+  .s-end .url { margin: 28px 0 0; font-size: 40px; font-weight: 500; color: rgb(255 255 255 / 0.7); }
+  html[data-size="9x16"] .s-end .mark { width: 820px; }
+  html[data-size="9x16"] .s-end .line { max-width: 860px; }
+  html[data-size="1x1"] .s-end .mark { width: 760px; }
+  html[data-size="1x1"] .s-end .line { font-size: 44px; margin-top: 64px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { compose, esc, FILES } from './kit.js'
+  import { transcript } from './parts/transcript.js'
+
+  // The film's words. Each sentence is quoted from facts.md; params/kit-film.json holds the same
+  // values so the words can be checked (tools/check-copy.mjs) and changed without touching this file.
+  const WORDS = {
+    category: 'AI voice & chat agents for growing teams',
+    cast: 'One team of AI agents for every first conversation.',
+    agents: [
+      { name: 'Amy', who: 'amy', role: 'Receptionist', line: 'Answers every call, handles questions and books appointments.' },
+      { name: 'Jack', who: 'captain', role: 'Sales qualifier', line: 'Calls new leads back in seconds, qualifies them and books the meeting.' },
+      { name: 'Zoe', who: 'zoe', role: 'Customer support', line: 'Resolves routine questions, tracks orders and hands tricky cases to a person.' },
+    ],
+    call: {
+      kind: 'example',
+      agent: 'Jack',
+      tag: 'AI agent',
+      context: 'Home improvement · Outbound lead callback · free measure booked',
+      pace: 0.2,
+      lines: [
+        { speaker: 'caller', text: 'Hang on. Wait a second. Am I talking to a robot?' },
+        { speaker: 'agent', text: "Good ear. I'm an AI assistant, yes, and a quick one. I handle the first chat, so a real designer turns up knowing exactly what you want. Happy to carry on?" },
+        { speaker: 'caller', text: "Well, at least you're honest. Go on, then." },
+      ],
+    },
+    end: { line: 'Every call answered. Every lead called back.', url: 'talkcaptain.com' },
+  }
+  const SWATCHES = [
+    ['Coral', '#F04E23'], ['Ink', '#121417'], ['Canvas', '#F6F4EF'], ['White', '#FFFFFF'],
+  ]
+  const FACES = [['smile', 'smile'], ['hello', 'hello'], ['talking', 'talking'], ['listening', 'listening'], ['thinking', 'thinking'], ['got-it', 'got it']]
+  const FACE_FRAME = [70, -60, 855, 980] // one frame around every expression's viewBox, so the bodies line up
+
+  compose(WORDS, async (kit) => {
+    const { params: W, root, stage, logo, cast } = kit
+    const scene = (cls, at, out, html = '') => {
+      stage.insertAdjacentHTML('beforeend', `<section class="scene timed ${cls}" style="--at:${at}; --out:${out}">${html}</section>`)
+      return stage.lastElementChild
+    }
+
+    // 1. The logo: the reveal builds the name, then E2 takes over on the same resting frame
+    const s1 = { at: 0, swap: 1.95 }
+    s1.out = +(s1.swap + 4.5 + 0.45).toFixed(2) // E2 is back at rest 4.5 s into its loop; the fade starts after
+    const sc1 = scene('s-logo', s1.at, s1.out, `<div class="mark" id="mark"></div><p class="lead rise" style="--at:1.5">${esc(W.category)}</p>`)
+    const mark = sc1.querySelector('#mark')
+    const reveal = await logo(mark, { motion: 'reveal', at: 0.3 })
+    const e2 = await logo(mark, { motion: 'e2', at: s1.swap })
+    reveal.style.animation = `hide 1ms linear ${s1.swap}s both`
+    e2.style.animation = `show 1ms linear ${s1.swap}s both`
+    document.head.insertAdjacentHTML('beforeend', '<style>@keyframes hide{to{visibility:hidden}}@keyframes show{from{visibility:hidden}to{visibility:visible}}</style>')
+
+    // 2. Colour and type
+    const s2 = { at: s1.out, out: +(s1.out + 4.7).toFixed(2) }
+    scene('s-brand', s2.at, s2.out, `
+      <div class="swatches">${SWATCHES.map(([n, hex], i) => `
+        <div class="sw rise" style="--at:${s2.at + 0.25}; --d:${i * 90}">
+          <div class="chip" style="background:${hex}"></div>
+          <div class="meta"><span class="n">${n}</span><span class="hex">${hex}</span></div>
+        </div>`).join('')}</div>
+      <div class="type">
+        <div class="aa settle" style="--at:${s2.at + 0.7}">Aa</div>
+        <div class="fade" style="--at:${s2.at + 0.95}">
+          <div class="name">Satoshi</div>
+          <div class="weights"><span class="badge">Medium 500</span><span class="badge" style="font-weight:400">Regular 400</span></div>
+        </div>
+      </div>`)
+
+    // 3. The Captain's expressions, each from its own file, on one baseline
+    const s3 = { at: s2.out, out: +(s2.out + 4.6).toFixed(2) }
+    const boxes = await Promise.all(FACES.map(async ([f]) => {
+      const src = await (await fetch(FILES.expression(f))).text()
+      return src.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number)
+    }))
+    const [fx, fy, fw, fh] = FACE_FRAME
+    const pc = (v, of) => `${((v / of) * 100).toFixed(3)}%`
+    scene('s-captain', s3.at, s3.out, `
+      <p class="eyebrow fade" style="--at:${s3.at + 0.2}">The Captain</p>
+      <div class="faces">${FACES.map(([f, label], i) => {
+        const [x, y, w, h] = boxes[i]
+        return `<div class="face rise" style="--at:${s3.at + 0.3}; --d:${i * 90}">
+          <div class="frame"><img src="${FILES.expression(f)}" alt="" style="left:${pc(x - fx, fw)}; top:${pc(y - fy, fh)}; width:${pc(w, fw)}; height:${pc(h, fh)}"></div>
+          <span class="n">${label}</span>
+        </div>`
+      }).join('')}</div>`)
+
+    // 4. A sample call, with its disclosure for the whole scene
+    const s4at = s3.out
+    const sc4 = scene('s-call', s4at, 999, '<div class="card" id="call"></div>')
+    const { end } = await transcript(sc4.querySelector('#call'), W.call, kit, { at: s4at + 0.1 })
+    const s4out = +(end + 1.1).toFixed(2)
+    sc4.style.setProperty('--out', s4out)
+
+    // 5. The cast, at rest, in the site's order: Amy, Jack, Zoe
+    const s5 = { at: s4out, out: +(s4out + 5).toFixed(2) }
+    const sc5 = scene('s-cast', s5.at, s5.out, `
+      <h2 class="title rise" style="--at:${s5.at + 0.2}">${esc(W.cast)}</h2>
+      <div class="cast">${W.agents.map((a, i) => `
+        <div class="member rise" style="--at:${s5.at + 0.45}; --d:${i * 110}">
+          <div class="who" data-who="${a.who}"></div>
+          <div class="n">${esc(a.name)}</div>
+          <div class="r">${esc(a.role)}</div>
+          <p class="l" style="margin:0">${esc(a.line)}</p>
+        </div>`).join('')}</div>`)
+    for (const el of sc5.querySelectorAll('[data-who]')) await cast(el, el.dataset.who)
+
+    // 6. The end card, on ink: the white logo, the headline, the address
+    const s6 = { at: s5.out }
+    const total = +(s6.at + 4.0).toFixed(2)
+    stage.insertAdjacentHTML('beforeend', `<div class="s-end-bg fade" style="--at:${s6.at - 0.4}"></div>`)
+    const sc6 = scene('s-end', s6.at, 999, `<div class="mark" id="endmark"></div>
+      <p class="line rise" style="--at:${s6.at + 0.6}">${esc(W.end.line)}</p>
+      <p class="url rise" style="--at:${s6.at + 0.6}; --d:120">${esc(W.end.url)}</p>`)
+    const endLogo = await logo(sc6.querySelector('#endmark'), { motion: 'still', on: 'dark' })
+    endLogo.classList.add('fade')
+    endLogo.style.setProperty('--at', s6.at + 0.1)
+
+    root.dataset.duration = total
+  })
+</script>
+</body>
+</html>

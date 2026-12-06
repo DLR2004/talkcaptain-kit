@@ -1,0 +1,175 @@
+/* TalkCaptain on video. The brand's tokens (design-system/tokens/tokens.css) at 1080p, Satoshi from
+   the Fontshare API, type sizes and safe areas per frame size, and the motion vocabulary every
+   composition uses. The renderer steps time itself, so only CSS animations, the brand's own files
+   and onFrame() hooks in kit.js move things: no timers, no requestAnimationFrame loops.
+
+   Timing is set per element with three variables, in seconds:
+     --at   when the element's scene starts
+     --d    a stagger inside the scene, in milliseconds
+     --out  when the scene ends (it leaves over the 400 ms before)
+   Rules and reasons: ../motion-for-video.md */
+
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
+@import url("../../design-system/tokens/tokens.css");
+
+:root {
+  /* Colour: the tokens, plus the site's line strong (design-system/color/color.md) */
+  --coral: var(--tc-color-coral);
+  --coral-soft: var(--tc-color-coral-soft);
+  --ink: var(--tc-color-ink);
+  --ink-soft: var(--tc-color-ink-soft);
+  --ink-faint: var(--tc-color-ink-faint);
+  --canvas: var(--tc-color-canvas);
+  --white: var(--tc-color-surface);
+  --muted: var(--tc-color-surface-muted);
+  --line: var(--tc-color-line);
+  --line-strong: #D6D0C4;
+  --wave: var(--tc-color-wave);
+  --ease: var(--tc-ease-standard);
+
+  /* Shape at 1080p. Type here is about twice the web size, so lines double and radii grow by half:
+     cards 24 → 36, tiles 20 → 30, bands 28 → 42, bubbles 16 → 30, badges are pills */
+  --stroke: 2px;
+  --r-card: 36px;
+  --r-tile: 30px;
+  --r-band: 42px;
+  --r-bubble: 30px;
+  --r-pill: 999px;
+  --lift: 0 36px 90px rgb(18 20 23 / 0.06);
+
+  /* Type at 1080p, landscape (16:9). 500 for headings and labels, 400 for text; never 700 */
+  --t-display: 104px;
+  --t-headline: 76px;
+  --t-title: 56px;
+  --t-lead: 40px;
+  --t-body: 34px;
+  --t-label: 30px;
+  --t-small: 26px;
+  --t-eyebrow: 26px;
+
+  /* Safe area: every word, logo and label stays inside */
+  --safe-x: 120px;
+  --safe-top: 96px;
+  --safe-bottom: 96px;
+}
+/* Portrait (Reels, Shorts, Stories, TikTok): room for the app's own name, caption and buttons */
+html[data-size="9x16"] {
+  --t-display: 96px;
+  --t-headline: 72px;
+  --t-title: 54px;
+  --t-lead: 40px;
+  --t-body: 34px;
+  --t-label: 30px;
+  --t-small: 28px;
+  --t-eyebrow: 28px;
+  --safe-x: 80px;
+  --safe-top: 220px;
+  --safe-bottom: 400px;
+}
+/* Square (feeds) */
+html[data-size="1x1"] {
+  --t-display: 84px;
+  --t-headline: 64px;
+  --t-title: 48px;
+  --t-lead: 36px;
+  --t-body: 32px;
+  --t-label: 28px;
+  --t-small: 26px;
+  --t-eyebrow: 24px;
+  --safe-x: 88px;
+  --safe-top: 88px;
+  --safe-bottom: 96px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--tc-font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+}
+html[data-bg="white"], html[data-bg="white"] body { background: var(--white); }
+html[data-theme="dark"], html[data-theme="dark"] body { background: var(--ink); color: #fff; }
+
+/* Type */
+.display { margin: 0; font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance; }
+.headline { margin: 0; font-size: var(--t-headline); line-height: 1.06; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+.title { margin: 0; font-size: var(--t-title); line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; }
+.lead { margin: 0; font-size: var(--t-lead); line-height: 1.4; letter-spacing: -0.005em; color: var(--ink-soft); text-wrap: balance; }
+.body { margin: 0; font-size: var(--t-body); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+.label { font-size: var(--t-label); line-height: 1.25; font-weight: 500; }
+.small { font-size: var(--t-small); line-height: 1.4; color: var(--ink-soft); }
+.eyebrow { margin: 0; font-size: var(--t-eyebrow); line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--coral); }
+.num { font-variant-numeric: tabular-nums; }
+html[data-theme="dark"] .lead, html[data-theme="dark"] .body { color: rgb(255 255 255 / 0.7); }
+html[data-theme="dark"] .small { color: rgb(255 255 255 / 0.55); }
+
+/* Pieces, at video scale */
+.card { background: var(--white); border: var(--stroke) solid var(--line); border-radius: var(--r-card); }
+.card.lift { box-shadow: var(--lift); }
+.badge {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: 0.3em 0.75em; border-radius: var(--r-pill);
+  background: var(--muted); color: var(--ink-soft);
+  font-size: var(--t-small); font-weight: 500; line-height: 1.15;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap;
+  padding: 0.42em 0.95em; border-radius: var(--r-pill);
+  background: var(--white); box-shadow: 0 0 0 var(--stroke) var(--line);
+  color: var(--ink); font-size: var(--t-small); font-weight: 500; line-height: 1.15;
+}
+
+/* The voice-bar motif as a speaking indicator (kit.js wave()) */
+.tc-wave-row { display: flex; align-items: center; gap: 7px; height: 64px; }
+.tc-wave-row i { display: block; width: 7px; border-radius: 99px; background: var(--wave); transform-origin: 50% 50%; }
+.tc-wave-row i.lead { background: var(--coral); }
+.tc-wave-row--caller i { background: var(--ink-faint); }
+
+/* The logo host (kit.js logo()): give it a width, never a transform */
+.tc-logo { position: relative; }
+.tc-clip { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* An overlay's preview backdrop (kit.js backdrop()): a Captain clip sits whole, on white */
+.tc-backdrop { position: absolute; inset: 0; overflow: hidden; }
+.tc-backdrop img, .tc-backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tc-backdrop.is-captain { background: var(--white); }
+.tc-backdrop.is-captain video { object-fit: contain; }
+html[data-size="9x16"] .tc-backdrop.is-captain video { object-position: 50% 30%; }
+/* --alpha renders: nothing behind the overlay */
+html[data-alpha], html[data-alpha] body { background: transparent !important; }
+.tc-expression { display: block; }
+
+/* The stage and its scenes: a scene fills the frame inside the safe area */
+.stage { position: absolute; inset: 0; }
+.scene { position: absolute; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); }
+/* A timed scene: hidden until --at, leaves over the 400 ms before --out */
+.scene.timed { animation: appear 1ms linear calc(var(--at, 0) * 1s) both, scene-out 400ms var(--ease) calc(var(--out, 9999) * 1s - 400ms) forwards; }
+@keyframes appear { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes scene-out { to { opacity: 0; } }
+
+/* Entrances: each holds its first frame until its time, so nothing flashes early */
+.rise { animation: rise 600ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both; }
+.fade { animation: fade 500ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both; }
+.settle { animation: settle 800ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both; }
+.grow { transform-origin: 50% 50%; animation: grow 500ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(24px) scale(0.985); } }
+@keyframes grow { from { transform: scaleY(0.08); opacity: 0; } }
+/* Leaving on its own (an overlay's last half second): set --leave */
+.leave { animation: leave 400ms var(--ease) calc(var(--leave) * 1s) forwards; }
+@keyframes leave { to { opacity: 0; } }
+.rise.leave { animation: rise 600ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both, leave 400ms var(--ease) calc(var(--leave) * 1s) forwards; }
+.fade.leave { animation: fade 500ms var(--ease) calc(var(--at, 0) * 1s + var(--d, 0) * 1ms) both, leave 400ms var(--ease) calc(var(--leave) * 1s) forwards; }
+
+/* Reduced motion, for the compositions opened as web pages (renders are never affected) */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-render]) .rise, html:not([data-render]) .fade, html:not([data-render]) .settle, html:not([data-render]) .grow { animation-duration: 1ms; }
+}

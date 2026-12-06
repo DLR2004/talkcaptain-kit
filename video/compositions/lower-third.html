@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB" data-duration="6">
+<head>
+<meta charset="utf-8">
+<title>Lower third</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Params:
+     name      who or what is on screen: Vivek Kumar (the only person we name) or an agent (Amy, Jack, Zoe)
+     role      their role, as facts.md gives it ("Co-founder, TalkCaptain", "Sales qualifier")
+     tag       a small badge after the name: "AI agent" on every agent's lower third
+     theme     "light" (a white card) or "dark" (an ink card)
+     side      "left" or "right"
+     backdrop  what it sits on in a preview: "captain:<clip>", an .mp4 or an image (see kit.js);
+               leave it empty and render with --alpha to lay it over footage in an editor
+     duration  default 6 s; in at 0.4 s, out over the last 0.4 s
+     An agent is always presented as an AI agent, never as staff: give it the tag. */
+  .lt { position: absolute; left: var(--safe-x); bottom: var(--safe-bottom); display: flex; align-items: center; gap: 30px;
+    padding: 28px 44px 28px 34px; border-radius: var(--r-tile); background: var(--white); box-shadow: 0 0 0 var(--stroke) var(--line), var(--lift); }
+  .lt.right { left: auto; right: var(--safe-x); }
+  .bars { display: flex; align-items: center; gap: 7px; height: 76px; }
+  .bars i { display: block; width: 8px; border-radius: 99px; background: var(--wave); }
+  .bars i:first-child { background: var(--coral); }
+  .who { display: grid; gap: 6px; }
+  .line1 { display: flex; align-items: center; gap: 18px; }
+  .line1 .badge { font-size: 24px; }
+  .name { font-size: 46px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+  .role { font-size: 30px; line-height: 1.2; color: var(--ink-soft); }
+  /* The theme is the card's, not the page's: the page is only a preview background */
+  html[data-theme="dark"], html[data-theme="dark"] body { background: var(--canvas); }
+  html[data-theme="dark"] .lt { background: var(--ink); box-shadow: none; }
+  html[data-theme="dark"] .name { color: #fff; }
+  html[data-theme="dark"] .role { color: rgb(255 255 255 / 0.7); }
+  html[data-size="1x1"] .name { font-size: 40px; }
+  html[data-size="1x1"] .role { font-size: 28px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div id="backdrop"></div></div>
+<script type="module">
+  import { compose, esc } from './kit.js'
+  compose({ name: 'Vivek Kumar', role: 'Co-founder, TalkCaptain', tag: '', theme: 'light', side: 'left', backdrop: '' }, async ({ params, root, stage, backdrop }) => {
+    const duration = Number(params.duration || 6)
+    root.dataset.duration = duration
+    backdrop(document.getElementById('backdrop'), params.backdrop)
+    // The voice-bar motif, led by one coral bar: heights rise like the C's bars
+    const heights = [0.46, 0.9, 0.64, 1, 0.56]
+    stage.insertAdjacentHTML('beforeend', `
+      <div class="lt ${params.side === 'right' ? 'right' : ''} rise leave" style="--at:0.4; --leave:${duration - 0.4}">
+        <div class="bars" aria-hidden="true">${heights.map((h, i) => `<i class="grow" style="height:${h * 100}%; --at:0.55; --d:${i * 70}"></i>`).join('')}</div>
+        <div class="who">
+          <div class="line1 fade" style="--at:0.6"><span class="name">${esc(params.name)}</span>${params.tag ? `<span class="badge">${esc(params.tag)}</span>` : ''}</div>
+          <div class="role fade" style="--at:0.6; --d:120">${esc(params.role)}</div>
+        </div>
+      </div>`)
+  })
+</script>
+</body>
+</html>

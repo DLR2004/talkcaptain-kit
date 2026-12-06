@@ -1,0 +1,22 @@
+{
+  "position": "bottom",
+  "style": "dark",
+  "backdrop": "captain:talk",
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 2.1,
+      "text": "Our agents say they're AI,"
+    },
+    {
+      "start": 2.2,
+      "end": 4.3,
+      "text": "hand over when a person should step in,"
+    },
+    {
+      "start": 4.4,
+      "end": 6.6,
+      "text": "and never pretend to be something they're not."
+    }
+  ]
+}

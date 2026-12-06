@@ -1,0 +1,54 @@
+/* TalkCaptain web kit (brand/system/source/webkit/voice-wave.css). Don't edit this copy. */
+/*
+ * The voice wave (VoiceWave.tsx). Same values as the website's footer: wave bars at 45%, the coral
+ * lead bar at 70%, every other bar and the lead bar hidden on phones (under 810 px).
+ */
+.tc-wave {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.tc-wave__bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 100px;
+  background: rgb(242 193 178 / 0.45);
+  animation: tc-wave-breathe 3s ease-in-out infinite;
+}
+.tc-wave__bar--lead {
+  background: rgb(240 78 35 / 0.7);
+}
+@keyframes tc-wave-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.62);
+  }
+}
+@media (max-width: 809.98px) {
+  .tc-wave__bar:nth-child(even),
+  .tc-wave__bar--lead {
+    display: none;
+  }
+}
+@media (min-width: 810px) {
+  .tc-wave {
+    gap: 10px;
+  }
+}
+@media (min-width: 1200px) {
+  .tc-wave {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-wave__bar {
+    animation: none;
+  }
+}

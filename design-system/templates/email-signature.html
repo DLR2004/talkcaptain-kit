@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkCaptain email signature</title>
+<!--
+  An email signature for Gmail, Outlook and Apple Mail.
+  1. Edit the words below. 2. Open this file in Chrome, select all (Cmd or Ctrl + A) and copy.
+  3. Paste into your mail app's signature settings. Send yourself a message to check it.
+  When you copy, the logo's address switches to the same file hosted on talkcaptain.com, so it
+  shows in other people's inboxes.
+  Preview, from the kit's root:
+    sh tools/still.sh design-system/templates/email-signature.html design-system/templates/previews/email-signature.png 640 290
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   The only person named in this kit is Vivek Kumar. A colleague puts in their own name and role.
+   Use the shared address in facts.md unless a person gives you theirs for their own signature.
+   Leave a line empty ("") to drop it. */
+const WORDS = {
+  name: "Vivek Kumar",
+  role: "Co-founder, TalkCaptain",
+  email: "contact@talkcaptain.com",
+  website: "talkcaptain.com",
+  link: { label: "Book a free call", href: "https://talkcaptain.com/book" },
+  company: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.",
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+</head>
+<body style="margin:0;padding:40px;background:#FFFFFF;-webkit-font-smoothing:antialiased">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;color:#121417">
+  <tr>
+    <td style="padding:0 0 2px">
+      <span data-w="name" style="font-size:16px;line-height:1.4;font-weight:500;color:#121417"></span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 16px">
+      <span data-w="role" style="font-size:14px;line-height:1.4;color:#4A4F57"></span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:16px 0 14px;border-top:1px solid #E3DFD6">
+      <a href="https://talkcaptain.com" style="text-decoration:none"><img src="../logo/full-logo/talkcaptain-logo-color-600w.png" data-hosted="https://talkcaptain.com/brand/talkcaptain-logo-email.png" alt="TalkCaptain" width="135" height="36" style="display:block;width:135px;height:36px;border:0"></a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 6px;font-size:14px;line-height:1.5;color:#4A4F57">
+      <a data-mail href="#" style="color:#4A4F57;text-decoration:none"></a><span data-sep>&nbsp;&nbsp;·&nbsp;&nbsp;</span><a data-web href="#" style="color:#4A4F57;text-decoration:none"></a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 12px;font-size:14px;line-height:1.5">
+      <a data-link href="#" style="color:#121417;font-weight:500;text-decoration:underline;text-decoration-color:#D6D0C4;text-underline-offset:3px"></a>
+    </td>
+  </tr>
+  <tr>
+    <td data-w="company" style="font-size:12px;line-height:1.5;color:#4A4F57;max-width:420px"></td>
+  </tr>
+</table>
+<script>
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = WORDS[el.dataset.w];
+    if (v == null || v === "") el.closest("tr").remove(); else el.innerHTML = esc(v);
+  });
+  const mail = document.querySelector("[data-mail]"), web = document.querySelector("[data-web]");
+  if (WORDS.email) { mail.textContent = WORDS.email; mail.href = "mailto:" + WORDS.email; } else { mail.remove(); document.querySelector("[data-sep]").remove(); }
+  if (WORDS.website) { web.textContent = WORDS.website; web.href = "https://" + WORDS.website; } else { web.remove(); document.querySelector("[data-sep]")?.remove(); }
+  const link = document.querySelector("[data-link]");
+  if (WORDS.link && WORDS.link.label) { link.textContent = WORDS.link.label; link.href = WORDS.link.href; } else link.closest("tr").remove();
+
+  // On copy, hand the mail app the signature with hosted images and without this page's scripts.
+  document.addEventListener("copy", (e) => {
+    const sel = getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    const box = document.createElement("div");
+    for (let i = 0; i < sel.rangeCount; i++) box.append(sel.getRangeAt(i).cloneContents());
+    box.querySelectorAll("script, style, link, title").forEach((n) => n.remove());
+    box.querySelectorAll("img[data-hosted]").forEach((img) => { img.src = img.dataset.hosted; img.removeAttribute("data-hosted"); });
+    e.clipboardData.setData("text/html", box.innerHTML);
+    e.clipboardData.setData("text/plain", sel.toString());
+    e.preventDefault();
+  });
+</script>
+</body>
+</html>

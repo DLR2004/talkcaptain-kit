@@ -1,0 +1,386 @@
+/* TalkCaptain documents: the print stylesheet for A4 letters, proposals, one-pagers, client stories,
+   agent specs, user guides and release notes. Chrome turns a page that links this file into a PDF:
+   sh design-system/documents/pdf.sh <in.html> <out.pdf>
+   Satoshi loads from the Fontshare API (never commit the font files); Chrome embeds it in the PDF.
+   Values come from design-system/tokens, set for paper: the web's 16 px body becomes 10 pt here,
+   and the radii shrink in the same ratio. */
+
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
+
+:root {
+  /* Colour (design-system/color/color.md) */
+  --ink: #121417;          /* headings, key figures */
+  --ink-soft: #4A4F57;     /* body text */
+  --ink-faint: #8A8F97;    /* page furniture and small print that repeats something said elsewhere */
+  --canvas: #F6F4EF;       /* covers, tiles, table heads */
+  --white: #FFFFFF;
+  --muted: #EFECE5;        /* badges, gaps, icon chips */
+  --line: #E3DFD6;         /* every border and rule */
+  --line-strong: #D6D0C4;
+  --coral: #F04E23;        /* the one signal colour: eyebrows, the one highlighted item, the main action */
+  --coral-soft: #FCE3D9;   /* behind the Captain, the one key callout */
+  --wave: #F2C1B2;         /* the voice-bar motif only */
+  --success: #1FB36B;      /* ticks and dots only, never text */
+
+  /* Type, set for paper */
+  --font: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --body: 10pt;
+  --lead: 12.5pt;
+  --small: 8.5pt;
+  --micro: 7.5pt;
+  --title: 38pt;
+  --h1: 27pt;
+  --h2: 17pt;
+  --h3: 11.5pt;
+  --stat: 25pt;
+
+  /* Shape: the web radii (24, 20, 28 px, pills) at paper scale */
+  --r-card: 5mm;
+  --r-tile: 4mm;
+  --r-band: 6mm;
+  --r-chip: 2.6mm;
+  --r-pill: 99px;
+  --hair: 0.75pt;          /* 1 px at print size */
+}
+
+/* ------------------------------------------------------------------------------------------
+   Pages. Every page: the mark top left, the document's label top right, the company line
+   bottom left and the page number bottom right. Set the label in each document:
+   @page { @top-right { content: "Proposal for …" } }
+   ------------------------------------------------------------------------------------------ */
+@page {
+  size: A4;
+  margin: 26mm 20mm 24mm 20mm;
+  @top-left {
+    content: "";
+    width: 30mm;
+    background: url("../logo/single-logo/talkcaptain-mark-color.svg") no-repeat left 0 bottom 7mm / auto 12mm; /* the mark at its smallest print size */
+  }
+  @top-right {
+    content: "";
+    vertical-align: bottom;
+    padding-bottom: 7mm;
+    font: 400 7.5pt/1.2 "Satoshi", ui-sans-serif, system-ui, sans-serif;
+    color: #8A8F97;
+  }
+  @bottom-left {
+    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.";
+    width: 150mm;
+    vertical-align: top;
+    padding-top: 8mm;
+    white-space: pre-wrap;
+    font: 400 7pt/1.5 "Satoshi", ui-sans-serif, system-ui, sans-serif;
+    color: #8A8F97;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    vertical-align: top;
+    padding-top: 8mm;
+    font: 400 7pt/1.5 "Satoshi", ui-sans-serif, system-ui, sans-serif;
+    color: #8A8F97;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Letters and proposals carry the postal address under the company line (facts.md, section 1) */
+@page address {
+  @bottom-left {
+    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.\A Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom";
+  }
+}
+
+/* A letter: the letterhead carries the full logo, so the running header stays off */
+@page letter {
+  margin-top: 18mm;
+  @top-left { content: none; background: none; }
+  @top-right { content: none; }
+  @bottom-left {
+    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.\A Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom";
+  }
+}
+
+/* A one-pager: the full logo sits in the page, so the running header stays off */
+@page sheet {
+  margin-top: 16mm;
+  margin-bottom: 20mm;
+  @top-left { content: none; background: none; }
+  @top-right { content: none; }
+}
+
+/* A cover: full bleed, nothing in the margins */
+@page cover {
+  margin: 0;
+  @top-left { content: none; background: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+.with-address { page: address; }
+
+/* ------------------------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------------------------ */
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--body);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+/* On screen, show the page as paper, so a template can be checked in a browser too */
+@media screen {
+  html { background: #E9E6DF; }
+  body { max-width: 210mm; margin: 10mm auto; background: var(--white); padding: 26mm 20mm 24mm; box-shadow: 0 24px 60px rgba(18, 20, 23, 0.06); }
+  body:has(.cover), body:has(.letterhead) { padding: 0; }
+  body:has(.letterhead) { padding: 18mm 20mm 24mm; }
+  body:has(.cover) > :not(.cover) { margin-left: 20mm; margin-right: 20mm; }
+}
+
+h1, h2, h3, h4 { color: var(--ink); font-weight: 500; margin: 0; text-wrap: balance; break-after: avoid; }
+h1 { font-size: var(--h1); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 5mm; }
+h2 { font-size: var(--h2); line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 3.5mm; }
+h3 { font-size: var(--h3); line-height: 1.3; letter-spacing: -0.01em; margin: 6mm 0 1.8mm; }
+h4 { font-size: var(--body); line-height: 1.35; margin: 0 0 1mm; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+strong, b { color: var(--ink); font-weight: 500; }
+em, i { font-style: normal; }
+a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: var(--hair); text-underline-offset: 1mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 4.5mm; }
+li { margin: 0 0 1.4mm; padding-left: 0.5mm; }
+li::marker { color: var(--ink-faint); }
+hr { border: 0; border-top: var(--hair) solid var(--line); margin: 7mm 0; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--muted); border-radius: 1.2mm; padding: 0.2mm 1.2mm; color: var(--ink); }
+
+/* Text roles */
+.eyebrow { display: block; font-size: var(--micro); line-height: 1.2; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); margin: 0 0 3mm; break-after: avoid; }
+.eyebrow .n { font-variant-numeric: tabular-nums; margin-right: 1.6mm; }
+.eyebrow.quiet { color: var(--ink-faint); }
+.lead { font-size: var(--lead); line-height: 1.5; color: var(--ink-soft); margin: 0 0 6mm; max-width: 150mm; text-wrap: pretty; }
+.small { font-size: var(--small); line-height: 1.45; }
+.faint { color: var(--ink-faint); }
+.ink { color: var(--ink); }
+.label { display: block; font-size: var(--small); line-height: 1.3; font-weight: 500; color: var(--ink); margin: 0 0 1.2mm; }
+.nowrap { white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* A gap a person must fill: [NEEDED: …]. Visible on purpose; search the PDF for "NEEDED" before it goes out */
+.needed {
+  background: var(--muted);
+  color: var(--ink-soft);
+  border-radius: 1.2mm;
+  padding: 0.1mm 1.2mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* In headings and big figures a gap is set in ink faint, without the fill, so the type stays clean */
+h1 .needed, h2 .needed, h3 .needed, h1.needed, h2.needed, h3.needed, .stat b.needed { background: none; padding: 0; color: var(--ink-faint); }
+
+/* ------------------------------------------------------------------------------------------
+   Sections and layout
+   ------------------------------------------------------------------------------------------ */
+section { margin: 0 0 11mm; }
+section.page, .page-break { break-before: page; }
+.section-head { margin-bottom: 6mm; break-after: avoid; }
+.section-head .lead { margin-bottom: 0; }
+.keep { break-inside: avoid; }
+.grid { display: grid; gap: 4mm; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); margin: 0 0 6mm; }
+.grid > * { margin: 0; }
+.split { display: grid; grid-template-columns: 52mm minmax(0, 1fr); gap: 8mm; align-items: start; }
+
+/* Cards and tiles */
+.card { background: var(--white); border: var(--hair) solid var(--line); border-radius: var(--r-card); padding: 5.5mm 6mm; break-inside: avoid; }
+.tile { background: var(--canvas); border-radius: var(--r-tile); padding: 5mm 5.5mm; break-inside: avoid; }
+.card > :last-child, .tile > :last-child { margin-bottom: 0; }
+.card h3, .tile h3 { margin-top: 0; }
+.card.featured { border-color: var(--ink); }
+
+/* Icon chips: a Phosphor icon (regular) on surface muted; the accent chip marks the one highlighted item */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: var(--r-chip); background: var(--muted); color: var(--ink); margin-bottom: 3.5mm; }
+.chip svg { width: 4.6mm; height: 4.6mm; fill: currentColor; }
+.chip.accent { background: var(--coral-soft); color: var(--coral); }
+
+/* Badges: Sample, Demo mode, Powered by TalkCaptain, a document's status */
+.badge { display: inline-block; font-size: var(--micro); line-height: 1.5; font-weight: 500; color: var(--ink-soft); background: var(--muted); border-radius: var(--r-pill); padding: 0.4mm 2.4mm; white-space: nowrap; vertical-align: 0.3mm; }
+.badge.outline { background: var(--white); border: var(--hair) solid var(--line); }
+.badge .dot { display: inline-block; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--success); margin-right: 1.2mm; vertical-align: 0.25mm; }
+
+/* Key figures: only figures from facts.md, with their labels word for word, or the client's own */
+.stats { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 5mm; margin: 2mm 0 8mm; break-inside: avoid; }
+.stat { border-top: var(--hair) solid var(--ink); padding-top: 3mm; }
+.stat b { display: block; font-size: var(--stat); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat span { display: block; font-size: var(--small); line-height: 1.4; color: var(--ink-soft); margin-top: 1.8mm; }
+
+/* Steps: a real order (phases, next steps, how-to steps) */
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 6mm; }
+ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 10mm minmax(0, 1fr); gap: 1mm 3mm; padding: 3.6mm 0; margin: 0; border-top: var(--hair) solid var(--line); break-inside: avoid; }
+ol.steps > li:last-child { border-bottom: var(--hair) solid var(--line); }
+ol.steps > li::before { content: counter(step, decimal-leading-zero); font-weight: 500; color: var(--ink-faint); font-variant-numeric: tabular-nums; line-height: 1.55; }
+ol.steps > li > * { grid-column: 2; margin-bottom: 0; }
+ol.steps > li > p + p { margin-top: 1mm; }
+ol.steps .result { color: var(--ink-soft); }
+ol.steps .result::before { content: "You'll see: "; color: var(--ink); font-weight: 500; }
+
+/* Checklists, to tick on paper */
+ul.checklist { list-style: none; padding: 0; margin: 0 0 6mm; }
+ul.checklist > li { position: relative; padding: 2.6mm 0 2.6mm 8mm; margin: 0; border-top: var(--hair) solid var(--line); break-inside: avoid; }
+ul.checklist > li:last-child { border-bottom: var(--hair) solid var(--line); }
+ul.checklist > li::before { content: ""; position: absolute; left: 0; top: 3.1mm; width: 3.6mm; height: 3.6mm; border: var(--hair) solid var(--ink-faint); border-radius: 1mm; }
+
+/* Plain lists with a tick or a cross (a "never" list) */
+ul.ticks, ul.nevers { list-style: none; padding: 0; }
+ul.ticks > li, ul.nevers > li { position: relative; padding-left: 6mm; }
+ul.ticks > li::before { content: ""; position: absolute; left: 0.4mm; top: 1.3mm; width: 2.4mm; height: 1.3mm; border-left: 1.2pt solid var(--success); border-bottom: 1.2pt solid var(--success); transform: rotate(-45deg); }
+ul.nevers > li::before { content: ""; position: absolute; left: 0.6mm; top: 2.3mm; width: 2.8mm; height: 1pt; background: var(--ink); }
+
+/* Tables: a white box with a hairline and soft corners; no stripes, no vertical rules */
+.table { border: var(--hair) solid var(--line); border-radius: var(--r-tile); overflow: hidden; margin: 0 0 6mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.table.keep { break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.45; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font-weight: 500; color: var(--ink); background: var(--canvas); font-size: var(--small); padding: 2.6mm 3.5mm; border-bottom: var(--hair) solid var(--line); vertical-align: bottom; }
+td { padding: 2.8mm 3.5mm; border-bottom: var(--hair) solid var(--line); vertical-align: top; color: var(--ink-soft); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--ink); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-note { font-size: var(--small); color: var(--ink-faint); margin: -3.5mm 0 6mm; }
+
+/* Callouts. A note is quiet; a limit says what the agent can't do (we're honest about limits);
+   the key callout (coral soft) is for the one thing a reader must not miss, at most once a document */
+.callout { background: var(--canvas); border-radius: var(--r-tile); padding: 4.5mm 5.5mm; margin: 0 0 6mm; break-inside: avoid; }
+.callout > :last-child { margin-bottom: 0; }
+.callout .callout-label { display: block; font-size: var(--micro); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.6mm; }
+.callout.limit { background: var(--white); border: var(--hair) solid var(--line); }
+.callout.key { background: var(--coral-soft); color: var(--ink); }
+
+/* Quoted wording: a greeting, a disclosure, a fact quoted word for word */
+.quote { border-left: 0; background: var(--white); border: var(--hair) solid var(--line); border-radius: var(--r-tile); padding: 4.5mm 5.5mm; margin: 0 0 6mm; color: var(--ink); font-size: 10.5pt; line-height: 1.5; break-inside: avoid; }
+.quote .source { display: block; font-size: var(--micro); color: var(--ink-faint); margin-top: 2mm; letter-spacing: 0.02em; }
+
+/* Figures: a diagram or a screen, with a caption */
+figure { margin: 0 0 7mm; break-inside: avoid; }
+figure .frame { background: var(--white); border: var(--hair) solid var(--line); border-radius: var(--r-card); padding: 5mm; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: var(--small); color: var(--ink-soft); margin-top: 2.4mm; }
+figcaption b { margin-right: 1.4mm; }
+
+/* The ink band: the close of a proposal or one-pager, with the one main action. Once a document */
+.band { background: var(--ink); color: rgba(255, 255, 255, 0.7); border-radius: var(--r-band); padding: 9mm 10mm; break-inside: avoid; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8mm; align-items: end; }
+.band h2 { color: var(--white); margin-bottom: 2.5mm; }
+.band p { margin: 0; }
+.band .note { font-size: var(--small); color: rgba(255, 255, 255, 0.55); margin-top: 2.5mm; }
+.band .action { text-align: right; }
+.pill-button { display: inline-block; background: var(--coral); color: var(--white); font-weight: 500; font-size: 10pt; line-height: 1; letter-spacing: -0.005em; border-radius: var(--r-pill); padding: 3.4mm 5.6mm; white-space: nowrap; text-decoration: none; }
+.pill-button.ink { background: var(--ink); }
+
+/* ------------------------------------------------------------------------------------------
+   Document head: the opening block of a document without a cover
+   ------------------------------------------------------------------------------------------ */
+.doc-head { padding-bottom: 7mm; margin-bottom: 9mm; border-bottom: var(--hair) solid var(--line); break-inside: avoid; }
+.doc-head h1 { margin-bottom: 4mm; max-width: 160mm; }
+.doc-head .lead { margin-bottom: 7mm; }
+.meta-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 5mm; font-size: var(--small); line-height: 1.4; }
+.meta-row span { display: block; color: var(--ink-faint); margin-bottom: 0.8mm; }
+.meta-row b { display: block; font-size: 9pt; }
+
+/* Contents */
+ol.toc { list-style: none; padding: 0; margin: 0 0 8mm; }
+ol.toc > li { display: grid; grid-template-columns: 12mm minmax(0, 1fr); gap: 3mm; padding: 4mm 0; margin: 0; border-top: var(--hair) solid var(--line); }
+ol.toc > li:last-child { border-bottom: var(--hair) solid var(--line); }
+ol.toc .n { font-size: var(--small); font-weight: 500; color: var(--coral); font-variant-numeric: tabular-nums; padding-top: 0.8mm; }
+ol.toc .t { font-size: 12pt; line-height: 1.3; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+ol.toc small { display: block; font-size: var(--small); font-weight: 400; color: var(--ink-soft); margin-top: 0.8mm; letter-spacing: 0; }
+
+/* ------------------------------------------------------------------------------------------
+   Cover: proposals and guides. Canvas, full bleed, the full logo, the title, the voice wave
+   ------------------------------------------------------------------------------------------ */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; background: var(--canvas); overflow: hidden; break-after: page; padding: 20mm 20mm 22mm; display: flex; flex-direction: column; }
+.cover .top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover .logo { width: 46mm; height: auto; display: block; }
+.cover .top .small { text-align: right; color: var(--ink-faint); padding-top: 1mm; }
+.cover .titles { margin-top: 58mm; max-width: 150mm; position: relative; z-index: 1; }
+.cover h1 { font-size: var(--title); line-height: 1.04; letter-spacing: -0.04em; margin: 0 0 6mm; }
+.cover .subtitle { font-size: 13pt; line-height: 1.45; color: var(--ink-soft); margin: 0; max-width: 130mm; }
+.cover .wave { position: absolute; left: 20mm; right: 20mm; top: 178mm; height: 42mm; }
+.cover .captain { position: absolute; right: 20mm; top: 150mm; width: 60mm; height: auto; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6mm; padding-top: 6mm; border-top: var(--hair) solid var(--line-strong); font-size: var(--small); line-height: 1.45; position: relative; z-index: 1; }
+.cover .meta span { display: block; color: var(--ink-faint); margin-bottom: 1mm; }
+.cover .meta b { font-size: 9.5pt; }
+
+/* The voice wave, still: rounded bars around a centre line, led by one coral bar (as in the
+   website's footer, at 45% and 70%). Behind titles and covers only, never behind text */
+.wave { display: flex; align-items: center; gap: 1.9mm; pointer-events: none; }
+.wave i { flex: 1; min-width: 0; border-radius: var(--r-pill); background: rgba(242, 193, 178, 0.45); }
+.wave i:first-child { background: rgba(240, 78, 35, 0.7); }
+
+/* ------------------------------------------------------------------------------------------
+   Letters
+   ------------------------------------------------------------------------------------------ */
+.letterhead { page: letter; }
+.lh-top { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 7mm; margin-bottom: 14mm; border-bottom: var(--hair) solid var(--line); }
+.lh-top .logo { width: 40mm; height: auto; display: block; }
+.lh-top .contact { text-align: right; font-size: var(--small); line-height: 1.55; color: var(--ink-soft); }
+.letter-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10mm; margin-bottom: 12mm; font-size: 9.5pt; line-height: 1.55; color: var(--ink); }
+.letter-meta .date { color: var(--ink-soft); }
+.subject { font-size: 12pt; line-height: 1.35; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; margin: 0 0 7mm; max-width: 150mm; }
+.letter-body { max-width: 150mm; font-size: 10.5pt; line-height: 1.6; }
+.letter-body p { margin-bottom: 4mm; }
+.signoff { margin-top: 10mm; break-inside: avoid; }
+.signoff .name { color: var(--ink); font-weight: 500; margin: 14mm 0 0.5mm; }
+
+/* ------------------------------------------------------------------------------------------
+   Release notes: changes by kind
+   ------------------------------------------------------------------------------------------ */
+ul.changes { list-style: none; padding: 0; margin: 0 0 7mm; }
+ul.changes > li { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 4mm; padding: 3.2mm 0; margin: 0; border-top: var(--hair) solid var(--line); break-inside: avoid; }
+ul.changes > li:last-child { border-bottom: var(--hair) solid var(--line); }
+ul.changes .kind { font-size: var(--micro); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); padding-top: 0.9mm; }
+ul.changes p { margin: 0; }
+ul.changes p + p { margin-top: 1mm; font-size: var(--small); color: var(--ink-faint); }
+
+/* ------------------------------------------------------------------------------------------
+   One-pager
+   ------------------------------------------------------------------------------------------ */
+.sheet { page: sheet; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9mm; }
+.sheet-top .logo { width: 38mm; height: auto; display: block; }
+.sheet-top .small { color: var(--ink-faint); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 42mm; gap: 10mm; align-items: center; margin-bottom: 8mm; }
+.hero h1 { font-size: 30pt; line-height: 1.04; letter-spacing: -0.04em; margin-bottom: 4mm; }
+.hero .lead { margin: 0; font-size: 11.5pt; }
+.portrait { background: var(--coral-soft); border-radius: var(--r-band); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.portrait img { width: 74%; height: auto; display: block; }
+.agent-name { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 1.2mm; }
+.agent-name h3 { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 1.6mm; margin: 0 0 3mm; }
+.tools .badge { background: var(--white); border: var(--hair) solid var(--line); color: var(--ink); font-weight: 400; }
+.principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5mm; margin: 0 0 8mm; }
+.principles > div { border-top: var(--hair) solid var(--ink); padding-top: 2.6mm; font-size: var(--small); line-height: 1.45; }
+.principles b { display: block; font-size: 9.5pt; margin-bottom: 1mm; }
+.sheet .band { padding: 6.5mm 9mm; }
+.sheet .principles { margin-bottom: 5mm; }
+
+/* ------------------------------------------------------------------------------------------
+   Client story: one page, sections in a label column and a text column
+   ------------------------------------------------------------------------------------------ */
+.story .doc-head { margin-bottom: 8mm; }
+.story section { margin-bottom: 6mm; }
+.story .split .eyebrow { padding-top: 1.2mm; }
+.story .band { padding: 7mm 9mm; }
+
+/* Release notes: one page where it can be */
+.notes .doc-head { margin-bottom: 7mm; padding-bottom: 6mm; }
+.notes section { margin-bottom: 5mm; }
+.notes .grid { margin-bottom: 0; }
+.notes ul.changes { margin-bottom: 2mm; }
+.notes .callout { margin-bottom: 4mm; }
+.notes .doc-head .lead { margin-bottom: 5mm; }
+
+/* Agent spec: the at-a-glance tiles, compact */
+.glance .tile { padding: 4mm 4.5mm; }
+.glance .chip { width: 8mm; height: 8mm; margin-bottom: 2.4mm; }

@@ -1,0 +1,32 @@
+/* TalkCaptain brand tokens v1.0. Generated from tokens.json — edit that file, not this one. */
+:root {
+  --tc-color-coral: #F04E23;
+  --tc-color-coral-soft: #FCE3D9;
+  --tc-color-coral-hover: #D8401A;
+  --tc-color-ink: #121417;
+  --tc-color-ink-soft: #4A4F57;
+  --tc-color-ink-faint: #8A8F97;
+  --tc-color-canvas: #F6F4EF;
+  --tc-color-surface: #FFFFFF;
+  --tc-color-surface-muted: #EFECE5;
+  --tc-color-line: #E3DFD6;
+  --tc-color-success: #1FB36B;
+  --tc-color-danger: #D93A2B;
+  --tc-color-wave: #F2C1B2;
+  --tc-color-captain-body: #F04E23;
+  --tc-color-captain-body-light: #FF9A7C;
+  --tc-color-captain-body-dark: #A52C0B;
+  --tc-color-captain-cap-crown: #F4F1EC;
+  --tc-color-captain-cap-band: #1A1C21;
+  --tc-radius-mark: 9px;
+  --tc-radius-tile: 20px;
+  --tc-radius-card: 24px;
+  --tc-radius-band: 28px;
+  --tc-radius-pill: 100px;
+  --tc-shadow-lift: 0 24px 60px 0 rgb(18 20 23 / 0.06);
+  --tc-ease-standard: cubic-bezier(0.4, 0, 0.25, 1);
+  --tc-ease-bounce: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --tc-ease-out: cubic-bezier(0.45, 0, 0.2, 1);
+  --tc-ease-in: cubic-bezier(0.6, 0, 0.8, 0.4);
+  --tc-font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+}

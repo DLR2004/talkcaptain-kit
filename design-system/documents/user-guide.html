@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TalkCaptain user guide</title>
+<!-- TalkCaptain user guide (A4): for a client's team working alongside their agent.
+     - There's no client sign-in yet, so the guide is about calls, handovers and the records that reach the
+       team's own tools, not about screens. Don't describe screens the product doesn't have.
+     - The sentences that aren't gaps are quoted from design-system/brand/facts.md. Fill every [NEEDED: …]
+       gap for this client, or delete the line.
+     - Write it first with documentation/templates/user-guide.md, then lay it out here.
+     - Make the PDF: sh design-system/documents/pdf.sh <this file> <out.pdf> -->
+<link rel="stylesheet" href="print.css">
+<style>
+  @page { @top-right { content: "User guide · [NEEDED: business name]"; } }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="top">
+    <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+    <div class="small">talkcaptain.com</div>
+  </div>
+  <div class="titles">
+    <span class="eyebrow">User guide</span>
+    <h1>Working with your AI agent</h1>
+    <p class="subtitle">For the team at <span class="needed">[NEEDED: business name]</span>: what the agent does, when it hands a caller to you, and what reaches you after every call.</p>
+  </div>
+  <img class="captain" src="../captain/expressions/captain-hello.svg" alt="">
+  <div class="meta">
+    <div><span>Agent</span><b class="needed">[NEEDED: agent name and role]</b></div>
+    <div><span>Version</span><b class="needed">[NEEDED]</b></div>
+    <div><span>Last checked</span><b class="needed">[NEEDED: date]</b></div>
+  </div>
+</section>
+
+<main>
+<!-- CONTENT STARTS -->
+
+<!-- Contents. Keep it to the chapters below; add one only for a job this agent really does. -->
+<section>
+  <span class="eyebrow">In this guide</span>
+  <h1>Contents</h1>
+  <ol class="toc">
+    <li><span class="n">01</span><span class="t">What your agent does<small>The jobs it handles and the calls that reach it</small></span></li>
+    <li><span class="n">02</span><span class="t">When a caller needs a person<small>Live transfers, callbacks and what you'll receive</small></span></li>
+    <li><span class="n">03</span><span class="t">After every call<small>Recordings, transcripts and summaries in your own tools</small></span></li>
+    <li><span class="n">04</span><span class="t">Keeping its answers right<small>Documents, changes and the weekly review</small></span></li>
+    <li><span class="n">05</span><span class="t">Callers' data<small>Requests to see, correct or delete a caller's data</small></span></li>
+    <li><span class="n">06</span><span class="t">What it can't do yet, and who to ask<small>The limits, and your contacts</small></span></li>
+  </ol>
+</section>
+
+<!-- 01 -->
+<section class="page">
+  <span class="eyebrow"><span class="n">01</span>What your agent does</span>
+  <h2>The first conversation is the agent's. The rest is yours.</h2>
+  <p class="lead"><span class="needed">[NEEDED: what this agent does for this business, in two sentences]</span></p>
+  <div class="grid">
+    <div class="card"><span class="chip"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M144,104V64a8,8,0,0,1,16,0V84.69l34.34-34.35a8,8,0,0,1,11.32,11.32L171.32,96H192a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm79.88,79.08A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.24,56.24,0,0,1,72.92,32.13a16,16,0,0,1,16.62,9.51l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a6.84,6.84,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></svg></span><h3>It says it's an AI</h3><p>The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point.</p></div>
+    <div class="card"><span class="chip"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg></span><h3>Its jobs</h3><p><span class="needed">[NEEDED: the jobs from the agent spec, such as answering questions and booking appointments]</span></p></div>
+  </div>
+  <h3>Which calls reach it</h3>
+  <p>You choose which calls reach the agent: every call, only when you're closed, or only the ones your team can't get to. Your agent answers whenever you choose: all day, evenings, weekends and bank holidays, or only when nobody else can. We set the hours with you.</p>
+  <div class="table keep">
+    <table>
+      <tbody>
+        <tr><td style="width: 50mm">Calls that reach the agent</td><td><span class="needed">[NEEDED: as agreed]</span></td></tr>
+        <tr><td>Hours</td><td><span class="needed">[NEEDED: as agreed]</span></td></tr>
+        <tr><td>Number callers ring</td><td><span class="needed">[NEEDED: the number, and whether it's forwarded]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <span class="eyebrow"><span class="n">02</span>When a caller needs a person</span>
+  <h2>How a caller reaches you</h2>
+  <p>The agent puts the caller through to the right person where your phone system allows a live transfer. Where it doesn't, or when nobody picks up, it books a callback and sends your team the details.</p>
+  <h3>When a call is transferred to you</h3>
+  <ol class="steps">
+    <li><p><b>Answer as you would any call.</b> <span class="needed">[NEEDED: the number or line it rings on]</span></p></li>
+    <li><p><b>Greet the caller.</b> The agent can't brief your colleague in private before the caller joins. On Twilio it can say a short introduction that both people hear.</p></li>
+    <li><p><b>Take it from there.</b> Once a call is with your team, your colleague can't pass it back to the agent.</p><p class="result">the recording and transcript in <span class="needed">[NEEDED: your tool]</span> after the call ends.</p></li>
+  </ol>
+  <h3>When the agent books a callback</h3>
+  <p>A transfer that fails comes back to the agent. It tells the caller, takes their details and books a callback, so the call isn't lost.</p>
+  <ol class="steps">
+    <li><p><b>Look for the callback in</b> <span class="needed">[NEEDED: where callbacks arrive: the calendar, CRM or team chat]</span>.</p></li>
+    <li><p><b>Call the person back</b> <span class="needed">[NEEDED: by when, as your team agreed]</span>.</p></li>
+    <li><p><b>Record the outcome</b> <span class="needed">[NEEDED: where]</span>.</p></li>
+  </ol>
+</section>
+
+<!-- 03 -->
+<section>
+  <span class="eyebrow"><span class="n">03</span>After every call</span>
+  <h2>What reaches you, and where</h2>
+  <p>Two things are kept for every call, whatever the agent is built to do: a recording of the call and a written transcript of what both sides said. A summary is written only for agents with the review step, and never for calls under 15 seconds or voicemail.</p>
+  <div class="table keep">
+    <table>
+      <thead><tr><th style="width: 50mm">What</th><th>Where you'll find it</th></tr></thead>
+      <tbody>
+        <tr><td>Recording and transcript</td><td><span class="needed">[NEEDED: the tool, such as the CRM record]</span></td></tr>
+        <tr><td>Summary and outcome</td><td><span class="needed">[NEEDED: the tool, or "not set up" if the agent has no review step]</span></td></tr>
+        <tr><td>Bookings</td><td><span class="needed">[NEEDED: the calendar]</span></td></tr>
+        <tr><td>Alerts</td><td><span class="needed">[NEEDED: who gets them, and where]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <span class="callout-label">Note</span>
+    <p>There's no client sign-in to browse your calls yet. Records reach you through your own tools. Recordings are private, and links to them expire: after 30 days for the links sent to your tools.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <span class="eyebrow"><span class="n">04</span>Keeping its answers right</span>
+  <h2>Changing what the agent knows and does</h2>
+  <p>When the answer isn't there, it doesn't make one up: it takes the caller's details and hands over to your team. To teach it something new, send us the document.</p>
+  <ol class="steps">
+    <li><p><b>Send the document to</b> <span class="needed">[NEEDED: the contact or channel agreed with you]</span>. PDF, Word (DOCX), plain text, Markdown, CSV, HTML and JSON files, up to 5 MB each.</p></li>
+    <li><p><b>We load it for you.</b> You can't upload documents yourself yet.</p></li>
+    <li><p><b>Ask for other changes the same way:</b> the greeting, the hours, who takes a handover.</p></li>
+  </ol>
+  <p>We review real conversations with you and tune the agent, so it gets better every week it runs. <span class="needed">[NEEDED: when the weekly review happens, and who joins it]</span></p>
+</section>
+
+<!-- 05 -->
+<section>
+  <span class="eyebrow"><span class="n">05</span>Callers' data</span>
+  <h2>When a caller asks about their data</h2>
+  <p>Tell us which caller and we delete their recording, transcript and call traces from our platform. Copies in our encrypted backups go as those backups expire, within about six months.</p>
+  <!-- UK clients only: -->
+  <p>Ask to see, correct or delete your data at contact@talkcaptain.com. We acknowledge a UK complaint within 30 days, and you can also complain to the Information Commissioner's Office.</p>
+</section>
+
+<!-- 06 -->
+<section>
+  <span class="eyebrow"><span class="n">06</span>What it can't do yet, and who to ask</span>
+  <h2>Limits and contacts</h2>
+  <div class="callout limit">
+    <span class="callout-label">What it can't do yet</span>
+    <ul>
+      <li>The recording, transcript and summary reach your team after the call, not during it.</li>
+      <li>Once a call is with your team, your colleague can't pass it back to the agent.</li>
+      <li>There's no client sign-in to browse your calls yet.</li>
+    </ul>
+  </div>
+  <div class="table keep">
+    <table>
+      <thead><tr><th style="width: 50mm">For</th><th>Contact</th></tr></thead>
+      <tbody>
+        <tr><td>Changes to the agent</td><td><span class="needed">[NEEDED: contact]</span></td></tr>
+        <tr><td>Something isn't working</td><td><span class="needed">[NEEDED: contact, and the hours it's watched]</span></td></tr>
+        <tr><td>Data requests</td><td>contact@talkcaptain.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CONTENT ENDS -->
+</main>
+</body>
+</html>

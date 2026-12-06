@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Satoshi, ui-sans-serif, system-ui, sans-serif", "fontSize": "15px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#E3DFD6", "primaryTextColor": "#121417", "secondaryColor": "#F6F4EF", "tertiaryColor": "#FFFFFF", "lineColor": "#8A8F97", "textColor": "#4A4F57", "clusterBkg": "#F6F4EF", "clusterBorder": "#E3DFD6", "edgeLabelBackground": "#FFFFFF", "noteBkgColor": "#EFECE5", "noteBorderColor": "#E3DFD6", "noteTextColor": "#121417"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 48}}}%%
+%% Lead callback: a new enquiry, called back within a minute. Every label is from design-system/brand/facts.md.
+%% Coral marks the one highlighted path (links 0 to 3); start and end are pills on canvas.
+flowchart LR
+  A([A portal, ad or<br/>website enquiry]) -->|within a minute| B(The agent calls<br/>and says it's an AI)
+  B --> C(Answers questions<br/>and qualifies the lead)
+  C --> D(Books the meeting<br/>before interest fades)
+  D --> E([A summary, the CRM<br/>updated and an alert])
+  B -->|no answer| F(Follows up)
+  C -->|wants a person| G([A warm conversation<br/>handed to your team])
+  classDef ends fill:#F6F4EF,stroke:#E3DFD6,stroke-width:1px,color:#121417;
+  class A,E,G ends
+  linkStyle 0,1,2,3 stroke:#F04E23,stroke-width:2px;

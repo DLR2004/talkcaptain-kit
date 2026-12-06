@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkCaptain email</title>
+<!--
+  A simple branded email for one-to-one messages: the logo, the letter, one ink button, the footer.
+  1. Edit the words below. 2. Open this file in Chrome, select all (Cmd or Ctrl + A) and copy.
+  3. Paste into a new message in Gmail, Outlook or Apple Mail, and send it to yourself first.
+  When you copy, the logo's address switches to the same file hosted on talkcaptain.com, so it
+  shows in the recipient's inbox (a file on your computer wouldn't travel).
+  Mail apps can't load web fonts reliably: Satoshi shows where the reader has it, the system font elsewhere.
+  Preview, from the kit's root:
+    sh tools/still.sh design-system/templates/email.html design-system/templates/previews/email.png 680 830
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   Every claim comes from design-system/brand/facts.md, word for word (keep its apostrophes).
+   One ask, one button. The sign-off names only Vivek Kumar, or the person who sends it.
+   Leave a line empty ("") to drop it. */
+const WORDS = {
+  subject: "Every call answered. Every lead called back.",
+  preheader: "AI voice & chat agents for growing teams",
+  greeting: "Hello,",
+  paragraphs: [
+    "TalkCaptain designs, builds and runs AI voice and chat agents for growing businesses: agents that answer every call, call every lead back, book the next step and hand warm conversations to your team.",
+    "Every agent starts with a free 30-minute call and is shaped around your calls, your words and your rules.",
+    "After the call we send a proposal for your business: what we'll build and what it costs.",
+  ],
+  button: { label: "Book a free call", href: "https://talkcaptain.com/book" },
+  name: "Vivek Kumar",
+  role: "Co-founder, TalkCaptain",
+  company: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.",
+  address: "Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom",
+  email: "contact@talkcaptain.com",
+  copyright: "© 2026 Softechinfra Limited. All rights reserved.",
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+</head>
+<body style="margin:0;padding:0;background:#F6F4EF;-webkit-font-smoothing:antialiased">
+<div data-w="preheader" style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#F6F4EF"></div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6F4EF">
+  <tr>
+    <td align="center" style="padding:40px 16px 48px">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif">
+
+        <!-- THE LETTER: a white card with the logo on top -->
+        <tr>
+          <td style="background:#FFFFFF;border:1px solid #E3DFD6;border-radius:24px;padding:0">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding:32px 40px 26px;border-bottom:1px solid #E3DFD6">
+                  <a href="https://talkcaptain.com" style="text-decoration:none"><img src="../logo/full-logo/talkcaptain-logo-color-600w.png" data-hosted="https://talkcaptain.com/brand/talkcaptain-logo-email.png" alt="TalkCaptain" width="150" height="40" style="display:block;width:150px;height:40px;border:0"></a>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:34px 40px 40px;color:#121417">
+                  <p data-w="greeting" style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#121417"></p>
+                  <div data-paragraphs></div>
+                  <!-- BUTTON: one per email, ink, for the single ask -->
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 32px">
+                    <tr>
+                      <td style="background:#121417;border-radius:100px">
+                        <a data-button href="#" style="display:inline-block;padding:14px 26px;font-size:15px;line-height:18px;font-weight:500;letter-spacing:-0.005em;color:#FFFFFF;text-decoration:none;border-radius:100px"></a>
+                      </td>
+                    </tr>
+                  </table>
+                  <p style="margin:0;font-size:16px;line-height:1.5;color:#121417"><span data-w="name" style="font-weight:500"></span><br><span data-w="role" style="font-size:14px;color:#4A4F57"></span></p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- FOOTER: the company line and the address from facts.md, nothing more -->
+        <tr>
+          <td style="padding:26px 24px 0;font-size:12px;line-height:1.6;color:#4A4F57">
+            <p data-w="company" style="margin:0"></p>
+            <p data-w="address" style="margin:4px 0 0"></p>
+            <p style="margin:12px 0 0"><a data-mail href="#" style="color:#4A4F57;text-decoration:underline;text-decoration-color:#D6D0C4"></a> &nbsp;·&nbsp; <a href="https://talkcaptain.com" style="color:#4A4F57;text-decoration:underline;text-decoration-color:#D6D0C4">talkcaptain.com</a></p>
+            <p data-w="copyright" style="margin:12px 0 0;color:#4A4F57"></p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<script>
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  document.title = WORDS.subject || document.title;
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = WORDS[el.dataset.w];
+    if (v == null || v === "") el.remove(); else el.innerHTML = esc(v);
+  });
+  document.querySelector("[data-paragraphs]").outerHTML = WORDS.paragraphs.filter(Boolean)
+    .map((p) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#4A4F57">${esc(p)}</p>`).join("");
+  const button = document.querySelector("[data-button]");
+  if (WORDS.button && WORDS.button.label) { button.textContent = WORDS.button.label; button.href = WORDS.button.href; }
+  else button.closest("table").remove();
+  const mail = document.querySelector("[data-mail]");
+  mail.textContent = WORDS.email; mail.href = "mailto:" + WORDS.email;
+
+  // On copy, hand the mail app the email with hosted images and without this page's scripts.
+  document.addEventListener("copy", (e) => {
+    const sel = getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    const box = document.createElement("div");
+    for (let i = 0; i < sel.rangeCount; i++) box.append(sel.getRangeAt(i).cloneContents());
+    box.querySelectorAll("script, style, link, title").forEach((n) => n.remove());
+    box.querySelectorAll("img[data-hosted]").forEach((img) => { img.src = img.dataset.hosted; img.removeAttribute("data-hosted"); });
+    e.clipboardData.setData("text/html", box.innerHTML);
+    e.clipboardData.setData("text/plain", sel.toString());
+    e.preventDefault();
+  });
+</script>
+</body>
+</html>

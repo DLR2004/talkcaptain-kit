@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkCaptain slides (16:9, 1920 × 1080)</title>
+<!--
+  A 16:9 deck at 1920 × 1080: cover, section divider, content, client story, sample call, close.
+  - Present: open this file in Chrome and go full screen. Arrow keys, Page Up/Down and the space bar
+    move between slides; each slide scales to fit the window.
+  - PDF: print (Cmd or Ctrl + P), Save as PDF, Margins: None, Background graphics: on. One slide a page.
+  - One slide as a PNG: add #slide-N to the address and render from the kit's root, for example
+      sh tools/still.sh "design-system/templates/slides.html#slide-3" design-system/templates/previews/slides-3-content.png 1920 1080
+  To add a slide, copy a <section class="slide"> below and give it the next id.
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   Every line comes from design-system/brand/facts.md, word for word. Never invent a claim,
+   a client, a figure or a quote. Wrap one phrase in *stars* to set it in coral (one per slide).
+   \n starts a new line.
+   - story: only a client listed in facts.md section 7, with its figures and labels exactly as
+     listed there. The figures are the client's own, never TalkCaptain's results.
+   - call: a sample call always carries its disclosure from facts.md section 8, word for word.
+     "Example call" goes with scripted examples, "Real AI call" only with the six recordings.
+     Speakers are "Agent" and "Caller": never a person's name. */
+const WORDS = {
+  cover: {
+    title: "Every call answered.\nEvery lead called back.",
+    subtitle: "AI voice & chat agents for growing teams",
+    footer: "talkcaptain.com",
+    captain: "hello",
+  },
+  divider: {
+    number: "01",
+    eyebrow: "What the agents do",
+    title: "One team of AI agents for every first conversation.",
+  },
+  content: {
+    eyebrow: "Lead callback",
+    title: "Every lead *called back*.",
+    intro: "Voice, chat and automation working together, so no lead waits and no call goes unanswered.",
+    steps: [
+      { icon: "lightning", label: "The enquiry", text: "A portal, ad or website enquiry triggers a call within a minute." },
+      { icon: "phone-outgoing", label: "The call", text: "The agent qualifies them, follows up and books the meeting before interest fades." },
+      { icon: "calendar-check", label: "The handover", text: "A clean summary, an updated CRM, a booked slot and an alert to the right person, the moment the call ends." },
+    ],
+  },
+  story: {
+    eyebrow: "Education · India, with learners worldwide",
+    title: "TalkDrill: an AI English tutor you talk to, powered by TalkCaptain",
+    figures: [
+      { value: "100K+", label: "AI tutor sessions" },
+      { value: "30K+", label: "learners" },
+      { value: "100K", label: "clicks from Google search a month" },
+      { value: "4.7/5", label: "learners’ rating of its human tutors" },
+    ],
+    badge: "Powered by TalkCaptain",
+    source: "TalkDrill’s own figures, from talkcaptain.com/work/talkdrill",
+  },
+  call: {
+    eyebrow: "Hear a call",
+    title: "Every call *answered*.",
+    body: "Day or night, the agent picks up, answers questions, routes what’s urgent and books straight into your calendar.",
+    callTitle: "Booking an appointment",
+    callContext: "Inbound call",
+    badge: "Example call",
+    time: "0:12 / 0:31",
+    lines: [
+      { speaker: "Agent", text: "I can book you in for nine tomorrow. Does that work?", current: true },
+      { speaker: "Caller", text: "Yes, nine is fine." },
+    ],
+    disclosure: "Example call. Both voices are AI. Business details are fictional.",
+  },
+  closing: {
+    title: "Talk to an AI automation expert.",
+    button: "Book a free call",
+    contact: "contact@talkcaptain.com  ·  talkcaptain.com",
+  },
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  html, body { margin: 0 }
+  body {
+    background: var(--tc-color-ink); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); -webkit-font-smoothing: antialiased;
+  }
+  /* Deck view: every slide scaled to fit the window, one per screen. */
+  html { scroll-snap-type: y mandatory; --s: 0.5 }
+  .frame {
+    width: 100vw; height: 100vh; display: grid; place-items: center; scroll-snap-align: center; overflow: hidden;
+  }
+  .fit { width: calc(1920px * var(--s)); height: calc(1080px * var(--s)); }
+  .slide {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden; box-sizing: border-box;
+    transform: scale(var(--s)); transform-origin: 0 0;
+    background: var(--tc-color-canvas);
+  }
+  /* One slide at full size (#slide-N), for still.sh */
+  body.single { background: var(--tc-color-canvas) }
+  body.single .frame { width: auto; height: auto; display: block }
+  body.single .fit { width: 1920px; height: 1080px }
+  body.single .slide { transform: none }
+  body.single .frame:not(.shown) { display: none }
+
+  /* Shared pieces */
+  .eyebrow { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tc-color-coral) }
+  .hl { color: var(--tc-color-coral) }
+  .foot { position: absolute; left: 120px; right: 120px; bottom: 72px; display: flex; align-items: center; justify-content: space-between }
+  .foot img { height: 36px; display: block }
+  .num { font-size: 22px; font-weight: 500; color: var(--tc-color-ink-faint); font-variant-numeric: tabular-nums }
+  .on-ink .num { color: rgb(255 255 255 / 0.55) }
+  .bars { display: flex; align-items: center }
+  .bars span { flex: 1; border-radius: 100px }
+
+  /* 1. Cover */
+  .cover .logo { position: absolute; left: 120px; top: 104px; height: 60px }
+  .cover .copy { position: absolute; left: 120px; top: 356px; width: 1080px }
+  .cover h1 { margin: 0; font-weight: 500; font-size: 108px; line-height: 1.02; letter-spacing: -0.045em }
+  .cover .sub { margin: 44px 0 0; font-size: 40px; line-height: 1.35; letter-spacing: -0.005em; color: var(--tc-color-ink-soft) }
+  .cover .url { position: absolute; left: 120px; bottom: 104px; font-size: 28px; font-weight: 500; color: var(--tc-color-ink-soft) }
+  .cover .stage { position: absolute; right: 96px; top: 96px; bottom: 96px; width: 600px; border-radius: var(--tc-radius-band); background: var(--tc-color-coral-soft) }
+  .cover .stage .captain { position: absolute; left: 50%; top: 92px; width: 440px; transform: translateX(-50%) }
+  .cover .stage .bars { position: absolute; left: 64px; right: 64px; bottom: 72px; height: 130px; gap: 11px }
+  .cover .stage .bars span { background: var(--tc-color-wave) }
+  .cover .stage .bars span:first-child { background: var(--tc-color-coral) }
+
+  /* 2. Section divider, on ink */
+  .on-ink { background: var(--tc-color-ink); color: #fff }
+  .divider .logo { position: absolute; left: 120px; top: 104px; height: 44px }
+  .divider .num { position: absolute; right: 120px; top: 114px }
+  .divider .copy { position: absolute; left: 120px; top: 330px; width: 1500px }
+  .divider h2 { margin: 30px 0 0; font-weight: 500; font-size: 124px; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance }
+  .divider .bars { position: absolute; left: 120px; right: 120px; bottom: 104px; height: 150px; gap: 10px }
+  .divider .bars span { background: rgb(255 255 255 / 0.3) }
+  .divider .bars span.lead { background: var(--tc-color-coral) }
+
+  /* 3. Content */
+  .content .head { position: absolute; left: 120px; right: 120px; top: 136px; display: flex; align-items: flex-end; justify-content: space-between; gap: 96px }
+  .content h2 { margin: 24px 0 0; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.04em }
+  .content .intro { margin: 0 0 10px; width: 640px; font-size: 30px; line-height: 1.45; color: var(--tc-color-ink-soft); text-wrap: pretty }
+  .steps { position: absolute; left: 120px; right: 120px; top: 412px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+  .step { background: #fff; border-radius: var(--tc-radius-card); box-shadow: inset 0 0 0 1px var(--tc-color-line); padding: 44px 44px 48px; min-height: 420px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px }
+  .chip { width: 72px; height: 72px; border-radius: 20px; background: var(--tc-color-surface-muted); color: var(--tc-color-ink); display: grid; place-items: center }
+  .chip svg { width: 36px; height: 36px }
+  .step .label { margin: 14px 0 0; font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em }
+  .step .label small { display: block; font-size: 22px; font-weight: 500; letter-spacing: 0.08em; color: var(--tc-color-ink-faint); margin-bottom: 12px; font-variant-numeric: tabular-nums }
+  .step p { margin: 0; font-size: 28px; line-height: 1.45; color: var(--tc-color-ink-soft) }
+
+  /* 4. Client story */
+  .story .copy { position: absolute; left: 120px; top: 136px; width: 1440px }
+  .story h2 { margin: 26px 0 0; font-weight: 500; font-size: 80px; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance }
+  .figures { position: absolute; left: 120px; right: 120px; top: 500px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px }
+  .figure { background: #fff; border-radius: var(--tc-radius-card); box-shadow: inset 0 0 0 1px var(--tc-color-line); padding: 44px 44px 48px; min-height: 290px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between }
+  .figure strong { font-weight: 500; font-size: 108px; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums }
+  .figure span { font-size: 28px; line-height: 1.35; color: var(--tc-color-ink-soft); text-wrap: balance }
+  .story .note { position: absolute; left: 120px; right: 120px; top: 842px; display: flex; align-items: center; gap: 24px }
+  .pill { display: inline-flex; align-items: center; gap: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--tc-color-line); border-radius: 100px; padding: 12px 24px 12px 18px; font-size: 24px; font-weight: 500; line-height: 1.2 }
+  .pill i { width: 10px; height: 26px; border-radius: 100px; background: var(--tc-color-coral) }
+  .story .source { font-size: 22px; color: var(--tc-color-ink-soft) }
+
+  /* 5. Sample call */
+  .call .copy { position: absolute; left: 120px; top: 276px; width: 700px }
+  .call h2 { margin: 24px 0 0; font-weight: 500; font-size: 96px; line-height: 1.04; letter-spacing: -0.04em }
+  .call .body { margin: 36px 0 0; font-size: 32px; line-height: 1.45; color: var(--tc-color-ink-soft); text-wrap: pretty }
+  .player {
+    position: absolute; right: 120px; top: 196px; width: 900px; box-sizing: border-box;
+    background: #fff; border-radius: var(--tc-radius-card); box-shadow: inset 0 0 0 1px var(--tc-color-line), var(--tc-shadow-lift);
+    padding: 40px 44px 34px;
+  }
+  .p-head { display: flex; align-items: center; gap: 22px }
+  .p-head img { width: 76px; height: 76px; object-fit: contain }
+  .p-head div { flex: 1 }
+  .p-head h3 { margin: 0; font-size: 30px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em }
+  .p-head p { margin: 4px 0 0; font-size: 22px; color: var(--tc-color-ink-faint) }
+  .badge { border-radius: 100px; background: var(--tc-color-surface-muted); padding: 7px 16px; font-size: 20px; font-weight: 500; color: var(--tc-color-ink-soft); white-space: nowrap }
+  .p-play { display: flex; align-items: center; gap: 24px; margin-top: 34px }
+  .p-btn { width: 80px; height: 80px; border-radius: 50%; background: var(--tc-color-ink); color: #fff; display: grid; place-items: center; flex: none }
+  .p-btn svg { width: 32px; height: 32px; margin-left: 4px }
+  .p-play .bars { flex: 1; height: 64px; gap: 4px }
+  .p-play .bars span { background: var(--tc-color-line) }
+  .p-play .bars span.played { background: var(--tc-color-coral) }
+  .p-time { font-size: 22px; color: var(--tc-color-ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap }
+  .p-lines { list-style: none; margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid var(--tc-color-line); display: grid; gap: 8px }
+  .p-lines li { display: flex; gap: 22px; padding: 18px 18px; border-radius: 22px }
+  .p-lines li.current { background: rgb(240 78 35 / 0.07) }
+  .p-lines li:not(.current) { opacity: 0.5 }
+  .p-lines b { width: 108px; flex: none; padding-top: 5px; font-size: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tc-color-ink-faint) }
+  .p-lines li.agent b { color: var(--tc-color-coral) }
+  .p-lines span { font-size: 28px; line-height: 1.45; color: var(--tc-color-ink) }
+  .p-foot { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--tc-color-line); font-size: 21px; line-height: 1.4; color: var(--tc-color-ink-soft) }
+
+  /* 6. Close, on ink */
+  .closing .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center }
+  .closing .logo { height: 124px }
+  .closing h2 { margin: 88px 0 0; font-weight: 500; font-size: 64px; line-height: 1.1; letter-spacing: -0.035em }
+  .closing .btn { margin-top: 52px; display: inline-flex; align-items: center; height: 84px; padding: 0 44px; border-radius: 100px; background: var(--tc-color-coral); font-size: 28px; font-weight: 500; letter-spacing: -0.005em; color: #fff }
+  .closing .contact { margin: 40px 0 0; font-size: 28px; color: rgb(255 255 255 / 0.7); white-space: pre }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0 }
+    html { scroll-snap-type: none }
+    body { background: none }
+    .frame, body.single .frame:not(.shown) { width: 1920px; height: 1080px; display: block; break-after: page }
+    .fit { width: 1920px; height: 1080px }
+    .slide { transform: none }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame"><div class="fit"><section class="slide cover" id="slide-1" aria-label="Cover">
+  <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+  <div class="copy">
+    <h1 data-w="cover.title"></h1>
+    <p class="sub" data-w="cover.subtitle"></p>
+  </div>
+  <div class="url" data-w="cover.footer"></div>
+  <div class="stage" aria-hidden="true">
+    <div class="bars" data-bars="28" data-lead="0"></div>
+    <img class="captain" data-captain="cover.captain" alt="">
+  </div>
+</section></div></div>
+
+<div class="frame"><div class="fit"><section class="slide divider on-ink" id="slide-2" aria-label="Section divider">
+  <img class="logo" src="../logo/full-logo/talkcaptain-logo-white.svg" alt="TalkCaptain">
+  <div class="num" data-w="divider.number"></div>
+  <div class="copy">
+    <p class="eyebrow" data-w="divider.eyebrow"></p>
+    <h2 data-w="divider.title"></h2>
+  </div>
+  <div class="bars" data-bars="72" data-lead="9" aria-hidden="true"></div>
+</section></div></div>
+
+<div class="frame"><div class="fit"><section class="slide content" id="slide-3" aria-label="Content">
+  <div class="head">
+    <div>
+      <p class="eyebrow" data-w="content.eyebrow"></p>
+      <h2 data-w="content.title"></h2>
+    </div>
+    <p class="intro" data-w="content.intro"></p>
+  </div>
+  <div class="steps" data-steps></div>
+  <div class="foot"><img src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain"><span class="num">3</span></div>
+</section></div></div>
+
+<div class="frame"><div class="fit"><section class="slide story" id="slide-4" aria-label="Client story">
+  <div class="copy">
+    <p class="eyebrow" data-w="story.eyebrow"></p>
+    <h2 data-w="story.title"></h2>
+  </div>
+  <div class="figures" data-figures></div>
+  <div class="note">
+    <span class="pill"><i aria-hidden="true"></i><span data-w="story.badge"></span></span>
+    <span class="source" data-w="story.source"></span>
+  </div>
+  <div class="foot"><img src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain"><span class="num">4</span></div>
+</section></div></div>
+
+<div class="frame"><div class="fit"><section class="slide call" id="slide-5" aria-label="Sample call">
+  <div class="copy">
+    <p class="eyebrow" data-w="call.eyebrow"></p>
+    <h2 data-w="call.title"></h2>
+    <p class="body" data-w="call.body"></p>
+  </div>
+  <div class="player">
+    <div class="p-head">
+      <img src="../captain/expressions/captain-talking.svg" alt="">
+      <div><h3 data-w="call.callTitle"></h3><p data-w="call.callContext"></p></div>
+      <span class="badge" data-w="call.badge"></span>
+    </div>
+    <div class="p-play">
+      <span class="p-btn" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path data-icon="play"/></svg></span>
+      <div class="bars" data-bars="56" data-played="0.39" aria-hidden="true"></div>
+      <span class="p-time" data-w="call.time"></span>
+    </div>
+    <ul class="p-lines" data-lines></ul>
+    <p class="p-foot" data-w="call.disclosure"></p>
+  </div>
+  <div class="foot"><img src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain"><span class="num">5</span></div>
+</section></div></div>
+
+<div class="frame"><div class="fit"><section class="slide closing on-ink" id="slide-6" aria-label="Close">
+  <div class="center">
+    <img class="logo" src="../logo/full-logo/talkcaptain-logo-white.svg" alt="TalkCaptain">
+    <h2 data-w="closing.title"></h2>
+    <span class="btn" data-w="closing.button"></span>
+    <p class="contact" data-w="closing.contact"></p>
+  </div>
+</section></div></div>
+
+<script>
+  const ICONS = {
+    "lightning": "M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z",
+    "phone-outgoing": "M146.34,109.66a8,8,0,0,1,0-11.32L180.69,64H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8V96a8,8,0,0,1-16,0V75.31l-34.34,34.35a8,8,0,0,1-11.32,0Zm77.54,73.42A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.51l21.12,47.16,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,15.93,15.93,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.06-24.35,20.72a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z",
+    "calendar-check": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z",
+    "play": "M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z",
+  };
+  // Phosphor icons (regular weight, MIT licence), drawn inline.
+  const icon = (name) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), WORDS);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const fmt = (s) => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>').replace(/\n/g, "<br>");
+
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = get(el.dataset.w);
+    if (v == null || v === "") el.remove(); else el.innerHTML = fmt(v);
+  });
+  document.querySelectorAll("[data-captain]").forEach((img) => { img.src = `../captain/expressions/captain-${get(img.dataset.captain) || "smile"}.svg`; });
+  document.querySelectorAll("[data-icon]").forEach((p) => p.setAttribute("d", ICONS[p.dataset.icon]));
+
+  document.querySelector("[data-steps]").innerHTML = WORDS.content.steps.map((s, i) => `
+    <article class="step">
+      <span class="chip">${icon(s.icon)}</span>
+      <h3 class="label"><small>${String(i + 1).padStart(2, "0")}</small>${fmt(s.label)}</h3>
+      <p>${fmt(s.text)}</p>
+    </article>`).join("");
+  document.querySelector("[data-figures]").innerHTML = WORDS.story.figures.map((f) => `
+    <div class="figure"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join("");
+  document.querySelector("[data-lines]").innerHTML = WORDS.call.lines.map((l) => `
+    <li class="${l.speaker === "Agent" ? "agent" : "caller"}${l.current ? " current" : ""}"><b>${esc(l.speaker)}</b><span>${esc(l.text)}</span></li>`).join("");
+
+  // Voice bars: the C's rounded bars, one in coral (still, from the website's formula).
+  document.querySelectorAll("[data-bars]").forEach((row) => {
+    const n = Number(row.dataset.bars), lead = row.dataset.lead == null ? -1 : Number(row.dataset.lead);
+    const played = row.dataset.played ? Math.round(Number(row.dataset.played) * n) : -1;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const h = (lead === 0 && i === 0) ? 34 : Math.round(18 + 70 * Math.sin(Math.PI * t) ** 0.9 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7))));
+      const bar = document.createElement("span");
+      bar.style.height = h + "%";
+      if (i === lead) bar.className = "lead";
+      if (i < played) bar.className = "played";
+      row.append(bar);
+    }
+  });
+
+  // #slide-N shows one slide at full size; otherwise the deck fits each slide to the window.
+  const frames = [...document.querySelectorAll(".frame")];
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  if (m && frames[m[1] - 1]) {
+    document.body.classList.add("single");
+    frames[m[1] - 1].classList.add("shown");
+  } else {
+    const fit = () => document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1920, innerHeight / 1080));
+    fit(); addEventListener("resize", fit);
+    const current = () => Math.round(scrollY / innerHeight);
+    addEventListener("keydown", (e) => {
+      const next = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+      if (!next && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      const to = e.key === "Home" ? 0 : e.key === "End" ? frames.length - 1 : Math.max(0, Math.min(frames.length - 1, current() + next));
+      frames[to].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+</script>
+</body>
+</html>

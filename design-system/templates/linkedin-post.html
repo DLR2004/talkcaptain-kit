@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TalkCaptain LinkedIn post image (1200 × 1200, 1080 × 1350)</title>
+<!--
+  A LinkedIn post image in two sizes from one file: square (1200 × 1200, the default) and portrait
+  (1080 × 1350, add #1080x1350 to the address). Edit the words below, then render from the kit's root:
+    sh tools/still.sh design-system/templates/linkedin-post.html design-system/templates/previews/linkedin-post-1200x1200.png 1200 1200
+    sh tools/still.sh "design-system/templates/linkedin-post.html#1080x1350" design-system/templates/previews/linkedin-post-1080x1350.png 1080 1350
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   Every line comes from design-system/brand/facts.md, word for word. Never invent a claim.
+   Wrap one phrase of the headline in *stars* to set it in coral (one per image, or none).
+   captain: one of the 12 expressions in design-system/captain/expressions/. */
+const WORDS = {
+  eyebrow: "Lead callback",
+  headline: "New leads get a call *within a minute*.",
+  body: "The agent qualifies them, follows up and books the meeting before interest fades.",
+  url: "talkcaptain.com",
+  captain: "got-it",
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  html, body { margin: 0 }
+  body {
+    --w: 1200px; --h: 1200px; --pad: 88px;
+    width: var(--w); height: var(--h); position: relative; overflow: hidden;
+    background: var(--tc-color-canvas); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); -webkit-font-smoothing: antialiased;
+  }
+  body.portrait { --w: 1080px; --h: 1350px; --pad: 80px }
+  .logo { position: absolute; left: var(--pad); top: var(--pad); height: 50px; display: block }
+  .copy { position: absolute; left: var(--pad); right: var(--pad); top: 236px }
+  .eyebrow { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tc-color-coral) }
+  h1 { margin: 22px 0 0; font-weight: 500; font-size: 96px; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; max-width: 980px }
+  .hl { color: var(--tc-color-coral) }
+  .body { margin: 30px 0 0; font-size: 34px; line-height: 1.4; letter-spacing: -0.005em; color: var(--tc-color-ink-soft); max-width: 880px; text-wrap: pretty }
+  .band {
+    position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); height: 340px;
+    border-radius: var(--tc-radius-band); background: var(--tc-color-coral-soft);
+  }
+  .bars { position: absolute; left: 56px; width: 470px; top: 64px; height: 128px; display: flex; align-items: center; gap: 9px }
+  .bars span { flex: 1; border-radius: 100px; background: var(--tc-color-wave) }
+  .bars span:first-child { background: var(--tc-color-coral) }
+  .url { position: absolute; left: 56px; bottom: 52px; font-size: 26px; font-weight: 500; color: var(--tc-color-ink) }
+  .captain { position: absolute; right: 64px; bottom: 30px; width: 270px; display: block }
+
+  body.portrait .copy { top: 248px }
+  body.portrait h1 { font-size: 94px }
+  body.portrait .body { font-size: 33px }
+  body.portrait .band { height: 488px }
+  body.portrait .bars { top: 104px; width: 430px; height: 160px }
+  body.portrait .captain { width: 340px; right: 52px; bottom: 44px }
+</style>
+</head>
+<body>
+  <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+  <div class="copy">
+    <p class="eyebrow" data-w="eyebrow"></p>
+    <h1 data-w="headline"></h1>
+    <p class="body" data-w="body"></p>
+  </div>
+  <div class="band">
+    <div class="bars" data-bars="24" aria-hidden="true"></div>
+    <div class="url" data-w="url"></div>
+    <img class="captain" data-captain alt="">
+  </div>
+<script>
+  if (/1080x1350|portrait/.test(location.hash)) document.body.classList.add("portrait");
+  // Fill the words (one *phrase* in coral), the Captain and the voice bars.
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const fmt = (s) => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = WORDS[el.dataset.w];
+    if (v == null || v === "") el.remove(); else el.innerHTML = fmt(v);
+  });
+  document.querySelectorAll("[data-captain]").forEach((img) => { img.src = `../captain/expressions/captain-${WORDS.captain || "smile"}.svg`; });
+  document.querySelectorAll("[data-bars]").forEach((row) => {
+    const n = Number(row.dataset.bars);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const h = i === 0 ? 34 : Math.round(18 + 70 * Math.sin(Math.PI * t) ** 0.9 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7))));
+      const bar = document.createElement("span");
+      bar.style.height = h + "%";
+      row.append(bar);
+    }
+  });
+</script>
+</body>
+</html>

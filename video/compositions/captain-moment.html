@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB" data-duration="5">
+<head>
+<meta charset="utf-8">
+<title>Captain moment</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* The Captain, from his own files, beside a line. Params:
+     clip        one of his clips in design-system/motion/captain/: idle, hello, talk, listen,
+                 think, laugh, surprise, wink, sorry (plays once from 0.5 s and holds its last
+                 frame, which is his resting pose; "loop": true repeats it)
+     expression  or a still instead: smile, hello, talking, listening, thinking, got-it, sorry,
+                 curious, sleepy, confident, laughing, surprised (captain/README.md says when)
+     surface     the tile behind him: "white" or "coral-soft" (a clip is always on white)
+     eyebrow, headline, sub   the words, from facts.md (each optional); "\n" in the headline
+                 breaks the line where the sentence breaks
+     side        "right" (he's on the right) or "left"
+     duration    default: the clip plus a 1.5 s hold, or 5 s for a still
+     Never on ink or coral, never beside the logo or E2, one Captain per frame. */
+  .wrap { position: absolute; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); display: grid; grid-template-columns: 1fr 720px; gap: 100px; align-items: center; }
+  .wrap.left { grid-template-columns: 720px 1fr; }
+  .wrap.left .tile { order: -1; }
+  .copy { display: grid; gap: 34px; align-content: center; }
+  .copy .headline { font-size: 76px; white-space: pre-line; }
+  .tile { position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--r-band); overflow: hidden; background: var(--white); box-shadow: 0 0 0 var(--stroke) var(--line); }
+  .tile.coral-soft { background: var(--coral-soft); box-shadow: none; }
+  .tile .tc-expression { position: absolute; left: 14%; top: 12%; width: 72%; height: 76%; object-fit: contain; }
+  html[data-size="9x16"] .wrap, html[data-size="9x16"] .wrap.left { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 72px; align-content: center; }
+  html[data-size="9x16"] .wrap.left .tile { order: 0; }
+  html[data-size="9x16"] .tile { width: 820px; justify-self: center; }
+  html[data-size="9x16"] .copy .headline { font-size: 76px; }
+  html[data-size="1x1"] .wrap, html[data-size="1x1"] .wrap.left { grid-template-columns: 1fr; gap: 48px; align-content: center; }
+  html[data-size="1x1"] .wrap.left .tile { order: 0; }
+  html[data-size="1x1"] .tile { order: -1; width: 400px; }
+  html[data-size="1x1"] .copy { gap: 24px; }
+  html[data-size="1x1"] .copy .headline { font-size: 56px; }
+  html[data-size="1x1"] .copy .lead { font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { compose, esc } from './kit.js'
+  const CLIP_LENGTH = { idle: 4, hello: 3, talk: 5.2, listen: 3.6, think: 3.8, laugh: 3, surprise: 3, wink: 3, sorry: 3.2 }
+  compose({ clip: 'hello', loop: false, expression: '', surface: 'white', eyebrow: '', headline: '', sub: '', side: 'right' }, async ({ params, root, stage, clip, expression }) => {
+    const useClip = !params.expression
+    const surface = useClip ? 'white' : (params.surface === 'coral-soft' ? 'coral-soft' : 'white')
+    stage.innerHTML = `
+      <div class="wrap ${params.side === 'left' ? 'left' : ''}">
+        <div class="copy">
+          ${params.eyebrow ? `<p class="eyebrow rise" style="--at:0.4">${esc(params.eyebrow)}</p>` : ''}
+          ${params.headline ? `<h1 class="headline rise" style="--at:0.4; --d:100">${esc(params.headline)}</h1>` : ''}
+          ${params.sub ? `<p class="lead rise" style="--at:0.4; --d:260">${esc(params.sub)}</p>` : ''}
+        </div>
+        <div class="tile settle ${surface}" style="--at:0.2" id="tile">${useClip ? '' : expression(params.expression)}</div>
+      </div>`
+    if (useClip) clip(document.getElementById('tile'), params.clip, { at: 0.5, loop: params.loop === true })
+    const length = CLIP_LENGTH[params.clip] || 3
+    root.dataset.duration = Number(params.duration || (useClip ? 0.5 + length + 1.5 : 5))
+  })
+</script>
+</body>
+</html>

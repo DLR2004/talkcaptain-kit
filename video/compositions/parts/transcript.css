@@ -1,0 +1,41 @@
+/* A sample call's transcript, turn by turn (parts/transcript.js). Built from the call player and
+   the chat in design-system/components/conversation-components.md, at video scale. */
+.tx { position: absolute; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+  background: var(--white); border-radius: var(--r-card); box-shadow: 0 0 0 var(--stroke) var(--line), var(--lift); }
+.tx-head { display: flex; align-items: center; gap: 28px; padding: 30px 40px; border-bottom: var(--stroke) solid var(--line); }
+.tx-avatar { position: relative; width: 104px; aspect-ratio: 1; flex: none; }
+.tx-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tx-avatar .tc-character { width: 100%; }
+.tx-who { display: grid; gap: 6px; min-width: 0; flex: 1; }
+.tx-name { display: flex; align-items: center; gap: 16px; font-size: 38px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+.tx-name .badge { font-size: 22px; }
+.tx-context { font-size: 26px; line-height: 1.3; color: var(--ink-soft); }
+.tx-kind { flex: none; align-self: flex-start; margin-top: 6px; }
+.tx-thread { position: relative; overflow: hidden; background: var(--canvas); }
+.tx-scroll { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 26px; padding: 36px 40px 0; }
+.tx-turn { display: grid; gap: 10px; max-width: 80%; justify-items: start; }
+.tx-turn--caller { align-self: flex-end; justify-items: end; }
+.tx-label { font-size: 22px; line-height: 1; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--coral); }
+.tx-turn--caller .tx-label { color: var(--ink-soft); }
+.tx-bubble { padding: 20px 28px 22px; border-radius: var(--r-bubble) var(--r-bubble) var(--r-bubble) 8px; background: var(--white);
+  box-shadow: 0 0 0 var(--stroke) var(--line); font-size: 34px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.tx-turn--caller .tx-bubble { border-radius: var(--r-bubble) var(--r-bubble) 8px var(--r-bubble); background: var(--ink); color: #fff; box-shadow: none; }
+.tx-waves { position: absolute; left: 40px; right: 40px; bottom: 22px; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.tx-waves .tc-wave-row { height: 56px; }
+.tx-foot { padding: 22px 40px 24px; border-top: var(--stroke) solid var(--line); font-size: 24px; line-height: 1.35; color: var(--ink-soft); }
+
+html[data-size="9x16"] .tx-head { flex-wrap: wrap; gap: 20px 24px; padding: 30px 36px; }
+html[data-size="9x16"] .tx-who { flex: 1 1 calc(100% - 132px); }
+html[data-size="9x16"] .tx-kind { order: 3; margin: 0 0 0 128px; }
+html[data-size="9x16"] .tx-avatar { width: 104px; }
+html[data-size="9x16"] .tx-scroll { padding: 32px 32px 0; }
+html[data-size="9x16"] .tx-turn { max-width: 88%; }
+html[data-size="9x16"] .tx-waves { left: 32px; right: 32px; }
+html[data-size="9x16"] .tx-foot { padding: 22px 36px 26px; }
+html[data-size="1x1"] .tx-head { padding: 24px 32px; gap: 22px; }
+html[data-size="1x1"] .tx-avatar { width: 88px; }
+html[data-size="1x1"] .tx-name { font-size: 32px; }
+html[data-size="1x1"] .tx-context { font-size: 24px; }
+html[data-size="1x1"] .tx-bubble { font-size: 30px; padding: 16px 24px 18px; }
+html[data-size="1x1"] .tx-turn { max-width: 88%; }
+html[data-size="1x1"] .tx-scroll { padding: 28px 32px 0; gap: 20px; }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB" data-duration="5" data-bg="white">
+<head>
+<meta charset="utf-8">
+<title>End card</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Params:
+     theme     "light" (white, the colour logo) or "dark" (ink, the white logo), as the brand's own
+               end cards in design-system/social/
+     line      optional, one line from facts.md above the address (for example the home headline)
+     url       the address under the logo (default talkcaptain.com)
+     motion    "reveal" (the logo builds in, once) or "still" (the logo fades in)
+     duration  default 5 s; the last 1.5 s or more is a hold
+     The Captain never appears here: not on ink, and never beside the logo. */
+  .center { position: absolute; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); display: grid; place-content: center; justify-items: center; text-align: center; }
+  .mark { width: 860px; }
+  .line { margin-top: 84px; max-width: 1240px; font-size: 48px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: var(--ink); text-wrap: balance; }
+  .url { margin-top: 64px; font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-soft); }
+  .line + .url { margin-top: 28px; font-size: 40px; }
+  html[data-theme="dark"] .line { color: #fff; }
+  html[data-theme="dark"] .url { color: rgb(255 255 255 / 0.7); }
+  html[data-size="9x16"] .mark { width: 820px; }
+  html[data-size="9x16"] .line { max-width: 860px; font-size: 52px; }
+  html[data-size="1x1"] .mark { width: 760px; }
+  html[data-size="1x1"] .line { max-width: 860px; font-size: 44px; margin-top: 64px; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="center" id="center"><div class="mark" id="mark"></div></div></div>
+<script type="module">
+  import { compose, esc } from './kit.js'
+  compose({ theme: 'light', line: '', url: 'talkcaptain.com', motion: 'reveal' }, async ({ params, root, logo }) => {
+    const on = params.theme === 'dark' ? 'dark' : 'light'
+    const center = document.getElementById('center')
+    const reveal = params.motion !== 'still'
+    const layer = await logo(document.getElementById('mark'), { motion: reveal ? 'reveal' : 'still', on, at: 0.3 })
+    if (!reveal) { layer.classList.add('fade'); layer.style.setProperty('--at', 0.3) }
+    const textAt = reveal ? 1.5 : 0.7
+    if (params.line) center.insertAdjacentHTML('beforeend', `<p class="line rise" style="--at:${textAt}">${esc(params.line)}</p>`)
+    if (params.url) center.insertAdjacentHTML('beforeend', `<p class="url rise" style="--at:${textAt}; --d:${params.line ? 120 : 0}">${esc(params.url)}</p>`)
+    root.dataset.duration = Number(params.duration || 5)
+  })
+</script>
+</body>
+</html>

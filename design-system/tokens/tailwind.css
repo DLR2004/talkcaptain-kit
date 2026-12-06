@@ -1,0 +1,242 @@
+/*
+ * TalkCaptain tokens for Tailwind 4, with the live site's names (talkcaptain.com, src/app/globals.css).
+ *
+ *   @import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
+ *   @import "tailwindcss";
+ *   @import "./tailwind.css";   (the path to this file)
+ *
+ * The font import must come first in your stylesheet (or use the <link> in typography.md):
+ * an @import inside this file would land mid-file in Tailwind's output, where browsers ignore it.
+ * Satoshi loads from the Fontshare API. The font files are never committed or passed on.
+ *
+ * Then: bg-canvas, text-ink, bg-accent, rounded-card, shadow-lift, max-w-content, tablet:, desktop:,
+ * and the text styles t-display, t-h2, t-h3, t-body-lg, t-body, t-small, t-eyebrow.
+ *
+ * Like the site, this clears Tailwind's default colours and breakpoints: only brand values exist.
+ * Plain CSS projects use tokens.css (--tc-*) instead. Guide: README.md in this folder.
+ */
+
+@theme {
+  /* Breakpoints: phone is the base (up to 809.98 px) */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+
+  /* Colour */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-canvas: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efece5;
+  --color-ink: #121417;
+  --color-ink-hover: #2b2f36; /* primary button hover */
+  --color-ink-soft: #4a4f57;
+  --color-ink-faint: #8a8f97; /* about 3:1: placeholders and decoration only */
+  --color-line: #e3dfd6;
+  --color-accent: #f04e23; /* coral: the one signal colour */
+  --color-accent-soft: #fce3d9;
+  --color-accent-hover: #d8401a;
+  --color-accent-line: #f2c1b2; /* the wave colour: motif bars, the border of a playing card */
+  --color-line-strong: #d6d0c4; /* unplayed waveform bars on muted fills, link underlines */
+  --color-success: #1fb36b; /* live and done: dots and ticks */
+  --color-danger: #d93a2b; /* errors, ending a call */
+  --color-nav-glass: rgb(246 244 239 / 0.86); /* canvas at 86%, over a 14px backdrop blur */
+
+  /* Type */
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+
+  /* Easing. The site's UI transitions use ease-spring (hovers, reveals) and ease-framer (links, colour). */
+  --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  /* From tokens.json: the brand's standard ease and its bounce (logo and Captain motion) */
+  --ease-standard: cubic-bezier(0.4, 0, 0.25, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  /* The one soft shadow for raised things */
+  --shadow-lift: 0 24px 60px 0 rgb(18 20 23 / 0.06);
+
+  /* Radius */
+  --radius-card: 24px;
+  --radius-tile: 20px; /* canvas tiles on a white band, tables */
+  --radius-band: 28px; /* the CTA band, hero agent cards, menu panels */
+  --radius-pill: 100px;
+  --radius-mark: 9px; /* small square chips */
+
+  /* Widths */
+  --container-content: 1120px; /* section content */
+  --container-hero: 920px; /* the home hero's copy column */
+  --container-headline: 900px; /* an index page's title with nothing beside it */
+  --container-lede: 680px; /* the intro under a hero title */
+  --container-title: 640px; /* section title blocks */
+  --container-bar: 1200px; /* the nav bar (1120 + 2 × 40 padding) */
+}
+
+/* Text styles: size, line height, tracking and weight. Phone is the base; tablet from 810px; desktop from 1200px. */
+@utility t-display {
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @variant tablet {
+    font-size: 56px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  @variant desktop {
+    font-size: 76px;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+}
+
+@utility t-h2 {
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  @variant tablet {
+    font-size: 42px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  @variant desktop {
+    font-size: 52px;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+}
+
+@utility t-h3 {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  @variant tablet {
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  @variant desktop {
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility t-body-lg {
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: balance;
+  @variant tablet {
+    font-size: 18px;
+    letter-spacing: -0.005em;
+  }
+  @variant desktop {
+    font-size: 19px;
+    letter-spacing: -0.005em;
+  }
+}
+
+@utility t-body {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  @variant tablet {
+    font-size: 16px;
+  }
+}
+
+@utility t-small {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.45;
+  @variant tablet {
+    font-size: 14px;
+  }
+}
+
+/* Small print under a button, field errors */
+@utility t-note {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Form labels, breadcrumbs */
+@utility t-label {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* One-line subtitles */
+@utility t-subhead {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+@utility t-eyebrow {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  @variant tablet {
+    font-size: 13px;
+  }
+}
+
+/* 1px rules that take no layout space (drawn inside the box) */
+@utility line-t {
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+@utility line-b {
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+
+/* A 2px coloured rule on top that takes no space, e.g. rule-top-accent */
+@utility rule-top-* {
+  box-shadow: inset 0 2px 0 --value(--color-*);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Tailwind 4 dropped the pointer cursor from buttons: bring it back */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Scroll reveals never hide content from people who ask for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

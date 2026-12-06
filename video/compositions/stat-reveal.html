@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-duration="6">
+<head>
+<meta charset="utf-8">
+<title>Stat reveal</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* One client figure, exactly as facts.md (section 7) writes it, with its label and its client.
+     Params:
+     client    the client's name, from facts.md section 7
+     sector    as facts.md gives it (for example "Education · India, with learners worldwide")
+     figure    the figure exactly as written ("100K+", "~800", "₹5 crore+"): never rounded,
+               never counted up, since every number on the way would be one we can't state
+     label     the figure's label exactly as written ("AI tutor sessions")
+     story     the story's line from facts.md (optional)
+     badge     "Powered by TalkCaptain", as every story carries it (optional)
+     duration  default 6 s
+     The figure describes the client's own business or product. It is never TalkCaptain's result,
+     rating or review, and client logos aren't in this kit. */
+  .wrap { position: absolute; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); display: grid; align-content: center; justify-items: start; }
+  .who { display: flex; align-items: baseline; gap: 18px; font-size: 32px; line-height: 1.2; }
+  .who b { font-weight: 500; color: var(--ink); }
+  .who span { color: var(--ink-soft); }
+  .fig { margin: 40px 0 0; font-size: 300px; line-height: 0.86; letter-spacing: -0.055em; font-weight: 500; color: var(--ink); }
+  .fig .mask { display: block; overflow: hidden; padding: 0.05em 0.04em 0.04em 0; margin: -0.05em -0.04em -0.04em 0; }
+  .fig .in { display: block; animation: lift 900ms var(--ease) calc(var(--at) * 1s) both; }
+  @keyframes lift { from { transform: translateY(105%); } }
+  .rule { width: 128px; height: 10px; margin-top: 44px; border-radius: 99px; background: var(--coral); transform-origin: 0 50%;
+    animation: stretch 700ms var(--ease) calc(var(--at) * 1s) both; }
+  @keyframes stretch { from { transform: scaleX(0); } }
+  .label { margin-top: 30px; font-size: 60px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; color: var(--ink); }
+  .foot { margin-top: 64px; padding-top: 36px; border-top: var(--stroke) solid var(--line); display: flex; align-items: center; gap: 28px; flex-wrap: wrap; max-width: 1680px; }
+  .foot .story { font-size: 34px; line-height: 1.35; color: var(--ink-soft); max-width: 1180px; text-wrap: balance; }
+  html[data-size="9x16"] .who { flex-direction: column; gap: 6px; }
+  html[data-size="9x16"] .fig { font-size: 240px; }
+  html[data-size="9x16"] .label { font-size: 56px; }
+  html[data-size="9x16"] .foot { flex-direction: column; align-items: flex-start; gap: 24px; }
+  html[data-size="1x1"] .fig { font-size: 220px; }
+  html[data-size="1x1"] .label { font-size: 48px; }
+  html[data-size="1x1"] .foot { margin-top: 44px; flex-direction: column; align-items: flex-start; gap: 20px; }
+  html[data-size="1x1"] .foot .story { font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="module">
+  import { compose, esc } from './kit.js'
+  compose({ client: '', sector: '', figure: '', label: '', story: '', badge: '' }, async ({ params, root, stage }) => {
+    if (!params.figure || !params.label || !params.client) throw new Error('stat-reveal needs client, figure and label, copied from facts.md section 7')
+    stage.innerHTML = `
+      <div class="wrap">
+        <p class="who fade" style="--at:0.3; margin:0"><b>${esc(params.client)}</b>${params.sector ? `<span>${esc(params.sector)}</span>` : ''}</p>
+        <p class="fig"><span class="mask"><span class="in" style="--at:0.55">${esc(params.figure)}</span></span></p>
+        <div class="rule" style="--at:1.0"></div>
+        <p class="label rise" style="--at:1.1; margin-bottom:0">${esc(params.label)}</p>
+        ${params.story || params.badge ? `<div class="foot fade" style="--at:1.7">
+          ${params.story ? `<p class="story" style="margin:0">${esc(params.story)}</p>` : ''}
+          ${params.badge ? `<span class="pill">${esc(params.badge)}</span>` : ''}
+        </div>` : ''}
+      </div>`
+    root.dataset.duration = Number(params.duration || 6)
+  })
+</script>
+</body>
+</html>

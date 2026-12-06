@@ -1,0 +1,14 @@
+{
+  "kind": "example",
+  "agent": "Jack",
+  "tag": "AI agent",
+  "context": "Home improvement · Outbound lead callback · free measure booked",
+  "source": "talkcaptain.com/calls, the example call \"Am I talking to a robot?\", turns 2 to 6, word for word",
+  "lines": [
+    { "speaker": "caller", "text": "Aye, that's me. That was fast." },
+    { "speaker": "agent", "text": "We try. Can I ask roughly what you're thinking? A full refit, or just doors and worktops?" },
+    { "speaker": "caller", "text": "Hang on. Wait a second. Am I talking to a robot?" },
+    { "speaker": "agent", "text": "Good ear. I'm an AI assistant, yes, and a quick one. I handle the first chat, so a real designer turns up knowing exactly what you want. Happy to carry on?" },
+    { "speaker": "caller", "text": "Well, at least you're honest. Go on, then." }
+  ]
+}

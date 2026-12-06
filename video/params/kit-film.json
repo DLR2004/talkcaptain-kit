@@ -1,0 +1,23 @@
+{
+  "category": "AI voice & chat agents for growing teams",
+  "cast": "One team of AI agents for every first conversation.",
+  "agents": [
+    { "name": "Amy", "who": "amy", "role": "Receptionist", "line": "Answers every call, handles questions and books appointments." },
+    { "name": "Jack", "who": "captain", "role": "Sales qualifier", "line": "Calls new leads back in seconds, qualifies them and books the meeting." },
+    { "name": "Zoe", "who": "zoe", "role": "Customer support", "line": "Resolves routine questions, tracks orders and hands tricky cases to a person." }
+  ],
+  "call": {
+    "kind": "example",
+    "agent": "Jack",
+    "tag": "AI agent",
+    "context": "Home improvement · Outbound lead callback · free measure booked",
+    "source": "talkcaptain.com/calls, the example call \"Am I talking to a robot?\", turns 4 to 6, word for word",
+    "pace": 0.2,
+    "lines": [
+      { "speaker": "caller", "text": "Hang on. Wait a second. Am I talking to a robot?" },
+      { "speaker": "agent", "text": "Good ear. I'm an AI assistant, yes, and a quick one. I handle the first chat, so a real designer turns up knowing exactly what you want. Happy to carry on?" },
+      { "speaker": "caller", "text": "Well, at least you're honest. Go on, then." }
+    ]
+  },
+  "end": { "line": "Every call answered. Every lead called back.", "url": "talkcaptain.com" }
+}

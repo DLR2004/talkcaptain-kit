@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TalkCaptain letter</title>
+<!-- TalkCaptain letter on letterhead (A4), also for a short confirmation after a call.
+     - Edit between CONTENT STARTS and CONTENT ENDS. Fill every [NEEDED: …] gap or delete the line.
+     - One page is the aim. Lead with what the reader asked for, then the one next step.
+     - Facts about TalkCaptain only from design-system/brand/facts.md, word for word. No prices unless a
+       person gives them to you for this letter.
+     - Make the PDF: sh design-system/documents/pdf.sh <this file> <out.pdf> -->
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+<main class="letterhead">
+
+  <div class="lh-top">
+    <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+    <div class="contact">talkcaptain.com<br>contact@talkcaptain.com</div>
+  </div>
+
+  <!-- CONTENT STARTS -->
+  <div class="letter-meta">
+    <div>
+      <span class="needed">[NEEDED: recipient's name]</span><br>
+      <span class="needed">[NEEDED: role, business]</span><br>
+      <span class="needed">[NEEDED: town, country]</span>
+    </div>
+    <div class="date"><span class="needed">[NEEDED: date, as 6 December 2026]</span></div>
+  </div>
+
+  <p class="subject"><span class="needed">[NEEDED: one plain line saying what this letter is about]</span></p>
+
+  <div class="letter-body">
+    <p>Dear <span class="needed">[NEEDED: first name]</span>,</p>
+
+    <!-- Opening: one or two sentences that answer why you're writing. -->
+    <p><span class="needed">[NEEDED: why you're writing, in one or two sentences: what they asked for, or what you agreed]</span></p>
+
+    <!-- Body: short paragraphs. Name things the reader recognises: their calls, their tools, their team. -->
+    <p><span class="needed">[NEEDED: what we propose or confirm, in plain words. Say what the agent will do and when it hands over to their team.]</span></p>
+
+    <p><span class="needed">[NEEDED: anything they need to do or send, such as their phone numbers, the tools to connect, or the documents the agent answers from]</span></p>
+
+    <!-- Close: the one next step, with a date. -->
+    <p><span class="needed">[NEEDED: the one next step, with a date]</span></p>
+
+    <div class="signoff">
+      <p>Kind regards,</p>
+      <p class="name"><span class="needed">[NEEDED: sender's name]</span></p>
+      <p class="small"><span class="needed">[NEEDED: role]</span>, TalkCaptain</p>
+    </div>
+  </div>
+  <!-- CONTENT ENDS -->
+
+</main>
+</body>
+</html>

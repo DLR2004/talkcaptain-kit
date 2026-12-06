@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkCaptain kit</title>
+<meta name="description" content="TalkCaptain's brand, writing, documentation, product UI and video systems in one place, for the people and AI agents who make things in its name.">
+<link rel="icon" href="design-system/logo/favicon/small-mark.svg" type="image/svg+xml">
+<link rel="icon" href="design-system/logo/favicon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="design-system/logo/favicon/favicon-180.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="design-system/tokens/tokens.css">
+<link rel="stylesheet" href="design-system/web-kit/wave/voice-wave.css">
+<style>
+  :root { --pad: 20px; --ink-hover: #2B2F36; --line-strong: #D6D0C4; --ease-spring: cubic-bezier(0.22, 1, 0.36, 1) }
+  *, *::before, *::after { box-sizing: border-box }
+  html { -webkit-text-size-adjust: 100% }
+  body {
+    margin: 0; background: var(--tc-color-canvas); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  img, svg { display: block; max-width: 100% }
+  a { color: inherit }
+  :focus-visible { outline: 2px solid var(--tc-color-coral); outline-offset: 2px }
+  ::selection { background: var(--tc-color-coral-soft) }
+  .wrap { width: min(1120px, 100% - 2 * var(--pad)); margin-inline: auto }
+  .i { width: 22px; height: 22px; fill: currentColor; flex: none }
+
+  .t-display { font-size: 42px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; margin: 0 }
+  .t-h2 { font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; margin: 0 }
+  .t-h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500; margin: 0 }
+  .t-body-lg { font-size: 17px; line-height: 1.5; text-wrap: balance; margin: 0; color: var(--tc-color-ink-soft) }
+  .t-small { font-size: 13px; line-height: 1.45; margin: 0 }
+  .t-eyebrow { font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase; color: var(--tc-color-coral); margin: 0 }
+  .soft { color: var(--tc-color-ink-soft) }
+  .faint { color: var(--tc-color-ink-faint) }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgb(246 244 239 / 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--tc-color-line) }
+  .nav-row { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px }
+  .nav-row > a img { width: 132px }
+  .nav-links { display: flex; gap: 2px }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--tc-color-ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 100px; white-space: nowrap }
+  .nav-links a:hover { color: var(--tc-color-ink); background: var(--tc-color-surface-muted) }
+  .nav-links .wide { display: none }
+
+  /* Hero */
+  .hero { position: relative; padding: 48px 0 128px; overflow: hidden }
+  .hero-in { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 22px }
+  /* The reveal's frame has room for the falling cap: pull it up so the letters sit where the static logo would (web-kit/README.md) */
+  .hero picture { --lw: 280px; display: block; width: var(--lw); margin: calc(var(--lw) * -0.0833) 0 calc(var(--lw) * -0.025 + 8px) }
+  .hero picture img { width: 100%; height: auto }
+  .hero .t-body-lg { max-width: 640px }
+  .row { display: flex; flex-wrap: wrap; gap: 12px }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 100px; font-size: 15px; line-height: 18px; font-weight: 500; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; transition: background-color 0.3s var(--ease-spring), translate 0.3s var(--ease-spring), scale 0.1s var(--ease-spring) }
+  .btn-primary { background: var(--tc-color-ink); color: #fff }
+  .btn-primary:hover { background: var(--ink-hover) }
+  .btn-secondary { background: #fff; color: var(--tc-color-ink); box-shadow: inset 0 0 0 1px var(--tc-color-line) }
+  .btn-secondary:hover { background: var(--tc-color-surface-muted) }
+  @media (prefers-reduced-motion: no-preference) { .btn:hover { translate: 0 -1px } .btn:active { scale: 0.98; translate: 0 0 } }
+  .wave-host { position: absolute; left: 0; right: 0; bottom: 16px; height: 88px; opacity: 0.8 }
+
+  /* Areas */
+  .areas { padding: 64px 0; background: #fff; border-block: 1px solid var(--tc-color-line) }
+  .head { display: grid; gap: 16px; margin-bottom: 40px }
+  .head .t-h2 { margin-top: 12px; max-width: 640px }
+  .grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) }
+  .grid > * { min-width: 0 }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 14px; text-decoration: none;
+    background: #fff; border: 1px solid var(--tc-color-line); border-radius: var(--tc-radius-card); padding: 24px;
+    transition: box-shadow 0.3s var(--ease-spring), translate 0.3s var(--ease-spring);
+  }
+  .card:hover { box-shadow: var(--tc-shadow-lift) }
+  @media (prefers-reduced-motion: no-preference) { .card:hover { translate: 0 -2px } }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px }
+  .chip { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tc-color-surface-muted); color: var(--tc-color-ink) }
+  .card .go { width: 20px; height: 20px; color: var(--tc-color-ink-faint); transition: translate 0.2s var(--ease-spring), color 0.2s }
+  .card:hover .go { translate: 4px 0; color: var(--tc-color-ink) }
+  .card p { margin: 0 }
+  .path { font-size: 12px; color: var(--tc-color-ink-soft); margin-top: auto !important; padding-top: 4px }
+  .feature { padding: 0; overflow: hidden }
+  .feature .body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1 }
+  .art { position: relative; height: 220px; background: var(--tc-color-canvas); border-bottom: 1px solid var(--tc-color-line); overflow: hidden }
+  .art-ds { background: var(--tc-color-coral-soft) }
+  .art-ds img.captain { position: absolute; left: 50%; bottom: 52px; width: 128px; transform: translateX(-50%) }
+  .art-ds .swatches { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 8px }
+  .art-ds .swatches i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(18 20 23 / 0.08) }
+  .art-ui { display: grid; place-items: center; padding: 20px }
+  .mini { width: min(320px, 100%); background: #fff; border: 1px solid var(--tc-color-line); border-radius: 20px; box-shadow: 0 24px 60px rgb(18 20 23 / 0.06); overflow: hidden }
+  .mini-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--tc-color-line) }
+  .mini-head img { width: 30px; height: 30px; object-fit: contain }
+  .mini-head b { font-size: 14px; font-weight: 500; display: block; line-height: 1.2 }
+  .mini-head span { font-size: 12px; color: var(--tc-color-ink-soft); display: inline-flex; gap: 6px; align-items: center }
+  .mini-head .badge { margin-left: auto; border-radius: 100px; background: var(--tc-color-surface-muted); padding: 2px 8px; font-size: 11px; font-weight: 500; color: var(--tc-color-ink-soft) }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tc-color-success) }
+  .mini-thread { background: var(--tc-color-canvas); padding: 12px; display: flex; flex-direction: column; gap: 6px }
+  .bubble { max-width: 88%; border-radius: 14px; padding: 7px 11px; font-size: 12.5px; line-height: 1.45 }
+  .bubble.agent { align-self: flex-start; background: #fff; border: 1px solid var(--tc-color-line); border-bottom-left-radius: 4px }
+  .bubble.you { align-self: flex-end; background: var(--tc-color-ink); color: #fff; border-bottom-right-radius: 4px }
+
+  /* Start */
+  .start { padding: 64px 0 72px }
+  .steps { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); counter-reset: step }
+  .step { background: #fff; border: 1px solid var(--tc-color-line); border-radius: var(--tc-radius-card); padding: 24px; display: grid; gap: 8px; align-content: start }
+  .step b { font-weight: 500; font-size: 16px }
+  .step .n { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--tc-color-ink-faint); font-variant-numeric: tabular-nums }
+  .ulink { font-weight: 500; color: var(--tc-color-ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px }
+  .ulink:hover { text-decoration-color: var(--tc-color-ink) }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; background: var(--tc-color-surface-muted); border-radius: 6px; padding: 1px 6px }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--tc-color-line); padding: 40px 0 48px }
+  .foot-in { display: grid; gap: 14px }
+  .foot-in img { width: 150px }
+  .foot-in p { margin: 0; font-size: 13px; color: var(--tc-color-ink-soft) }
+
+  @media (min-width: 600px) {
+    .grid.small { grid-template-columns: 1fr 1fr }
+    .nav-links .wide { display: inline-block }
+  }
+  @media (min-width: 810px) {
+    :root { --pad: 32px }
+    .nav-row { height: 72px }
+    .t-display { font-size: 56px; line-height: 1.04; letter-spacing: -0.035em }
+    .t-h2 { font-size: 42px; line-height: 1.08; letter-spacing: -0.03em }
+    .t-h3 { font-size: 21px; letter-spacing: -0.015em }
+    .t-body-lg { font-size: 18px; letter-spacing: -0.005em }
+    .t-small { font-size: 14px }
+    .t-eyebrow { font-size: 13px }
+    .hero { padding: 80px 0 176px }
+    .hero picture { --lw: 400px }
+    .wave-host { height: 150px; bottom: 0 }
+    .areas { padding: 88px 0 }
+    .head { grid-template-columns: 1fr minmax(0, 420px); align-items: end; gap: 40px; margin-bottom: 48px }
+    .grid.big { grid-template-columns: 1fr 1fr }
+    .grid { gap: 16px }
+    .steps { grid-template-columns: repeat(3, 1fr) }
+    .start { padding: 88px 0 96px }
+    .art { height: 240px }
+  }
+  @media (min-width: 1200px) {
+    :root { --pad: 40px }
+    .t-display { font-size: 76px; line-height: 1.02; letter-spacing: -0.04em }
+    .t-h2 { font-size: 52px; line-height: 1.06; letter-spacing: -0.035em }
+    .t-h3 { font-size: 22px }
+    .t-body-lg { font-size: 19px }
+    .hero { padding: 104px 0 200px }
+    .hero picture { --lw: 480px }
+    .areas { padding: 104px 0 }
+    .grid { gap: 20px }
+    .grid.small { grid-template-columns: repeat(4, 1fr) }
+    .art { height: 260px }
+    .start { padding: 104px 0 112px }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol>
+  <symbol id="i-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
+  <symbol id="i-pen-nib" viewBox="0 0 256 256"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol>
+  <symbol id="i-film-slate" viewBox="0 0 256 256"><path d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 256 256"><path d="M64,105V40a8,8,0,0,0-16,0v65a32,32,0,0,0,0,62v49a8,8,0,0,0,16,0V167a32,32,0,0,0,0-62Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,56,152Zm80-95V40a8,8,0,0,0-16,0V57a32,32,0,0,0,0,62v97a8,8,0,0,0,16,0V119a32,32,0,0,0,0-62Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,104Zm104,64a32.06,32.06,0,0,0-24-31V40a8,8,0,0,0-16,0v97a32,32,0,0,0,0,62v17a8,8,0,0,0,16,0V199A32.06,32.06,0,0,0,232,168Zm-32,16a16,16,0,1,1,16-16A16,16,0,0,1,200,184Z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+  <symbol id="i-plugs" viewBox="0 0 256 256"><path d="M149.66,138.34a8,8,0,0,0-11.32,0L120,156.69,99.31,136l18.35-18.34a8,8,0,0,0-11.32-11.32L88,124.69,69.66,106.34a8,8,0,0,0-11.32,11.32L64.69,124,41.37,147.31a32,32,0,0,0,0,45.26l5.38,5.37-28.41,28.4a8,8,0,0,0,11.32,11.32l28.4-28.41,5.37,5.38a32,32,0,0,0,45.26,0L132,191.31l6.34,6.35a8,8,0,0,0,11.32-11.32L131.31,168l18.35-18.34A8,8,0,0,0,149.66,138.34Zm-52.29,65a16,16,0,0,1-22.62,0L52.69,181.25a16,16,0,0,1,0-22.62L76,135.31,120.69,180Zm140.29-185a8,8,0,0,0-11.32,0l-28.4,28.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L124,64.69l-6.34-6.35a8,8,0,0,0-11.32,11.32l80,80a8,8,0,0,0,11.32-11.32L191.31,132l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,28.41-28.4A8,8,0,0,0,237.66,18.34Zm-34.35,79L180,120.69,135.31,76l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,203.31,97.37Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="#top" aria-label="TalkCaptain kit, back to the top"><img src="design-system/logo/full-logo/talkcaptain-logo-color.svg" alt=""></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="design-system/index.html">Design system</a>
+      <a class="wide" href="product-ui-kit/index.html">Product UI</a>
+      <a class="wide" href="AGENTS.md" data-md>For agents</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-top">
+    <div class="wave-host" data-wave aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="design-system/web-kit/logo/logo-reveal-color-still.svg">
+        <img src="design-system/web-kit/logo/logo-reveal-color.svg" alt="TalkCaptain" width="574" height="215" fetchpriority="high">
+      </picture>
+      <h1 class="t-display" id="h-top">Everything we make starts here.</h1>
+      <p class="t-body-lg">Our brand, writing, documentation, product UI and video systems in one place, for the people and AI agents who make things in TalkCaptain's name.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="design-system/index.html">Open the design system</a>
+        <a class="btn btn-secondary" href="AGENTS.md" data-md>Read the rules</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas" aria-labelledby="h-areas">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="t-eyebrow">What's inside</p><h2 class="t-h2" id="h-areas">Six systems, one set of rules.</h2></div>
+        <p class="t-body-lg">Two visual guides to open in a browser, and four systems written for people and agents to work from.</p>
+      </div>
+
+      <div class="grid big">
+        <a class="card feature" href="design-system/index.html">
+          <div class="art art-ds" aria-hidden="true">
+            <img class="captain" src="design-system/captain/expressions/captain-smile.svg" alt="">
+            <div class="swatches"><i style="background:#F04E23"></i><i style="background:#121417"></i><i style="background:#F6F4EF"></i><i style="background:#FFFFFF"></i><i style="background:#FCE3D9"></i><i style="background:#4A4F57"></i></div>
+          </div>
+          <div class="body">
+            <div class="top"><h3 class="t-h3">Design system</h3><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+            <p class="soft">The logo and the Captain, colour, type, components, motion, the voice wave and templates, shown at work.</p>
+            <p class="path">design-system/index.html</p>
+          </div>
+        </a>
+        <a class="card feature" href="product-ui-kit/index.html">
+          <div class="art art-ui" aria-hidden="true">
+            <div class="mini">
+              <div class="mini-head"><img src="design-system/captain/expressions/captain-talking.svg" alt=""><div><b>Jack</b><span><i class="dot"></i>AI agent</span></div><span class="badge">Sample</span></div>
+              <div class="mini-thread">
+                <div class="bubble agent">Hi, I'm Jack, TalkCaptain's AI agent. What would you like an agent to handle first?</div>
+                <div class="bubble you">Calls that come in after we close.</div>
+              </div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="top"><h3 class="t-h3">Product UI kit</h3><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+            <p class="soft">React and Tailwind parts for screens inside the product: call records, the chat and call widgets, docs pages.</p>
+            <p class="path">product-ui-kit/index.html</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="grid small" style="margin-top:16px">
+        <a class="card" href="writing/CONTEXT.md" data-md>
+          <div class="top"><span class="chip"><svg class="i"><use href="#i-pen-nib"/></svg></span><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+          <h3 class="t-h3">Writing system</h3>
+          <p class="t-small soft">The voice, the words we never use, channel guides, what our agents say, and a linter.</p>
+          <p class="path">writing/</p>
+        </a>
+        <a class="card" href="documentation/CONTEXT.md" data-md>
+          <div class="top"><span class="chip"><svg class="i"><use href="#i-book-open"/></svg></span><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+          <h3 class="t-h3">Documentation system</h3>
+          <p class="t-small soft">Principles, document types, formats, diagrams and templates for proposals, guides and specs.</p>
+          <p class="path">documentation/</p>
+        </a>
+        <a class="card" href="video/CONTEXT.md" data-md>
+          <div class="top"><span class="chip"><svg class="i"><use href="#i-film-slate"/></svg></span><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+          <h3 class="t-h3">Video system</h3>
+          <p class="t-small soft">HTML compositions, the renderer and templates for product videos, explainers and clips.</p>
+          <p class="path">video/</p>
+        </a>
+        <a class="card" href="agents/CONTEXT.md" data-md>
+          <div class="top"><span class="chip"><svg class="i"><use href="#i-sliders"/></svg></span><svg class="i go"><use href="#i-arrow-right"/></svg></div>
+          <h3 class="t-h3">Agent setup</h3>
+          <p class="t-small soft">How to set up the AI assistants and coding tools you use to work from this kit, with recipes.</p>
+          <p class="path">agents/</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="t-eyebrow">Start here</p><h2 class="t-h2" id="h-start">Three things before you make anything.</h2></div>
+        <p class="t-body-lg">The same for a person and for an agent. Every file in the kit follows them.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><b>Read the rules</b><span class="t-small soft"><a class="ulink" href="AGENTS.md" data-md>AGENTS.md</a> holds the rules that always apply. <a class="ulink" href="CONTEXT.md" data-md>CONTEXT.md</a> says which files to load for your task.</span></div>
+        <div class="step"><span class="n">02</span><b>Use only the facts</b><span class="t-small soft">Every claim, client and number comes from <a class="ulink" href="design-system/brand/facts.md" data-md>facts.md</a>, word for word. If it isn't there, leave a gap and ask.</span></div>
+        <div class="step"><span class="n">03</span><b>Check, then a person sends</b><span class="t-small soft">Run <code>node writing/lint.mjs</code> on your words and <code>node tools/check.mjs</code> before a commit. Agents prepare; people send.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="design-system/logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+    <p>TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.</p>
+    <p>© 2026 Softechinfra Limited. All rights reserved. · <a class="ulink" href="mailto:contact@talkcaptain.com">contact@talkcaptain.com</a> · <a class="ulink" href="LICENSE.md" data-md>Licence</a></p>
+  </div>
+</footer>
+
+<script>
+  // On GitHub Pages, Markdown links open on GitHub, where they render.
+  (() => {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    const repo = location.pathname.split("/")[1];
+    document.querySelectorAll("a[data-md]").forEach((a) => {
+      const url = new URL(a.getAttribute("href"), location.href);
+      const path = url.pathname.split("/").slice(2).join("/");
+      a.href = `https://github.com/${m[1]}/${repo}/blob/main/${path}${url.hash}`;
+    });
+  })();
+
+  // The voice wave: the web kit's VoiceWave.tsx, emitted as plain HTML (same seed, same formula)
+  document.querySelectorAll("[data-wave]").forEach((host) => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const COUNT = 72;
+    const bars = Array.from({ length: COUNT }, (_, i) => {
+      const t = (i + 0.5) / COUNT;
+      const envelope = 0.3 + 0.7 * Math.sin(Math.PI * t) ** 0.8;
+      const swell = 0.75 + 0.25 * Math.sin(t * Math.PI * 6 - 0.8);
+      return { height: Math.round(Math.max(6, envelope * swell * (0.55 + 0.45 * rnd()) * 100)), beat: (2.8 + rnd() * 1.8).toFixed(2), delay: (rnd() * 3).toFixed(2) };
+    });
+    host.innerHTML = `<div class="tc-wave">${bars.map((b, i) => `<span class="tc-wave__bar${i === 0 ? " tc-wave__bar--lead" : ""}" style="height:${b.height}%;animation-duration:${b.beat}s;animation-delay:-${b.delay}s"></span>`).join("")}</div>`;
+  });
+</script>
+</body>
+</html>

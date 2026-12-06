@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkCaptain design system</title>
+<meta name="description" content="The TalkCaptain design system at a glance: logo, animated logos, colour, type, components, the Captain, motion, the voice wave and templates.">
+<link rel="icon" href="logo/favicon/small-mark.svg" type="image/svg+xml">
+<link rel="icon" href="logo/favicon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="logo/favicon/favicon-180.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="web-kit/wave/voice-wave.css">
+<style>
+  /* Values from tokens/tokens.css; site-only values (ink hover, line strong) as in color/color.md. */
+  :root {
+    --ink-hover: #2B2F36; --line-strong: #D6D0C4;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --pad: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box }
+  html { scroll-padding-top: 128px; -webkit-text-size-adjust: 100% }
+  body {
+    margin: 0; background: var(--tc-color-canvas); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  img, svg, video { display: block; max-width: 100% }
+  a { color: inherit }
+  :focus-visible { outline: 2px solid var(--tc-color-coral); outline-offset: 2px }
+  ::selection { background: var(--tc-color-coral-soft) }
+  .wrap { width: min(1120px, 100% - 2 * var(--pad)); margin-inline: auto }
+  .i { width: 22px; height: 22px; fill: currentColor; flex: none }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em }
+  code { background: var(--tc-color-surface-muted); border-radius: 6px; padding: 1px 6px; color: var(--tc-color-ink) }
+
+  /* Type scale (typography/typography.md): phone first, tablet 810, desktop 1200 */
+  .t-display { font-size: 42px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; margin: 0 }
+  .t-h2 { font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; margin: 0 }
+  .t-h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500; margin: 0 }
+  .t-body-lg { font-size: 17px; line-height: 1.5; text-wrap: balance; margin: 0 }
+  .t-body { font-size: 15px; line-height: 1.55; margin: 0 }
+  .t-small { font-size: 13px; line-height: 1.45; margin: 0 }
+  .t-eyebrow { font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase; color: var(--tc-color-coral); margin: 0 }
+  .t-label { font-size: 14px; line-height: 1.2; font-weight: 500; margin: 0 }
+  .t-note { font-size: 13px; line-height: 1.2; margin: 0 }
+  .soft { color: var(--tc-color-ink-soft) }
+  .faint { color: var(--tc-color-ink-faint) }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgb(246 244 239 / 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--tc-color-line) }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px }
+  .nav-logo { display: block; width: 132px }
+  .nav-logo img { width: 100% }
+  .nav-back { font-size: 14px; font-weight: 500; color: var(--tc-color-ink-soft); text-decoration: none; display: inline-flex; gap: 6px; align-items: center }
+  .nav-back:hover { color: var(--tc-color-ink) }
+  .nav-back .i { width: 16px; height: 16px }
+  .toc { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 0 10px; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad) }
+  .toc::-webkit-scrollbar { display: none }
+  .toc a { flex: none; font-size: 14px; font-weight: 500; color: var(--tc-color-ink-soft); text-decoration: none; padding: 6px 12px; border-radius: 100px; transition: background-color 0.2s var(--tc-ease-standard), color 0.2s var(--tc-ease-standard) }
+  .toc a:hover { background: var(--tc-color-surface-muted); color: var(--tc-color-ink) }
+
+  /* Hero */
+  .hero { padding: 44px 0 64px }
+  .hero-grid { display: grid; gap: 32px; align-items: center }
+  .hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+  .hero-stage { position: relative; border-radius: var(--tc-radius-band); background: var(--tc-color-coral-soft); aspect-ratio: 5 / 4; overflow: hidden }
+  .hero-stage img { position: absolute; left: 50%; top: 8%; width: 45%; transform: translateX(-50%) }
+  .hero-stage .bars { position: absolute; left: 9%; right: 9%; bottom: 8%; height: 16% }
+
+  /* Buttons (components/components.md) */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 100px; border: 0; font: inherit; font-size: 15px; line-height: 18px; font-weight: 500; letter-spacing: -0.005em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color 0.3s var(--ease-spring), translate 0.3s var(--ease-spring), scale 0.1s var(--ease-spring) }
+  .btn .i { width: 16px; height: 16px }
+  .btn-primary { background: var(--tc-color-ink); color: #fff }
+  .btn-primary:hover { background: var(--ink-hover) }
+  .btn-secondary { background: #fff; color: var(--tc-color-ink); box-shadow: inset 0 0 0 1px var(--tc-color-line) }
+  .btn-secondary:hover { background: var(--tc-color-surface-muted) }
+  .btn-accent { background: var(--tc-color-coral); color: #fff }
+  .btn-accent:hover { background: var(--tc-color-coral-hover) }
+  .btn-outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35) }
+  .btn-outline:hover { background: rgb(255 255 255 / 0.1) }
+  .btn-outline .i { width: 18px; height: 18px }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed }
+  .btn-sm { height: 36px; padding: 0 16px; font-size: 14px }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:not(:disabled):hover { translate: 0 -1px }
+    .btn:not(:disabled):active { scale: 0.98; translate: 0 0 }
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+
+  /* Sections */
+  .section { padding: 64px 0 }
+  .section.white { background: #fff; border-block: 1px solid var(--tc-color-line) }
+  .s-head { display: grid; gap: 16px; margin-bottom: 40px }
+  .s-head .t-h2 { margin-top: 12px; max-width: 640px }
+  .s-head .t-body-lg { max-width: 560px; color: var(--tc-color-ink-soft) }
+  .guide-link { margin-top: 28px; font-size: 15px; color: var(--tc-color-ink-soft) }
+  .ulink { font-weight: 500; color: var(--tc-color-ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s }
+  .ulink:hover { text-decoration-color: var(--tc-color-ink) }
+  .sub { margin: 48px 0 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+  .sub:first-of-type { margin-top: 0 }
+  .file { font-size: 12px; color: var(--tc-color-ink-soft); overflow-wrap: anywhere }
+
+  /* Cards and tiles */
+  .card { background: #fff; border-radius: var(--tc-radius-card); box-shadow: inset 0 0 0 1px var(--tc-color-line); padding: 24px }
+  .tile { background: var(--tc-color-canvas); border-radius: var(--tc-radius-tile); padding: 24px }
+  .ink { background: var(--tc-color-ink); color: #fff }
+  .grid { display: grid; gap: 12px }
+  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr) }
+  .grid > *, .comp > *, .tpls > *, .vids > *, .guides > * { min-width: 0 }
+
+  /* Logo */
+  .logo-card { display: flex; flex-direction: column; gap: 20px; justify-content: space-between; min-height: 220px }
+  .logo-card .art { flex: 1; display: grid; place-items: center; padding: 16px 0 }
+  .logo-card .art img.full { width: min(280px, 100%) }
+  .logo-card .art img.mark { height: 104px; width: auto }
+  .logo-card.ink { box-shadow: none }
+  .logo-card.ink .file { color: rgb(255 255 255 / 0.55) }
+  .cap { display: grid; gap: 2px }
+  .cap b { font-weight: 500; font-size: 15px }
+  .clear { display: grid; gap: 12px }
+  .clear-art { display: grid; place-items: center; padding: 28px 12px; min-height: 220px }
+  .cs { position: relative; --W: min(300px, 70vw) }
+  .cs-logo { width: var(--W) }
+  .cs-box { position: absolute; border: 1px dashed var(--tc-color-coral); border-radius: 4px;
+    left: calc(var(--W) * (0.0283 - 0.0904)); top: calc(var(--W) * (0.028 - 0.0904));
+    width: calc(var(--W) * (0.9433 + 0.1808)); height: calc(var(--W) * (0.21 + 0.1808)) }
+  .cs-x { position: absolute; font-size: 11px; font-weight: 500; color: var(--tc-color-coral) }
+  .csm { position: relative; --H: 96px }
+  .csm img { height: var(--H); width: auto }
+  .csm .cs-box { left: calc(var(--H) * -0.25); top: calc(var(--H) * -0.25); width: calc(var(--H) * 0.785 + var(--H) * 0.5); height: calc(var(--H) * 1.5) }
+  .min-row { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-end }
+  .min-item { display: grid; gap: 10px; justify-items: start }
+  .min-item .t-label { margin-top: 4px }
+
+  /* Logo motion */
+  .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1px var(--tc-color-line) }
+  .seg button { font: inherit; font-size: 14px; font-weight: 500; border: 0; border-radius: 100px; padding: 7px 14px; background: transparent; color: var(--tc-color-ink-soft); cursor: pointer }
+  .seg button[aria-pressed="true"] { background: var(--tc-color-ink); color: #fff }
+  .anim-card { display: flex; flex-direction: column; gap: 18px }
+  .anim-art { border-radius: var(--tc-radius-tile); display: grid; place-items: center; padding: 28px 20px; min-height: 180px }
+  .anim-art.light { background: var(--tc-color-canvas) }
+  .anim-art.dark { background: var(--tc-color-ink) }
+  .anim-art picture { display: block; width: min(320px, 100%) }
+  .anim-art picture img { width: 100%; height: auto }
+  .anim-art.e2 picture { width: min(520px, 100%) }
+  .anim-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px }
+
+  /* Colour */
+  .balance { display: flex; height: 64px; border-radius: var(--tc-radius-tile); overflow: hidden; border: 1px solid var(--tc-color-line) }
+  .balance div { display: flex; align-items: flex-end; padding: 10px 14px; font-size: 13px; font-weight: 500 }
+  .balance .b60 { flex: 60; background: linear-gradient(90deg, var(--tc-color-canvas) 50%, #fff 50%) }
+  .balance .b30 { flex: 30; background: var(--tc-color-ink); color: #fff }
+  .balance .b10 { flex: 10; background: var(--tc-color-coral); color: #fff; min-width: 52px }
+  .swatches { display: grid; gap: 12px; grid-template-columns: 1fr 1fr }
+  .sw { background: #fff; border-radius: var(--tc-radius-card); border: 1px solid var(--tc-color-line); overflow: hidden; display: flex; flex-direction: column }
+  .sw .chip-c { height: 104px; box-shadow: inset 0 -1px 0 var(--tc-color-line) }
+  .sw .body { padding: 14px 16px 16px; display: grid; gap: 4px; flex: 1; align-content: start }
+  .sw .name { font-weight: 500; font-size: 15px }
+  .sw .hex { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--tc-color-ink); background: none; border: 0; padding: 0; cursor: pointer; justify-self: start }
+  .sw .hex .i { width: 14px; height: 14px; color: var(--tc-color-ink-faint) }
+  .sw .hex:hover .i { color: var(--tc-color-ink) }
+  .sw .role { font-size: 13px; line-height: 1.45; color: var(--tc-color-ink-soft) }
+  .sw .ratio { font-size: 12px; color: var(--tc-color-ink-soft); margin-top: 4px }
+  .sw.sm .chip-c { height: 64px }
+  .dark-demo { border-radius: var(--tc-radius-band); padding: 28px 24px; display: grid; gap: 14px }
+  .dark-demo p { margin: 0 }
+
+  /* Type */
+  .specimen { display: grid; gap: 12px }
+  .aa { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap }
+  .aa div { display: grid; gap: 6px }
+  .aa span.big { font-size: 96px; line-height: 0.9; letter-spacing: -0.04em }
+  .glyphs { font-size: 20px; line-height: 1.5; letter-spacing: -0.01em; color: var(--tc-color-ink); word-break: break-word }
+  .scale { display: grid }
+  .scale-row { display: grid; gap: 8px; padding: 22px 0; border-top: 1px solid var(--tc-color-line) }
+  .scale-row:last-child { border-bottom: 1px solid var(--tc-color-line) }
+  .scale-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--tc-color-ink-soft); font-variant-numeric: tabular-nums }
+  .scale-meta b { color: var(--tc-color-ink); font-weight: 500 }
+
+  /* Shape */
+  .radii { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr) }
+  .radius { display: grid; gap: 10px }
+  .radius .r { height: 92px; background: #fff; box-shadow: inset 0 0 0 1px var(--tc-color-line) }
+  .lift { box-shadow: var(--tc-shadow-lift); background: #fff; border-radius: var(--tc-radius-card) }
+
+  /* Components */
+  .comp { display: grid; gap: 12px }
+  .demo { display: flex; flex-direction: column; gap: 16px }
+  .demo > .t-label { color: var(--tc-color-ink-soft); font-weight: 500 }
+  .chip { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tc-color-surface-muted); color: var(--tc-color-ink); flex: none }
+  .chip.accent { background: var(--tc-color-coral-soft); color: var(--tc-color-coral) }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--tc-color-line); border-radius: 100px; padding: 7px 14px 7px 10px; font-size: 14px; line-height: 1.2; font-weight: 500 }
+  .pill .i { width: 16px; height: 16px; color: var(--tc-color-coral) }
+  .badge[hidden] { display: none }
+  .badge { display: inline-block; border-radius: 100px; background: var(--tc-color-surface-muted); padding: 3px 8px; font-size: 12px; font-weight: 500; color: var(--tc-color-ink-soft); white-space: nowrap }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tc-color-ink-soft); font-variant-numeric: tabular-nums }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tc-color-success) }
+  .dot.wait { background: var(--tc-color-ink-faint) }
+  @media (prefers-reduced-motion: no-preference) { .dot.live { animation: pulse 1.2s var(--tc-ease-standard) infinite alternate } }
+  @keyframes pulse { to { opacity: 0.3 } }
+  .field { display: grid; gap: 8px }
+  .control { width: 100%; height: 46px; border-radius: 12px; background: var(--tc-color-canvas); border: 0; box-shadow: inset 0 0 0 1px var(--tc-color-line); padding: 12px 14px; font: inherit; font-size: 16px; color: var(--tc-color-ink); outline: none; transition: box-shadow 0.2s }
+  .control::placeholder { color: var(--tc-color-ink-faint) }
+  .control:focus { box-shadow: inset 0 0 0 1px var(--tc-color-ink) }
+  .control.err { box-shadow: inset 0 0 0 1px var(--tc-color-danger) }
+  .err-msg { font-size: 13px; color: var(--tc-color-danger); margin: 0 }
+  textarea.control { height: auto; min-height: 104px; resize: none; line-height: 1.5 }
+  .select { position: relative }
+  .select select { appearance: none; -webkit-appearance: none; padding-right: 40px }
+  .select .i { position: absolute; right: 14px; top: 15px; width: 16px; height: 16px; pointer-events: none; color: var(--tc-color-ink-soft) }
+  .check { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; color: var(--tc-color-ink-soft); cursor: pointer }
+  .check input { width: 18px; height: 18px; accent-color: var(--tc-color-ink); margin: 0 }
+  .card-x { display: flex; flex-direction: column; gap: 16px; padding: 28px }
+  .cta-band { border-radius: var(--tc-radius-band); background: var(--tc-color-ink); color: #fff; padding: 32px 24px; display: flex; flex-direction: column; gap: 28px }
+  .cta-band .t-h2 { color: #fff }
+  .cta-band p { color: rgb(255 255 255 / 0.7) }
+
+  /* Call card */
+  .callcard { background: #fff; border-radius: var(--tc-radius-card); border: 1px solid var(--tc-color-line); padding: 24px; display: flex; flex-direction: column; gap: 18px }
+  .callcard.playing { border-color: var(--tc-color-wave) }
+  .cc-head { display: flex; gap: 14px; align-items: center }
+  .cc-head h4 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500 }
+  .cc-head p { margin: 2px 0 0; font-size: 13px; color: var(--tc-color-ink-faint) }
+  .cc-line { margin: 0; font-size: 15px; line-height: 1.5; color: var(--tc-color-ink-soft); min-height: 45px }
+  .cc-line b { font-weight: 500; color: var(--tc-color-coral) }
+  .player-bar { display: flex; align-items: center; gap: 12px; background: var(--tc-color-surface-muted); border-radius: 100px; padding: 6px 16px 6px 6px }
+  .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--tc-color-ink); color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0 }
+  .play.on { background: var(--tc-color-coral) }
+  .play .i { width: 18px; height: 18px }
+  .wf { flex: 1; display: flex; align-items: center; gap: 2px; height: 30px; min-width: 0 }
+  .wf span { flex: 1; border-radius: 100px; background: var(--line-strong); min-width: 1px }
+  .wf span.p { background: var(--tc-color-coral) }
+  .time { font-size: 12px; color: var(--tc-color-ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap }
+  .cc-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--tc-color-line); font-size: 15px; font-weight: 500; text-decoration: none }
+  .cc-foot .i { width: 18px; height: 18px; transition: translate 0.2s var(--ease-spring) }
+  .cc-foot:hover .i { translate: 4px 0 }
+  .disclosure { font-size: 12px; line-height: 1.4; color: var(--tc-color-ink-faint); margin: 0 }
+
+  /* Call player and transcript */
+  .cplayer { background: #fff; border-radius: var(--tc-radius-card); border: 1px solid var(--tc-color-line); box-shadow: var(--tc-shadow-lift); padding: 22px }
+  .cp-head { display: flex; gap: 12px; align-items: center }
+  .cp-head img { width: 42px; height: 42px; object-fit: contain; flex: none }
+  .cp-head h4 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500 }
+  .cp-head p { margin: 0; font-size: 14px; color: var(--tc-color-ink-faint) }
+  .cp-head .badge { margin-left: auto }
+  .cp-play { display: flex; gap: 14px; align-items: center; margin-top: 18px }
+  .cp-play .play { width: 48px; height: 48px }
+  .cp-play .wf span { background: var(--tc-color-line) }
+  .cp-play .wf span.p { background: var(--tc-color-coral) }
+  .cp-play .time { font-size: 13px }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+  .action { display: inline-flex; gap: 8px; align-items: center; border-radius: 12px; border: 1px solid var(--tc-color-line); background: var(--tc-color-canvas); padding: 7px 11px; font-size: 13px; line-height: 1.3 }
+  .action .i { width: 14px; height: 14px; color: var(--tc-color-success) }
+  .lines { list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--tc-color-line); display: grid; gap: 2px }
+  .lines button { display: flex; gap: 12px; width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 14px; background: transparent; text-align: left; font: inherit; cursor: pointer; opacity: 0.5 }
+  .lines button:hover { background: var(--tc-color-surface-muted) }
+  .lines button[aria-current="true"] { background: rgb(240 78 35 / 0.07); opacity: 1 }
+  .lines .who { width: 64px; flex: none; padding-top: 3px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tc-color-ink-faint) }
+  .lines .agent .who { color: var(--tc-color-coral) }
+  .lines .what { font-size: 15px; line-height: 1.5; color: var(--tc-color-ink) }
+  .cp-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--tc-color-line) }
+
+  /* Chat */
+  .chat { background: #fff; border-radius: var(--tc-radius-card); border: 1px solid var(--tc-color-line); box-shadow: 0 30px 80px -20px rgba(18, 20, 23, 0.28); overflow: hidden; width: 100%; max-width: 380px }
+  .chat-head { height: 72px; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; border-bottom: 1px solid var(--tc-color-line) }
+  .chat-head b { font-size: 15px; font-weight: 500 }
+  .chat-head span { font-size: 13px; color: var(--tc-color-ink-soft); display: inline-flex; gap: 6px; align-items: center }
+  .thread { background: var(--tc-color-canvas); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px }
+  .bubble { max-width: 86%; border-radius: 16px; padding: 9px 13px; font-size: 14px; line-height: 1.5 }
+  .bubble.agent { align-self: flex-start; background: #fff; border: 1px solid var(--tc-color-line); border-bottom-left-radius: 4px }
+  .bubble.you { align-self: flex-end; background: var(--tc-color-ink); color: #fff; border-bottom-right-radius: 4px }
+  .typing { display: inline-flex; gap: 4px; align-items: center; height: 21px }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--tc-color-ink-faint) }
+  .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--tc-color-line) }
+  .composer input { flex: 1; min-width: 0; height: 44px; border-radius: 100px; background: var(--tc-color-canvas); border: 1px solid var(--tc-color-line); padding: 0 16px; font: inherit; font-size: 16px; color: var(--tc-color-ink); outline: none }
+  .composer input:focus { border-color: var(--tc-color-ink) }
+  .composer button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--tc-color-coral); color: #fff; display: grid; place-items: center; flex: none; cursor: pointer; padding: 0 }
+  .launcher-stage { border-radius: var(--tc-radius-card); background: #fff; border: 1px solid var(--tc-color-line); min-height: 320px; position: relative; overflow: hidden }
+  .launcher { position: absolute; right: 20px; bottom: 16px; display: flex; align-items: flex-end; gap: 6px }
+  .launcher img { width: 92px; height: auto }
+  .speech { margin-bottom: 64px; background: #fff; border: 1px solid var(--tc-color-line); border-radius: 18px; padding: 10px 16px; box-shadow: 0 14px 34px -14px rgba(18, 20, 23, 0.32); display: grid; gap: 2px }
+  .speech b { font-size: 15px; font-weight: 500; white-space: nowrap }
+  .speech.oncall { background: var(--tc-color-ink); border-color: var(--tc-color-ink); color: #fff; border-radius: 100px; padding: 11px 18px }
+  .speech.oncall span { font-size: 14px; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap }
+  .launcher-stage .note { position: absolute; left: 20px; top: 18px; right: 20px }
+
+  /* Captain */
+  .faces { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr) }
+  .face { background: #fff; border-radius: var(--tc-radius-tile); box-shadow: inset 0 0 0 1px var(--tc-color-line); padding: 18px 16px 18px; display: grid; gap: 6px; align-content: start }
+  .face img { width: 112px; height: 112px; object-fit: contain; margin: 4px auto 10px }
+  .face b { font-weight: 500; font-size: 15px }
+  .face span { font-size: 13px; line-height: 1.4; color: var(--tc-color-ink-soft) }
+
+  /* Motion */
+  .eases { display: grid; gap: 12px }
+  .ease { display: grid; gap: 10px }
+  .track { position: relative; height: 32px; border-radius: 100px; background: var(--tc-color-canvas) }
+  .track i { position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--tc-color-ink) }
+  .track.go i { left: calc(100% - 26px) }
+  .ease:first-child .track i { background: var(--tc-color-coral) }
+  .vids { display: grid; gap: 12px }
+  .vids.sq { grid-template-columns: 1fr 1fr }
+  .vids.wide > :last-child:nth-child(odd) { grid-column: 1 / -1 }
+  .vid { background: #fff; border-radius: var(--tc-radius-tile); border: 1px solid var(--tc-color-line); overflow: hidden; display: flex; flex-direction: column }
+  .vid video { width: 100%; height: auto; background: #fff }
+  .vid.dark video { background: var(--tc-color-ink) }
+  .vid .cap { padding: 12px 14px 14px; border-top: 1px solid var(--tc-color-line) }
+  .vid .cap span { font-size: 13px; color: var(--tc-color-ink-soft); line-height: 1.4 }
+  .gifs { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px }
+
+  /* Voice wave */
+  .wave-band { position: relative; height: 200px; border-radius: var(--tc-radius-band); background: #fff; box-shadow: inset 0 0 0 1px var(--tc-color-line); overflow: hidden }
+  .vbars { display: flex; align-items: center; gap: 5px; height: 72px }
+  .vbars span { width: 5px; border-radius: 100px; background: var(--line-strong) }
+  .vbars.inv span { background: rgb(255 255 255 / 0.3) }
+  .vbars span.a { background: var(--tc-color-coral) }
+  .vbar-tile { border-radius: var(--tc-radius-tile); padding: 28px 24px; display: grid; gap: 16px; justify-items: start }
+
+  /* Templates */
+  .tpls { display: grid; gap: 12px }
+  .tpl { background: #fff; border-radius: var(--tc-radius-card); border: 1px solid var(--tc-color-line); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; transition: box-shadow 0.3s var(--ease-spring) }
+  .tpl:hover { box-shadow: var(--tc-shadow-lift) }
+  .tpl .frame { position: relative; aspect-ratio: 16 / 10; background: var(--tc-color-surface-muted); border-bottom: 1px solid var(--tc-color-line) }
+  .tpl .frame > img { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); object-fit: contain }
+  .tpl .cap { padding: 16px 18px 18px; display: grid; gap: 2px }
+  .tpl .cap b { font-weight: 500; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; align-items: center }
+  .tpl .cap b .i { width: 16px; height: 16px; color: var(--tc-color-ink-faint) }
+  .tpl .cap span { font-size: 13px; color: var(--tc-color-ink-soft) }
+  .slides-strip { position: absolute; inset: 20px; display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); align-content: center }
+  .slides-strip img { border-radius: 6px; box-shadow: 0 0 0 1px rgb(18 20 23 / 0.06); width: 100% }
+
+  /* Guides */
+  .guides { display: grid; gap: 12px }
+  .gcol { display: grid; gap: 2px; align-content: start }
+  .gcol h3 { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tc-color-ink-soft); margin: 0 0 10px }
+  .glink { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--tc-color-line); text-decoration: none }
+  .glink:last-child { border-bottom: 1px solid var(--tc-color-line) }
+  .glink b { font-weight: 500; font-size: 15px }
+  .glink span { font-size: 13px; color: var(--tc-color-ink-soft); display: block }
+  .glink .i { width: 18px; height: 18px; color: var(--tc-color-ink-faint); transition: translate 0.2s var(--ease-spring) }
+  .glink:hover .i { translate: 4px 0; color: var(--tc-color-ink) }
+
+  /* Footer */
+  .foot { position: relative; border-top: 1px solid var(--tc-color-line); padding: 56px 0 48px; overflow: hidden }
+  .foot .tc-wave { opacity: 0.6 }
+  .foot-in { position: relative; display: grid; gap: 18px }
+  .foot-in img { width: 150px }
+  .foot-in p { margin: 0; font-size: 13px; color: var(--tc-color-ink-soft) }
+
+  /* An in-between step for grids from 600 px (the brand's own breakpoints are 810 and 1200) */
+  @media (min-width: 600px) {
+    .g2, .g3, .g4, .tpls, .vids, .comp { grid-template-columns: 1fr 1fr }
+    .swatches { grid-template-columns: repeat(3, 1fr) }
+    .faces { grid-template-columns: repeat(3, 1fr) }
+    .radii { grid-template-columns: repeat(3, 1fr) }
+    .guides { grid-template-columns: 1fr 1fr; gap: 32px 24px }
+    .eases { grid-template-columns: 1fr 1fr }
+  }
+  @media (min-width: 600px) and (max-width: 1199.98px) {
+    .hero-stage { aspect-ratio: 16 / 9 }
+    .hero-stage img { width: 30%; top: 8% }
+    .hero-stage .bars { left: 16%; right: 16% }
+  }
+  @media (min-width: 810px) {
+    :root { --pad: 32px }
+    html { scroll-padding-top: 80px }
+    .nav-row { height: 72px }
+    .toc { display: none }
+    .t-display { font-size: 56px; line-height: 1.04; letter-spacing: -0.035em }
+    .t-h2 { font-size: 42px; line-height: 1.08; letter-spacing: -0.03em }
+    .t-h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em }
+    .t-body-lg { font-size: 18px; letter-spacing: -0.005em }
+    .t-body { font-size: 16px }
+    .t-small { font-size: 14px }
+    .t-eyebrow { font-size: 13px }
+    .control { font-size: 15px }
+    .hero { padding: 64px 0 88px }
+    .section { padding: 88px 0 }
+    .s-head { grid-template-columns: 1fr minmax(0, 420px); align-items: end; gap: 40px; margin-bottom: 48px }
+    .s-head .t-body-lg { justify-self: end }
+    .g3 { grid-template-columns: repeat(3, 1fr) }
+    .g4 { grid-template-columns: repeat(2, 1fr) }
+    .swatches { grid-template-columns: repeat(4, 1fr) }
+    .faces { grid-template-columns: repeat(4, 1fr) }
+    .radii { grid-template-columns: repeat(5, 1fr) }
+    .cta-band { flex-direction: row; align-items: center; padding: 56px; gap: 40px }
+    .cta-band > div { flex: 1 }
+    .vids.sq { grid-template-columns: repeat(3, 1fr) }
+    .guides { grid-template-columns: repeat(4, 1fr) }
+    .nav-links { display: flex }
+  }
+  @media (min-width: 1200px) {
+    :root { --pad: 40px }
+    .t-display { font-size: 76px; line-height: 1.02; letter-spacing: -0.04em }
+    .t-h2 { font-size: 52px; line-height: 1.06; letter-spacing: -0.035em }
+    .t-h3 { font-size: 22px }
+    .t-body-lg { font-size: 19px }
+    .hero { padding: 80px 0 104px }
+    .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 40px }
+    .section { padding: 104px 0 }
+    .grid, .swatches, .faces, .tpls, .vids, .comp { gap: 20px }
+    .g4 { grid-template-columns: repeat(4, 1fr) }
+    .faces { grid-template-columns: repeat(6, 1fr) }
+    .vids.sq { grid-template-columns: repeat(4, 1fr) }
+    .tpls { grid-template-columns: repeat(3, 1fr) }
+    .comp.c3 { grid-template-columns: repeat(3, 1fr) }
+  }
+  .nav-links { display: none; gap: 2px; align-items: center }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--tc-color-ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 100px }
+  .nav-links a:hover { color: var(--tc-color-ink); background: var(--tc-color-surface-muted) }
+  @media (min-width: 810px) and (max-width: 1199.98px) { .nav-links a.wide-only { display: none } }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-phone-incoming" viewBox="0 0 256 256"><path d="M144,104V64a8,8,0,0,1,16,0V84.69l34.34-34.35a8,8,0,0,1,11.32,11.32L171.32,96H192a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm79.88,79.08A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.24,56.24,0,0,1,72.92,32.13a16,16,0,0,1,16.62,9.51l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a6.84,6.84,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></symbol>
+  <symbol id="i-phone-outgoing" viewBox="0 0 256 256"><path d="M146.34,109.66a8,8,0,0,1,0-11.32L180.69,64H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8V96a8,8,0,0,1-16,0V75.31l-34.34,34.35a8,8,0,0,1-11.32,0Zm77.54,73.42A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.51l21.12,47.16,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,15.93,15.93,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.06-24.35,20.72a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></symbol>
+  <symbol id="i-chat-circle-dots" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></symbol>
+  <symbol id="i-plugs-connected" viewBox="0 0 256 256"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></symbol>
+  <symbol id="i-database" viewBox="0 0 256 256"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></symbol>
+  <symbol id="i-lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 256 256"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-paper-plane-right" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+  <symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 256 256"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></symbol>
+  <symbol id="i-film-slate" viewBox="0 0 256 256"><path d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"/></symbol>
+  <symbol id="i-paint-brush" viewBox="0 0 256 256"><path d="M232,32a8,8,0,0,0-8-8c-44.08,0-89.31,49.71-114.43,82.63A60,60,0,0,0,32,164c0,30.88-19.54,44.73-20.47,45.37A8,8,0,0,0,16,224H92a60,60,0,0,0,57.37-77.57C182.3,121.31,232,76.08,232,32ZM92,208H34.63C41.38,198.41,48,183.92,48,164a44,44,0,1,1,44,44Zm32.42-94.45q5.14-6.66,10.09-12.55A76.23,76.23,0,0,1,155,121.49q-5.9,4.94-12.55,10.09A60.54,60.54,0,0,0,124.42,113.55Zm42.7-2.68a92.57,92.57,0,0,0-22-22c31.78-34.53,55.75-45,69.9-47.91C212.17,55.12,201.65,79.09,167.12,110.87Z"/></symbol>
+  <symbol id="i-pen-nib" viewBox="0 0 256 256"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z"/></symbol>
+  <symbol id="i-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
+  <symbol id="i-article" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z"/></symbol>
+  <symbol id="i-envelope" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol>
+  <symbol id="i-waveform" viewBox="0 0 24 24"><path d="M4.5 9v6M8.25 3v18M12 6v12M15.75 9v6M19.5 7.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="nav-logo" href="#top" aria-label="TalkCaptain design system, back to the top"><img src="logo/full-logo/talkcaptain-logo-color.svg" alt=""></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#captain">Captain</a><a href="#motion">Motion</a><a href="#templates">Templates</a><a href="#guides" class="wide-only">Guides</a>
+      </nav>
+      <a class="nav-back" href="../index.html"><svg class="i"><use href="#i-arrow-up-right"/></svg>The kit</a>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#logo">Logo</a><a href="#logo-motion">Animated logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#captain">Captain</a><a href="#motion">Motion</a><a href="#wave">Voice wave</a><a href="#templates">Templates</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h-top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="t-eyebrow">Design system</p>
+      <h1 class="t-display" id="h-top">The TalkCaptain design system</h1>
+      <p class="t-body-lg soft" style="max-width:560px">The logo, the Captain, colour, type, components and motion, as they're live on talkcaptain.com. This page shows each part at work. The guides hold the rules, and the facts file holds every claim we may make.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="README.md" data-md>Read the guide</a>
+        <a class="btn btn-secondary" href="brand/facts.md" data-md>Open the facts file</a>
+      </div>
+      <p class="t-small soft">Version 1.0 · 6 December 2026</p>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="bars vbars" data-vbars="30" data-lead="0" style="gap:7px"></div>
+      <img src="captain/expressions/captain-hello.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section class="section white" id="logo" aria-labelledby="h-logo">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Logo</p><h2 class="t-h2" id="h-logo">The name, with a C that talks.</h2></div>
+      <p class="t-body-lg">Seven voice bars, the first one coral, wearing the Captain's cap. Use the files as they are: never retype, redraw, recolour or stretch them.</p>
+    </div>
+    <div class="grid g4">
+      <div class="tile logo-card"><div class="art"><img class="full" src="logo/full-logo/talkcaptain-logo-color.svg" alt="The TalkCaptain logo in colour"></div><div class="cap"><b>Full logo, colour</b><span class="file">logo/full-logo/talkcaptain-logo-color.svg</span></div></div>
+      <div class="tile logo-card ink"><div class="art"><img class="full" src="logo/full-logo/talkcaptain-logo-white.svg" alt="The TalkCaptain logo in white"></div><div class="cap"><b>Full logo, white</b><span class="file">logo/full-logo/talkcaptain-logo-white.svg</span></div></div>
+      <div class="tile logo-card"><div class="art"><img class="mark" src="logo/single-logo/talkcaptain-mark-color.svg" alt="The TalkCaptain mark in colour"></div><div class="cap"><b>The mark</b><span class="file">logo/single-logo/talkcaptain-mark-color.svg</span></div></div>
+      <div class="tile logo-card ink"><div class="art"><img class="mark" src="logo/single-logo/talkcaptain-mark-white.svg" alt="The TalkCaptain mark in white"></div><div class="cap"><b>The mark, white</b><span class="file">logo/single-logo/talkcaptain-mark-white.svg</span></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="tile clear">
+        <div class="clear-art">
+          <div class="cs"><img class="cs-logo" src="logo/full-logo/talkcaptain-logo-color.svg" alt="The logo inside its clear space"><span class="cs-box" aria-hidden="true"></span></div>
+        </div>
+        <div class="cap"><b>Clear space</b><span class="t-small soft">Keep x clear on every side, where x is the height of the logo's lowercase a.</span></div>
+      </div>
+      <div class="tile clear">
+        <div class="clear-art">
+          <div class="csm"><img src="logo/single-logo/talkcaptain-mark-color.svg" alt="The mark inside its clear space"><span class="cs-box" aria-hidden="true"></span></div>
+        </div>
+        <div class="cap"><b>Around the mark</b><span class="t-small soft">Keep a quarter of the mark's height clear on every side.</span></div>
+      </div>
+    </div>
+
+    <div class="sub" style="margin-top:48px"><h3 class="t-h3">Smallest on screen, shown at that size</h3></div>
+    <div class="tile">
+      <div class="min-row">
+        <div class="min-item"><img src="logo/full-logo/talkcaptain-logo-color.svg" alt="" style="width:120px"><span class="t-label">Full logo</span><span class="file">120 px wide · 30 mm in print</span></div>
+        <div class="min-item"><img src="logo/single-logo/talkcaptain-mark-color.svg" alt="" style="height:48px;width:auto"><span class="t-label">The mark</span><span class="file">48 px · 12 mm</span></div>
+        <div class="min-item"><div style="display:flex;gap:12px;align-items:flex-end"><img src="logo/favicon/small-mark.svg" alt="" style="height:32px;width:auto"><img src="logo/favicon/small-mark.svg" alt="" style="height:16px;width:auto"></div><span class="t-label">Small mark, no cap</span><span class="file">16 to 32 px: tab icons</span></div>
+        <div class="min-item"><img src="captain/captain.svg" alt="" style="height:40px;width:auto"><span class="t-label">The Captain</span><span class="file">40 px · 10 mm</span></div>
+      </div>
+    </div>
+    <p class="guide-link">Every file and when to use it, backgrounds and the don'ts: <a class="ulink" href="logo/README.md" data-md>logo guide</a>.</p>
+  </div>
+</section>
+
+<!-- ANIMATED LOGO -->
+<section class="section" id="logo-motion" aria-labelledby="h-anim">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Animated logo</p><h2 class="t-h2" id="h-anim">The C becomes the Captain.</h2></div>
+      <p class="t-body-lg">Two web animations from the web kit, plain SVG with no JavaScript. Each has a still twin, shown here when your device asks for reduced motion.</p>
+    </div>
+    <div class="sub"><div class="seg" role="group" aria-label="Show the animations or their stills"><button type="button" aria-pressed="true" data-anim="on">Animated</button><button type="button" aria-pressed="false" data-anim="off">Still</button></div></div>
+    <div class="grid g2">
+      <div class="card anim-card">
+        <div class="anim-art light"><picture data-anim-pic><source media="(prefers-reduced-motion: reduce)" srcset="web-kit/logo/logo-reveal-color-still.svg"><img src="web-kit/logo/logo-reveal-color.svg" data-still="web-kit/logo/logo-reveal-color-still.svg" alt="TalkCaptain"></picture></div>
+        <div class="anim-foot"><div class="cap"><b>The reveal, on light</b><span class="t-small soft">1.6 s, plays once, then rests as the logo. Headers on a full load, sign-in, splash screens.</span><span class="file">web-kit/logo/logo-reveal-color.svg · -still.svg</span></div><button class="btn btn-secondary btn-sm" type="button" data-replay><svg class="i"><use href="#i-arrow-counter-clockwise"/></svg>Replay</button></div>
+      </div>
+      <div class="card anim-card">
+        <div class="anim-art dark"><picture data-anim-pic><source media="(prefers-reduced-motion: reduce)" srcset="web-kit/logo/logo-reveal-white-still.svg"><img src="web-kit/logo/logo-reveal-white.svg" data-still="web-kit/logo/logo-reveal-white-still.svg" alt="TalkCaptain"></picture></div>
+        <div class="anim-foot"><div class="cap"><b>The reveal, on ink</b><span class="t-small soft">The same, with white letters, for dark surfaces.</span><span class="file">web-kit/logo/logo-reveal-white.svg · -still.svg</span></div><button class="btn btn-secondary btn-sm" type="button" data-replay><svg class="i"><use href="#i-arrow-counter-clockwise"/></svg>Replay</button></div>
+      </div>
+    </div>
+    <div class="card anim-card" style="margin-top:20px">
+      <div class="anim-art light e2"><picture data-anim-pic><source media="(prefers-reduced-motion: reduce)" srcset="web-kit/logo/logo-e2-color-still.svg"><img src="web-kit/logo/logo-e2-color.svg" data-still="web-kit/logo/logo-e2-color-still.svg" alt="" loading="lazy"></picture></div>
+      <div class="anim-foot"><div class="cap"><b>E2, the signature animation</b><span class="t-small soft">The C turns into the Captain inside the name, says hello and turns back. Loops every 9 s. On its own and large, one per screen, never beside a live Captain.</span><span class="file">web-kit/logo/logo-e2-color.svg · logo-e2-white.svg · their -still.svg twins</span></div></div>
+    </div>
+    <p class="guide-link">Sizes, framing and the code to place them: <a class="ulink" href="web-kit/README.md" data-md>web kit guide</a>.</p>
+  </div>
+</section>
+
+<!-- COLOUR -->
+<section class="section white" id="colour" aria-labelledby="h-colour">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Colour</p><h2 class="t-h2" id="h-colour">Mostly calm, one signal colour.</h2></div>
+      <p class="t-body-lg">Canvas, white and ink carry every page. Coral marks the one thing that matters most in a view: the main action, or what's live. Never a large background.</p>
+    </div>
+    <div class="balance" role="img" aria-label="The balance: about 60% canvas and white, 30% ink, 10% coral"><div class="b60">60% canvas and white</div><div class="b30">30% ink</div><div class="b10">10%</div></div>
+
+    <div class="sub" style="margin-top:40px"><h3 class="t-h3">Core</h3><span class="t-small soft">Select a value to copy it</span></div>
+    <div class="swatches" data-swatches="core"></div>
+    <div class="sub"><h3 class="t-h3">Supporting and states</h3></div>
+    <div class="swatches" data-swatches="more"></div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="dark-demo ink">
+        <p class="t-eyebrow">On ink</p>
+        <p class="t-h3" style="color:#fff">Headings in white</p>
+        <p class="t-body" style="color:rgb(255 255 255 / 0.7)">Body text in white at 70%, notes at 55%. Coral accents stay at 5.1 : 1.</p>
+        <p class="t-note" style="color:rgb(255 255 255 / 0.55)">A small note at 55%</p>
+        <div class="row" style="margin-top:6px"><span class="btn btn-accent">Book a free call</span><span class="btn btn-outline"><svg class="i"><use href="#i-chat-circle-dots"/></svg>Ask Jack</span></div>
+      </div>
+      <div class="card" style="display:grid;gap:12px;align-content:start">
+        <h3 class="t-h3">Contrast to rely on</h3>
+        <p class="t-small soft">Reading text is ink or ink soft, on canvas, white, coral soft or surface muted. Coral text on light is for 24 px and up, and short uppercase labels.</p>
+        <div data-pairs style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+    <p class="guide-link">Roles, dark surfaces, the voice-bar colours and every contrast pair: <a class="ulink" href="color/color.md" data-md>colour guide</a>. Values for code: <a class="ulink" href="tokens/README.md" data-md>tokens</a>.</p>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="section" id="type" aria-labelledby="h-type">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Typography</p><h2 class="t-h2" id="h-type">Satoshi, set tight and plain.</h2></div>
+      <p class="t-body-lg">One family for everything. Medium 500 for headings, labels and buttons; Regular 400 for text. Bold 700 belongs to the logo alone.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card specimen">
+        <div class="aa"><div><span class="big" style="font-weight:500">Aa</span><span class="t-label">Medium 500</span></div><div><span class="big" style="font-weight:400">Aa</span><span class="t-label">Regular 400</span></div></div>
+        <p class="glyphs" style="margin:8px 0 0">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 £ € ₹ &amp; @ ? : · …</p>
+      </div>
+      <div class="card" style="display:grid;gap:12px;align-content:start">
+        <h3 class="t-h3">Loading it</h3>
+        <p class="t-small soft">Satoshi is licensed from Fontshare. Pages load it from the Fontshare API; the font files are never committed to the kit or sent to anyone.</p>
+        <pre class="tile mono" style="margin:0;padding:14px 16px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all">&lt;link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap"&gt;</pre>
+        <p class="t-small soft">Fallback: <code>ui-sans-serif, system-ui, sans-serif</code>. Sentence case everywhere, no italics, and tabular figures for numbers that line up.</p>
+      </div>
+    </div>
+    <div class="scale" style="margin-top:32px">
+      <div class="scale-row"><div class="scale-meta"><b>Display</b><span>76/1.02 desktop</span><span>56/1.04 tablet</span><span>42/1.06 phone</span><span>500</span></div><p class="t-display">Every call answered. Every lead called back.</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Heading 2</b><span>52/1.06</span><span>42/1.08</span><span>34/1.1</span><span>500</span></div><p class="t-h2">One team of AI agents for every first conversation.</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Heading 3</b><span>22/1.25</span><span>21/1.25</span><span>20/1.3</span><span>500</span></div><p class="t-h3">Honest about AI</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Body large</b><span>19/1.5</span><span>18/1.5</span><span>17/1.5</span><span>400</span></div><p class="t-body-lg soft" style="max-width:680px">AI agents that pick up every call, ring new leads back within a minute, answer their questions and book the meeting, then hand warm conversations to your team.</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Body</b><span>16/1.55</span><span>15/1.55 phone</span><span>400</span></div><p class="t-body soft" style="max-width:640px">Every agent starts with a free 30-minute call and is shaped around your calls, your words and your rules.</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Small</b><span>14/1.45</span><span>13/1.45 phone</span><span>400</span></div><p class="t-small soft">Live demo agents. Uses your microphone, no sign-up needed.</p></div>
+      <div class="scale-row"><div class="scale-meta"><b>Eyebrow</b><span>13/1.2</span><span>12/1.2 phone</span><span>+0.08em, 500, coral</span></div><p class="t-eyebrow">What we do</p></div>
+    </div>
+    <p class="guide-link">The scale for every screen, interface sizes and the rules: <a class="ulink" href="typography/typography.md" data-md>typography guide</a>.</p>
+  </div>
+</section>
+
+<!-- SHAPE -->
+<section class="section white" id="shape" aria-labelledby="h-shape">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Shape</p><h2 class="t-h2" id="h-shape">Everything rounded, one soft shadow.</h2></div>
+      <p class="t-body-lg">Pills, soft corners and 1 px lines. Depth comes from a single soft shadow, used on one raised thing at a time.</p>
+    </div>
+    <div class="radii">
+      <div class="radius"><div class="r" style="border-radius:100px"></div><span class="t-label">Pill · 100 px</span><span class="file">Buttons, badges, inputs in chat</span></div>
+      <div class="radius"><div class="r" style="border-radius:28px"></div><span class="t-label">Band · 28 px</span><span class="file">The CTA band, agent cards</span></div>
+      <div class="radius"><div class="r" style="border-radius:24px"></div><span class="t-label">Card · 24 px</span><span class="file">Cards, the call player, chat</span></div>
+      <div class="radius"><div class="r" style="border-radius:20px;background:var(--tc-color-canvas);box-shadow:none"></div><span class="t-label">Tile · 20 px</span><span class="file">Canvas tiles on white, tables</span></div>
+      <div class="radius"><div class="r" style="border-radius:9px;width:92px"></div><span class="t-label">Mark · 9 px</span><span class="file">Small square chips</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="tile" style="display:grid;gap:8px"><b class="t-label">Breakpoints</b><span class="t-small soft">Phone first, tablet from 810 px, desktop from 1200 px. Content 1120 px wide at most.</span></div>
+      <div class="tile" style="display:grid;gap:8px"><b class="t-label">Spacing</b><span class="t-small soft">An 8 px grid. Sections 120 / 96 / 72 px on the home page; sides 40 / 32 / 20 px.</span></div>
+      <div class="lift" style="padding:24px;display:grid;gap:8px"><b class="t-label">The one shadow</b><span class="t-small soft"><code>0 24px 60px rgba(18, 20, 23, 0.06)</code> on the one raised thing in a view.</span></div>
+    </div>
+    <p class="guide-link">Widths, section rhythm, elevation and page patterns: <a class="ulink" href="layout/layout.md" data-md>layout guide</a>.</p>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="section" id="components" aria-labelledby="h-comp">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Components</p><h2 class="t-h2" id="h-comp">Built with the tokens, as on the site.</h2></div>
+      <p class="t-body-lg">Each piece below uses the values in tokens.css. The guides give its sizes, states and the website file it comes from.</p>
+    </div>
+
+    <div class="comp">
+      <div class="card demo">
+        <span class="t-label">Buttons</span>
+        <div class="row"><a class="btn btn-accent" href="#components">Book a free call</a><a class="btn btn-primary" href="#components"><svg class="i"><use href="#i-waveform"/></svg>Talk to an agent</a><a class="btn btn-secondary" href="#components">Hear a call</a></div>
+        <p class="t-small soft">One accent button per view, for the booking. Primary in ink for most actions; secondary beside it. Labels say what happens, verb first.</p>
+      </div>
+      <div class="card demo">
+        <span class="t-label">Links, eyebrow and label pill</span>
+        <p class="t-body soft">Read <a class="ulink" href="#components">how it works</a>, then hear a sample call.</p>
+        <span class="pill"><svg class="i"><use href="#i-waveform"/></svg>AI voice &amp; chat agents for growing teams</span>
+        <p class="t-eyebrow">What we do</p>
+      </div>
+      <div class="card demo">
+        <span class="t-label">Icon chips</span>
+        <div class="row" style="gap:10px">
+          <span class="chip accent"><svg class="i"><use href="#i-phone-incoming"/></svg></span>
+          <span class="chip"><svg class="i"><use href="#i-phone-outgoing"/></svg></span>
+          <span class="chip"><svg class="i"><use href="#i-chat-circle-dots"/></svg></span>
+          <span class="chip"><svg class="i"><use href="#i-calendar-check"/></svg></span>
+          <span class="chip"><svg class="i"><use href="#i-plugs-connected"/></svg></span>
+          <span class="chip"><svg class="i"><use href="#i-lightning"/></svg></span>
+        </div>
+        <p class="t-small soft">Phosphor, regular weight, 22 px in a 44 px chip. Muted by default; accent for the one active item.</p>
+      </div>
+      <div class="card demo">
+        <span class="t-label">Badges and status</span>
+        <div class="row" style="gap:8px"><span class="badge">Sample</span><span class="badge">Demo mode</span><span class="badge">Example call</span><span class="badge">Real AI call</span></div>
+        <div class="row" style="gap:20px"><span class="status"><span class="dot live"></span>Live · 0:42</span><span class="status"><span class="dot wait"></span>Connecting…</span></div>
+        <p class="t-small soft">Made-up data is labelled Sample and simulated actions Demo mode. Status is always in words.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card demo">
+        <span class="t-label">Inputs</span>
+        <div class="field"><label class="t-label" for="f-email">Work email</label><input class="control" id="f-email" type="email" placeholder="you@example.com" autocomplete="off"></div>
+        <div class="field"><label class="t-label" for="f-calls">Which calls should reach the agent?</label><div class="select"><select class="control" id="f-calls"><option>Every call</option><option>Only when you're closed</option><option>Only the ones your team can't get to</option></select><svg class="i" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></div></div>
+        <div class="field"><label class="t-label" for="f-err">Phone number</label><input class="control err" id="f-err" type="tel" value="01234" aria-invalid="true" aria-describedby="f-err-msg"><p class="err-msg" id="f-err-msg">That number looks too short. Check it and try again.</p></div>
+        <label class="check"><input type="checkbox" checked> Send me a copy of my answers</label>
+      </div>
+      <div class="card card-x">
+        <span class="chip"><svg class="i"><use href="#i-users"/></svg></span>
+        <h3 class="t-h3">Built with you</h3>
+        <p class="t-body soft">Every agent starts with a free 30-minute call and is shaped around your calls, your words and your rules.</p>
+        <div class="tile" style="display:grid;gap:6px;margin-top:auto"><b class="t-label">Honest about AI</b><span class="t-small soft">Our agents say they're AI, hand over when a person should step in, and never pretend to be something they're not.</span></div>
+        <p class="file" style="margin:0">A card (white, 24 px, 1 px line inside) holding a tile (canvas, 20 px).</p>
+      </div>
+    </div>
+
+    <div class="cta-band" style="margin-top:20px">
+      <div style="display:grid;gap:14px"><h3 class="t-h2">Talk to an AI automation expert.</h3><p class="t-body-lg">Every agent starts with a free 30-minute call and is shaped around your calls, your words and your rules.</p></div>
+      <div><a class="btn btn-accent" href="#components">Book a free call</a></div>
+    </div>
+
+    <div class="sub" style="margin-top:56px"><h3 class="t-h3">Conversation pieces</h3><span class="t-small soft">Sample content, labelled</span></div>
+    <div class="grid g2">
+      <div style="display:grid;gap:12px;align-content:start">
+        <article class="callcard" data-callcard>
+          <div class="cc-head"><span class="chip" data-chip><svg class="i"><use href="#i-phone-incoming"/></svg></span><div style="flex:1"><h4>Receptionist</h4><p>Example call · inbound</p></div><span class="badge" data-demo hidden>Demo mode</span></div>
+          <p class="cc-line" data-line>Answers every call, handles questions and books appointments.</p>
+          <div class="player-bar"><button class="play" type="button" aria-label="Play the example call" data-play><svg class="i"><use href="#i-play"/></svg></button><div class="wf" data-wf="40" data-played="0"></div><span class="time" data-time>0:00 / 0:31</span></div>
+          <a class="cc-foot" href="#components">Explore clinics <svg class="i"><use href="#i-arrow-right"/></svg></a>
+        </article>
+        <p class="disclosure">Example call. Both voices are AI. Business details are fictional.</p>
+      </div>
+      <div class="cplayer">
+        <div class="cp-head"><img src="captain/expressions/captain-talking.svg" alt=""><div><h4>Booking an appointment</h4><p>Inbound call</p></div><span class="badge">Example call</span></div>
+        <div class="cp-play"><span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span><div class="wf" data-wf="56" data-played="0.39"></div><span class="time">0:12 / 0:31</span></div>
+        <ul class="lines">
+          <li class="agent"><button type="button" aria-current="true"><span class="who">Agent</span><span class="what">I can book you in for nine tomorrow. Does that work?</span></button></li>
+          <li class="caller"><button type="button"><span class="who">Caller</span><span class="what">Yes, nine is fine.</span></button></li>
+        </ul>
+        <div class="cp-foot"><p class="disclosure">Example call. Both voices are AI. Business details are fictional.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="chat" role="group" aria-label="The chat panel">
+        <div class="chat-head"><b>Jack</b><span><span class="dot"></span>AI agent</span></div>
+        <div class="thread">
+          <div class="bubble agent">Hi, I'm Jack, TalkCaptain's AI agent. What would you like an agent to handle first?</div>
+          <div class="bubble you">Calls that come in after we close.</div>
+          <div class="bubble agent" aria-label="Jack is typing"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="composer"><label class="sr" for="chat-in">Message</label><input id="chat-in" type="text" placeholder="Type a message"><button type="button" aria-label="Talk to Jack"><svg class="i" style="width:20px;height:20px"><use href="#i-waveform"/></svg></button></div>
+      </div>
+      <div class="launcher-stage">
+        <div class="note" style="display:grid;gap:12px;justify-items:start">
+          <p class="t-small soft" style="margin:0">The chat launcher: the Captain himself is the button, bottom right on every page. On a call, his bubble turns ink.</p>
+          <div class="seg" role="group" aria-label="Launcher state"><button type="button" aria-pressed="true" data-launch="rest">At rest</button><button type="button" aria-pressed="false" data-launch="call">On a call</button></div>
+        </div>
+        <div class="launcher"><div class="speech" data-speech><b>Talk to Jack</b></div><img src="captain/expressions/captain-smile.svg" alt=""></div>
+      </div>
+    </div>
+    <p class="guide-link">Anatomy, sizes and states: <a class="ulink" href="components/components.md" data-md>components</a> and <a class="ulink" href="components/conversation-components.md" data-md>conversation components</a>. Screens inside the product: <a class="ulink" href="../product-ui-kit/index.html">product UI kit</a>.</p>
+  </div>
+</section>
+
+<!-- CAPTAIN -->
+<section class="section white" id="captain" aria-labelledby="h-captain">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">The Captain</p><h2 class="t-h2" id="h-captain">The face of the agent, in 12 expressions.</h2></div>
+      <p class="t-body-lg">A glossy coral pebble in a white cap, with plain black eyes and one small mouth. Pick the expression that matches what the agent is doing.</p>
+    </div>
+    <div class="faces" data-faces></div>
+    <p class="guide-link">Backgrounds, sizes, where he appears and what never to do: <a class="ulink" href="captain/README.md" data-md>Captain guide</a>. The live, talking Captain: <a class="ulink" href="web-kit/README.md#the-live-characters" data-md>web kit</a>.</p>
+  </div>
+</section>
+
+<!-- MOTION -->
+<section class="section" id="motion" aria-labelledby="h-motion">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Motion</p><h2 class="t-h2" id="h-motion">Calm, quick and meaningful.</h2></div>
+      <p class="t-body-lg">Motion shows the agent at work. Small changes take a quarter of a second, loops stay under 10 s, and reduced motion always gets the still.</p>
+    </div>
+    <div class="card" style="display:grid;gap:18px">
+      <div class="row" style="justify-content:space-between"><h3 class="t-h3">Easing</h3><button class="btn btn-secondary btn-sm" type="button" data-ease-run><svg class="i"><use href="#i-play"/></svg>Run the curves</button></div>
+      <div class="eases">
+        <div class="ease"><div class="track" data-ease="cubic-bezier(0.4, 0, 0.25, 1)"><i></i></div><span class="t-small"><b style="font-weight:500">ease-standard</b> <span class="soft">· the brand's ease, for anything new</span></span></div>
+        <div class="ease"><div class="track" data-ease="cubic-bezier(0.3, 1.4, 0.5, 1)"><i></i></div><span class="t-small"><b style="font-weight:500">ease-bounce</b> <span class="soft">· a small overshoot, playful moments only</span></span></div>
+        <div class="ease"><div class="track" data-ease="cubic-bezier(0.22, 1, 0.36, 1)"><i></i></div><span class="t-small"><b style="font-weight:500">ease-spring</b> <span class="soft">· the site's buttons and scroll reveals</span></span></div>
+        <div class="ease"><div class="track" data-ease="cubic-bezier(0.44, 0, 0.56, 1)"><i></i></div><span class="t-small"><b style="font-weight:500">ease-framer</b> <span class="soft">· the site's link and colour changes</span></span></div>
+      </div>
+      <p class="t-small soft">100 ms for a press · 120 to 250 ms for small changes · 400 to 600 ms for larger moves · 800 ms scroll reveals · under 10 s for any loop.</p>
+    </div>
+
+    <div class="sub" style="margin-top:48px"><h3 class="t-h3">The logo on video</h3><span class="t-small soft">Muted. Hover or press play.</span></div>
+    <div class="vids wide" data-vids="logo" data-set="wide"></div>
+    <div class="sub"><h3 class="t-h3">Square, for social posts</h3><span class="t-small soft">1080 × 1080</span></div>
+    <div class="vids sq" data-vids="logo" data-set="square"></div>
+    <div class="sub"><h3 class="t-h3">The Captain's movements</h3><span class="t-small soft">1080 × 1080, on white</span></div>
+    <div class="vids sq" data-vids="captain"></div>
+    <div class="gifs t-small soft"><span>For email, which can't play video:</span><a class="ulink" href="motion/logo/talkcaptain-logo-animation.gif">talkcaptain-logo-animation.gif</a><a class="ulink" href="motion/logo/talkcaptain-logo-to-captain.gif">talkcaptain-logo-to-captain.gif</a></div>
+    <p class="guide-link">Principles, easing, durations and reduced motion: <a class="ulink" href="motion/motion.md" data-md>motion guide</a>. Every file and what it's for: <a class="ulink" href="motion/README.md" data-md>motion files</a>.</p>
+  </div>
+</section>
+
+<!-- VOICE WAVE -->
+<section class="section white" id="wave" aria-labelledby="h-wave">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">The voice wave</p><h2 class="t-h2" id="h-wave">Bars that breathe, led by one coral bar.</h2></div>
+      <p class="t-body-lg">The brand's motif, straight from the web kit: bars mirrored around a centre line, each on its own beat. Decorative, behind content, and still for reduced motion.</p>
+    </div>
+    <div class="wave-band"><div data-wave></div></div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="vbar-tile" style="background:var(--tc-color-canvas)"><div class="vbars" data-vbars="28" data-lead="9"></div><span class="t-small soft">Still voice bars on light: line strong, one coral bar. "Live" or "working".</span></div>
+      <div class="vbar-tile ink"><div class="vbars inv" data-vbars="28" data-lead="9"></div><span class="t-small" style="color:rgb(255 255 255 / 0.7)">On ink: white at 30%, one coral bar.</span></div>
+    </div>
+    <p class="guide-link">The component, its CSS and where it goes: <a class="ulink" href="web-kit/README.md#the-voice-wave" data-md>web kit</a>.</p>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="section" id="templates" aria-labelledby="h-tpl">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Templates</p><h2 class="t-h2" id="h-tpl">Ready for words from the facts file.</h2></div>
+      <p class="t-body-lg">Share images, LinkedIn posts, a thumbnail, slides, email and a video-call background. Change the words at the top of a file and render it with one command.</p>
+    </div>
+    <div class="tpls">
+      <a class="tpl" href="templates/share-image.html"><div class="frame"><img src="templates/previews/share-image.png" alt="The share image template" loading="lazy"></div><div class="cap"><b>Share image<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>1200 × 630 · links shared anywhere</span></div></a>
+      <a class="tpl" href="templates/linkedin-post.html"><div class="frame"><img src="templates/previews/linkedin-post-1200x1200.png" alt="The square LinkedIn post template" loading="lazy"></div><div class="cap"><b>LinkedIn post<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>1200 × 1200, or 1080 × 1350</span></div></a>
+      <a class="tpl" href="templates/youtube-thumbnail.html"><div class="frame"><img src="templates/previews/youtube-thumbnail.png" alt="The YouTube thumbnail template" loading="lazy"></div><div class="cap"><b>YouTube thumbnail<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>1280 × 720</span></div></a>
+      <a class="tpl" href="templates/slides.html"><div class="frame"><div class="slides-strip">
+        <img src="templates/previews/slides-1-cover.png" alt="Cover slide" loading="lazy"><img src="templates/previews/slides-2-divider.png" alt="Section divider" loading="lazy"><img src="templates/previews/slides-3-content.png" alt="Content slide" loading="lazy"><img src="templates/previews/slides-4-story.png" alt="Client story slide" loading="lazy"><img src="templates/previews/slides-5-call.png" alt="Sample call slide" loading="lazy"><img src="templates/previews/slides-6-closing.png" alt="Closing slide" loading="lazy">
+      </div></div><div class="cap"><b>Slides<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>16:9 at 1920 × 1080 · six layouts, PDF from print</span></div></a>
+      <a class="tpl" href="templates/email.html"><div class="frame"><img src="templates/previews/email.png" alt="The email template" loading="lazy"></div><div class="cap"><b>Email<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>600 wide · logo, letter, one ink button, footer</span></div></a>
+      <a class="tpl" href="templates/email-signature.html"><div class="frame"><img src="templates/previews/email-signature.png" alt="The email signature template" loading="lazy"></div><div class="cap"><b>Email signature<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>Gmail, Outlook and Apple Mail</span></div></a>
+      <a class="tpl" href="templates/video-call-background.html"><div class="frame"><img src="templates/previews/video-call-background.png" alt="The video-call background template" loading="lazy"></div><div class="cap"><b>Video-call background<svg class="i"><use href="#i-arrow-up-right"/></svg></b><span>1920 × 1080 · Teams, Zoom, Google Meet</span></div></a>
+    </div>
+    <p class="guide-link">How to edit, render and send each one: <a class="ulink" href="templates/README.md" data-md>templates guide</a>. Ready-made banners and profile pictures: <a class="ulink" href="social/README.md" data-md>social</a>.</p>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="section white" id="guides" aria-labelledby="h-guides">
+  <div class="wrap">
+    <div class="s-head">
+      <div><p class="t-eyebrow">Guides</p><h2 class="t-h2" id="h-guides">Every rule, with one home each.</h2></div>
+      <p class="t-body-lg">Start with the facts and the voice. The visual guides say how things look; this page only shows them.</p>
+    </div>
+    <div class="guides">
+      <div class="gcol"><h3>Brand</h3>
+        <a class="glink" href="README.md" data-md><div><b>Design system</b><span>The map of this folder</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="brand/facts.md" data-md><div><b>Facts</b><span>Every claim we may make</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="brand/brand-guidelines.md" data-md><div><b>Brand guidelines</b><span>Positioning, personality, the cast</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="brand/voice-and-copy.md" data-md><div><b>Voice and copy</b><span>How we write</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="brand/pdf/TalkCaptain-Brand-Guidelines.pdf"><div><b>Guidelines PDF</b><span>The 16-page visual guide</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="gcol"><h3>Look</h3>
+        <a class="glink" href="logo/README.md" data-md><div><b>Logo</b><span>Files, clear space, don'ts</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="captain/README.md" data-md><div><b>The Captain</b><span>Expressions and where he appears</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="color/color.md" data-md><div><b>Colour</b><span>Roles, contrast, dark surfaces</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="typography/typography.md" data-md><div><b>Typography</b><span>Satoshi and the scale</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="icons-and-imagery/icons-and-imagery.md" data-md><div><b>Icons and imagery</b><span>Phosphor, and what we never show</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="gcol"><h3>Build</h3>
+        <a class="glink" href="tokens/README.md" data-md><div><b>Tokens</b><span>JSON, CSS and Tailwind</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="layout/layout.md" data-md><div><b>Layout</b><span>Widths, rhythm, radius, elevation</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="components/components.md" data-md><div><b>Components</b><span>Buttons, cards, chips, inputs</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="components/conversation-components.md" data-md><div><b>Conversation components</b><span>Calls, transcripts, chat</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="../product-ui-kit/index.html"><div><b>Product UI kit</b><span>Screens inside the product</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="gcol"><h3>Motion and making</h3>
+        <a class="glink" href="motion/motion.md" data-md><div><b>Motion</b><span>Principles, easing, durations</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="motion/README.md" data-md><div><b>Motion files</b><span>The logo and Captain videos</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="web-kit/README.md" data-md><div><b>Web kit</b><span>Animated logos, live Captain, wave</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="templates/README.md" data-md><div><b>Templates</b><span>Images, slides, email</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="social/README.md" data-md><div><b>Social</b><span>Profile pictures, banners, end cards</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="glink" href="documents/README.md" data-md><div><b>Documents</b><span>A4 pages and PDFs</span></div><svg class="i"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="tc-wave-host" data-wave style="position:absolute;inset:0"></div>
+  <div class="wrap foot-in">
+    <img src="logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+    <p>TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.</p>
+    <p>© 2026 Softechinfra Limited. All rights reserved. · <a class="ulink" href="mailto:contact@talkcaptain.com">contact@talkcaptain.com</a> · <a class="ulink" href="../index.html">The kit</a></p>
+  </div>
+</footer>
+
+<script>
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const use = (id, cls = "i") => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+
+  // On GitHub Pages, Markdown links open on GitHub, where they render.
+  (() => {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    const repo = location.pathname.split("/")[1];
+    $$("a[data-md]").forEach((a) => {
+      const url = new URL(a.getAttribute("href"), location.href);
+      const path = url.pathname.split("/").slice(2).join("/");
+      a.href = `https://github.com/${m[1]}/${repo}/blob/main/${path}${url.hash}`;
+    });
+  })();
+
+  // Colour swatches (values: color/color.md and tokens/tokens.css)
+  const SW = {
+    core: [
+      ["Coral", "#F04E23", "--tc-color-coral", "The one signal colour: the main action, live states, eyebrows, focus.", "On ink 5.1 : 1 · on white 3.6 : 1, large text only"],
+      ["Ink", "#121417", "--tc-color-ink", "Headings, strong text, primary buttons; the dark surface.", "On canvas 16.8 : 1 · on white 18.5 : 1"],
+      ["Canvas", "#F6F4EF", "--tc-color-canvas", "The page background, input fills, tiles on white.", ""],
+      ["White", "#FFFFFF", "--tc-color-surface", "Cards, panels, menus, white bands, logo backgrounds.", ""],
+      ["Coral soft", "#FCE3D9", "--tc-color-coral-soft", "Soft fills, accent chips, behind the Captain.", "Ink on it 15.1 : 1"],
+      ["Ink soft", "#4A4F57", "--tc-color-ink-soft", "Body and secondary text.", "On canvas 7.5 : 1 · on white 8.2 : 1"],
+      ["Ink faint", "#8A8F97", "--tc-color-ink-faint", "Placeholders, disabled states, repeated small print.", "About 3 : 1, never for text people need"],
+      ["Line", "#E3DFD6", "--tc-color-line", "Every border and divider, 1 px.", ""],
+    ],
+    more: [
+      ["Coral hover", "#D8401A", "--tc-color-coral-hover", "Hover and press on coral fills.", ""],
+      ["Ink hover", "#2B2F36", "site: ink-hover", "Hover on ink buttons.", ""],
+      ["Surface muted", "#EFECE5", "--tc-color-surface-muted", "Hover fills, muted chips, badges, player bars.", "Ink on it 15.6 : 1"],
+      ["Line strong", "#D6D0C4", "site: line-strong", "Unplayed waveform bars, link underlines.", ""],
+      ["Wave", "#F2C1B2", "--tc-color-wave", "The voice bars; the border of a playing call card.", "Never text or a fill"],
+      ["Success", "#1FB36B", "--tc-color-success", "Live, connected, done: dots and ticks only.", "Never carries text"],
+      ["Danger", "#D93A2B", "--tc-color-danger", "Errors, invalid fields, ending a call.", "On white 4.6 : 1, 13 px and up"],
+    ],
+  };
+  $$("[data-swatches]").forEach((box) => {
+    const small = box.dataset.swatches === "more";
+    box.innerHTML = SW[box.dataset.swatches].map(([name, hex, v, role, ratio]) => `
+      <div class="sw${small ? " sm" : ""}"><div class="chip-c" style="background:${hex}"></div><div class="body">
+        <span class="name">${name}</span>
+        <button class="hex" type="button" data-copy="${hex}" aria-label="Copy ${hex}">${hex}${use("copy")}</button>
+        <code style="justify-self:start;font-size:11px">${v}</code>
+        <span class="role">${role}</span>${ratio ? `<span class="ratio">${ratio}</span>` : ""}
+      </div></div>`).join("");
+  });
+  $("[data-pairs]").innerHTML = [
+    ["#121417", "#F6F4EF", "Ink on canvas", "16.8 : 1"], ["#4A4F57", "#FFFFFF", "Ink soft on white", "8.2 : 1"],
+    ["#FFFFFF", "#121417", "White on ink", "18.5 : 1"], ["#F04E23", "#121417", "Coral on ink", "5.1 : 1"],
+    ["#FFFFFF", "#F04E23", "White on coral, short labels", "3.6 : 1"],
+  ].map(([fg, bg, label, r]) => `<div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:30px;border-radius:9px;display:grid;place-items:center;background:${bg};color:${fg};font-weight:500;font-size:14px;box-shadow:inset 0 0 0 1px var(--tc-color-line)">Aa</span><span class="t-small" style="flex:1">${label}</span><span class="t-small soft" style="font-variant-numeric:tabular-nums">${r}</span></div>`).join("");
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    const was = b.innerHTML; b.textContent = "Copied"; setTimeout(() => (b.innerHTML = was), 1200);
+  });
+
+  // The 12 expressions (captain/README.md)
+  const FACES = [
+    ["smile", "The resting face. Default, idle"], ["hello", "Greeting and onboarding: he tips his cap"],
+    ["talking", "The agent is speaking"], ["listening", "The user is speaking or typing"],
+    ["thinking", "Waiting, loading, working on it"], ["got-it", "Done: booked, saved, confirmed"],
+    ["sorry", "Errors: “I didn't catch that”"], ["curious", "A question back to the user"],
+    ["sleepy", "Paused, inactive, between chats"], ["confident", "“Leave it with me”: a smirk and a wink"],
+    ["laughing", "Light moments only"], ["surprised", "Something unexpected, a big win"],
+  ];
+  $("[data-faces]").innerHTML = FACES.map(([n, when]) => `<figure class="face" style="margin:0"><img src="captain/expressions/captain-${n}.svg" alt="" loading="lazy"><b>${n.replace("-", " ")}</b><span>${when}</span></figure>`).join("");
+
+  // Motion clips (motion/README.md)
+  const VIDS = {
+    logo: [
+      ["talkcaptain-logo-animation.mp4", "E2, the logo animation", "6.5 s"], ["talkcaptain-logo-animation-dark.mp4", "E2, dark", "6.5 s", 1],
+      ["talkcaptain-logo-to-captain.mp4", "Logo to Captain", "9 s"], ["talkcaptain-logo-to-captain-dark.mp4", "Logo to Captain, dark", "9 s", 1],
+      ["talkcaptain-logo-intro.mp4", "The intro", "5.7 s", 0, 0, 5], ["talkcaptain-logo-intro-dark.mp4", "The intro, dark", "5.7 s", 1, 0, 5],
+      ["talkcaptain-logo-states.mp4", "The states: name, mark, face", "10 s"],
+      ["talkcaptain-logo-animation-square.mp4", "E2, square", "6.5 s"], ["talkcaptain-logo-animation-square-dark.mp4", "E2, square, dark", "6.5 s", 1],
+      ["talkcaptain-logo-to-captain-square.mp4", "Logo to Captain, square", "9 s"],
+    ],
+    captain: [
+      ["captain-idle.mp4", "Idle: a gentle sway", "4 s"], ["captain-hello.mp4", "Hello: tips his cap", "3 s"],
+      ["captain-talk.mp4", "Talks", "5.2 s"], ["captain-listen.mp4", "Leans in and listens", "3.6 s"],
+      ["captain-think.mp4", "Thinks, then “aha”", "3.8 s"], ["captain-laugh.mp4", "Laughs", "3 s"],
+      ["captain-surprise.mp4", "Surprised: the cap pops", "3 s"], ["captain-wink.mp4", "A smirk and a wink", "3 s"],
+      ["captain-sorry.mp4", "Sorry: the cap slides down", "3.2 s"],
+      ["captain-movements-grid-overview.mp4", "All nine, captioned (reference)", "10.4 s", 0, 1], ["captain-movements-overview.mp4", "Each in turn, captioned (reference)", "31.8 s", 0, 1],
+    ],
+  };
+  $$("[data-vids]").forEach((box) => {
+    const dir = box.dataset.vids, set = box.dataset.set;
+    const list = VIDS[dir].filter(([f]) => !set || (set === "square") === f.includes("square"));
+    box.innerHTML = list.map(([f, label, len, dark, once, at]) => `
+      <figure class="vid${dark ? " dark" : ""}" style="margin:0">
+        <video src="motion/${dir}/${f}#t=${at || 0.1}" muted ${once ? "" : "loop"} playsinline controls preload="metadata" aria-label="${label}"></video>
+        <figcaption class="cap"><b>${label}</b><span>${len} · <span class="file">${f.replace(/-/g, "-<wbr>")}</span></span></figcaption>
+      </figure>`).join("");
+  });
+  $$(".vid video").forEach((v) => {
+    v.addEventListener("mouseenter", () => { if (!reduce.matches) v.play().catch(() => {}); });
+    v.addEventListener("mouseleave", () => v.pause());
+  });
+
+  // Easing demo
+  $("[data-ease-run]").addEventListener("click", () => {
+    $$("[data-ease]").forEach((t) => {
+      t.querySelector("i").style.transition = reduce.matches ? "none" : `left 900ms ${t.dataset.ease}`;
+      t.classList.toggle("go");
+    });
+  });
+
+  // Animated logos: replay, and a switch to the stills
+  $$("[data-replay]").forEach((b) => b.addEventListener("click", () => {
+    const img = b.closest(".anim-card").querySelector("picture img");
+    const base = img.getAttribute("src").split("?")[0];
+    img.src = `${base}?replay=${Date.now()}`;
+  }));
+  $$("[data-anim]").forEach((b) => b.addEventListener("click", () => {
+    const still = b.dataset.anim === "off";
+    $$("[data-anim]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$("[data-anim-pic]").forEach((pic) => {
+      const img = pic.querySelector("img"), source = pic.querySelector("source");
+      if (!img.dataset.moving) img.dataset.moving = img.getAttribute("src").split("?")[0];
+      source.media = still ? "all" : "(prefers-reduced-motion: reduce)";
+      img.src = still ? img.dataset.still : img.dataset.moving;
+    });
+  }));
+
+  // Voice bars (still, the site's VoiceBars formula) and waveforms
+  $$("[data-vbars]").forEach((row) => {
+    const n = Number(row.dataset.vbars), lead = Number(row.dataset.lead);
+    row.innerHTML = Array.from({ length: n }, (_, i) => {
+      const t = (i + 0.5) / n;
+      const h = lead === 0 && i === 0 ? 34 : Math.round(18 + 70 * Math.sin(Math.PI * t) ** 0.9 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7))));
+      return `<span class="${i === lead ? "a" : ""}" style="height:${h}%"></span>`;
+    }).join("");
+  });
+  $$(".hero-stage .vbars span").forEach((s) => { s.style.flex = "1"; s.style.width = "auto"; if (!s.className) s.style.background = "var(--tc-color-wave)"; });
+  const drawWave = (box) => {
+    const n = Number(box.dataset.wf), played = Math.round(Number(box.dataset.played) * n);
+    box.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i < played ? "p" : ""}" style="height:${Math.round(22 + 78 * Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.31 + 1)))}%"></span>`).join("");
+  };
+  $$("[data-wf]").forEach(drawWave);
+
+  // The voice wave: the web kit's VoiceWave.tsx, emitted as plain HTML (same seed, same formula)
+  $$("[data-wave]").forEach((host) => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const COUNT = 72;
+    const bars = Array.from({ length: COUNT }, (_, i) => {
+      const t = (i + 0.5) / COUNT;
+      const envelope = 0.3 + 0.7 * Math.sin(Math.PI * t) ** 0.8;
+      const swell = 0.75 + 0.25 * Math.sin(t * Math.PI * 6 - 0.8);
+      return { height: Math.round(Math.max(6, envelope * swell * (0.55 + 0.45 * rnd()) * 100)), beat: (2.8 + rnd() * 1.8).toFixed(2), delay: (rnd() * 3).toFixed(2) };
+    });
+    host.innerHTML = `<div class="tc-wave" aria-hidden="true">${bars.map((b, i) => `<span class="tc-wave__bar${i === 0 ? " tc-wave__bar--lead" : ""}" style="height:${b.height}%;animation-duration:${b.beat}s;animation-delay:-${b.delay}s"></span>`).join("")}</div>`;
+  });
+
+  // The launcher's two states
+  $$("[data-launch]").forEach((b) => b.addEventListener("click", () => {
+    const call = b.dataset.launch === "call";
+    $$("[data-launch]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const sp = $("[data-speech]");
+    sp.classList.toggle("oncall", call);
+    sp.innerHTML = call ? '<span><span class="dot live"></span>Jack is thinking…</span>' : "<b>Talk to Jack</b>";
+    $(".launcher img").src = `captain/expressions/captain-${call ? "thinking" : "smile"}.svg`;
+  }));
+  // File names break at slashes
+  $$(".file").forEach((f) => { if (!f.querySelector("wbr")) f.innerHTML = f.innerHTML.replace(/\//g, "/<wbr>"); });
+
+  // The call card: a visual demo of its playing state (no audio)
+  const card = $("[data-callcard]");
+  let timer = null;
+  $("[data-play]", card).addEventListener("click", (e) => {
+    const btn = e.currentTarget, on = !btn.classList.contains("on");
+    btn.classList.toggle("on", on);
+    btn.innerHTML = use(on ? "pause" : "play");
+    btn.setAttribute("aria-label", on ? "Pause the example call" : "Play the example call");
+    card.classList.toggle("playing", on);
+    $("[data-chip]", card).classList.toggle("accent", on);
+    $("[data-demo]", card).hidden = !on;
+    const line = $("[data-line]", card), wf = $("[data-wf]", card), time = $("[data-time]", card);
+    clearInterval(timer);
+    if (on) {
+      line.innerHTML = "<b>Agent</b> I can book you in for nine tomorrow. Does that work?";
+      let s = Number(wf.dataset.played) * 31 || 0;
+      timer = setInterval(() => {
+        s = s >= 31 ? 0 : s + 1;
+        wf.dataset.played = s / 31; drawWave(wf);
+        time.textContent = `0:${String(s).padStart(2, "0")} / 0:31`;
+        if (s === 6) line.innerHTML = '<b style="color:var(--tc-color-ink-faint)">Caller</b> Yes, nine is fine.';
+        if (s === 0) line.innerHTML = "<b>Agent</b> I can book you in for nine tomorrow. Does that work?";
+      }, 1000);
+    } else {
+      line.textContent = "Answers every call, handles questions and books appointments.";
+    }
+  });
+</script>
+</body>
+</html>

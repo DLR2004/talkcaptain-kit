@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>TalkCaptain share image (1200 × 630)</title>
+<!--
+  The image a link shows when it's shared (Open Graph, LinkedIn, X, WhatsApp, Slack). 1200 × 630.
+  Edit the words below, then render from the kit's root:
+    sh tools/still.sh design-system/templates/share-image.html design-system/templates/previews/share-image.png 1200 630
+-->
+<script>
+/* ============================== EDIT THE WORDS HERE ==============================
+   Every line comes from design-system/brand/facts.md, word for word. Never invent a claim.
+   Keep the headline to two short lines (about 50 characters in all).
+   captain: one of the 12 expressions in design-system/captain/expressions/ (smile, hello,
+   talking, listening, thinking, got-it, sorry, curious, sleepy, confident, laughing, surprised). */
+const WORDS = {
+  headline: "Every call answered. Every lead called back.",
+  line: "AI voice & chat agents for growing teams",
+  url: "talkcaptain.com",
+  captain: "hello",
+};
+/* ================================================================================= */
+</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  html, body { margin: 0 }
+  body {
+    width: 1200px; height: 630px; position: relative; overflow: hidden;
+    background: var(--tc-color-canvas); color: var(--tc-color-ink);
+    font-family: var(--tc-font-sans); -webkit-font-smoothing: antialiased;
+  }
+  .logo { position: absolute; left: 72px; top: 64px; height: 44px; display: block }
+  .copy { position: absolute; left: 72px; top: 212px; width: 610px }
+  h1 { margin: 0; font-weight: 500; font-size: 62px; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance }
+  .line { margin: 24px 0 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.005em; color: var(--tc-color-ink-soft) }
+  .url { position: absolute; left: 72px; bottom: 60px; font-size: 20px; font-weight: 500; color: var(--tc-color-ink-soft) }
+  .stage {
+    position: absolute; right: 48px; top: 48px; bottom: 48px; width: 420px;
+    border-radius: var(--tc-radius-band); background: var(--tc-color-coral-soft); overflow: hidden;
+  }
+  .bars { position: absolute; left: 40px; right: 40px; bottom: 44px; height: 88px; display: flex; align-items: center; gap: 7px }
+  .bars span { flex: 1; border-radius: 100px; background: var(--tc-color-wave) }
+  .bars span:first-child { background: var(--tc-color-coral) }
+  .captain { position: absolute; left: 50%; top: 40px; width: 276px; transform: translateX(-50%); display: block }
+</style>
+</head>
+<body>
+  <img class="logo" src="../logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain">
+  <div class="copy">
+    <h1 data-w="headline"></h1>
+    <p class="line" data-w="line"></p>
+  </div>
+  <div class="url" data-w="url"></div>
+  <div class="stage" aria-hidden="true">
+    <div class="bars" data-bars="26"></div>
+    <img class="captain" data-captain alt="">
+  </div>
+<script>
+  // Fill the words, the Captain and the voice bars (the C's rounded bars, led by one coral bar).
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  document.querySelectorAll("[data-w]").forEach((el) => {
+    const v = WORDS[el.dataset.w];
+    if (v == null || v === "") el.remove(); else el.innerHTML = esc(v);
+  });
+  document.querySelectorAll("[data-captain]").forEach((img) => { img.src = `../captain/expressions/captain-${WORDS.captain || "smile"}.svg`; });
+  document.querySelectorAll("[data-bars]").forEach((row) => {
+    const n = Number(row.dataset.bars);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const h = i === 0 ? 34 : Math.round(18 + 70 * Math.sin(Math.PI * t) ** 0.9 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7))));
+      const bar = document.createElement("span");
+      bar.style.height = h + "%";
+      row.append(bar);
+    }
+  });
+</script>
+</body>
+</html>
