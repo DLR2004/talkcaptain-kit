@@ -19,7 +19,7 @@ Version 1.0, 6 December 2026. The screens inside TalkCaptain's product and the c
 | Making | Use |
 |---|---|
 | talkcaptain.com, a landing page, a document, deck, email or social image | The brand: [`../design-system/`](../design-system/README.md) |
-| A screen inside the product: an agent studio, call records, outbound lists, the knowledge base, test calls | **This kit** |
+| A screen inside the product or a demo: call records, outbound lists, the knowledge base, test calls | **This kit** |
 | The chat panel and launcher, or a live call panel, on any page | **This kit** (the conversation parts) |
 | The product's help centre or a help article | **This kit**: the docs pages in `docs/` |
 | A client's own website or product | Neither. It keeps the client's brand; only our widget sits on it |

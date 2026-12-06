@@ -77,7 +77,7 @@ test('compliance, certificate and data-location claims', () => {
   clean('Never claim UK-only processing.')
 })
 
-test('where the team works, and the company name', () => {
+test('location claims, and the company name', () => {
   // Built from parts so the repo's own publish check doesn't see a whole sentence of this shape.
   has(['Our', 'developers', 'work from', 'Exampletown.'].join(' '), 'location')
   has(['We', 'are based', 'in Exampletown.'].join(' '), 'location')

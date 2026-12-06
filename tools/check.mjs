@@ -8,7 +8,7 @@
 // - local paths, personal email addresses, private links, secrets and tokens
 // - font files and embedded font data (Satoshi is licensed from Fontshare and never committed)
 // - leftovers from other brands' kits
-// - lines about where the team works (AGENTS.md rule 13)
+// - location claims beyond the company line (AGENTS.md rule 13)
 // - Markdown links that point at files that don't exist
 // - routing files (CONTEXT.md) over 80 lines; reference files over 200 lines (a warning)
 // - files over 25 MB
@@ -46,7 +46,7 @@ const PATTERNS = [
   [/\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/, "a token (JWT)"],
   [/data:(font\/|application\/(x-)?font)/i, "embedded font data"],
   [/\b(Evergreen|Host Grotesk)\b|0F7B55/i, "another brand's kit (colour or font)"],
-  [/\bour team (works|is|are)\b[^.]{0,40}\b(from|in|based|outside)\b/i, "a line about where the team works"],
+  [/\bour team (works|is|are)\b[^.]{0,40}\b(from|in|based|outside)\b/i, "a location claim (AGENTS.md rule 13)"],
 ];
 
 // Addresses that may appear in public files

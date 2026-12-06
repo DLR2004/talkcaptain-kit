@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 # Codex, Cursor, Copilot, Gemini and others
 
 Most coding agents read `AGENTS.md` at the root of the repo. Open the repo in the tool, and it follows the rules there, then `CONTEXT.md` routes each task.

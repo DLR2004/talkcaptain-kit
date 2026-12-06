@@ -28,7 +28,7 @@ Read this file first. Then go to `CONTEXT.md` to find the files for your task, a
 10. **Look.** Canvas `#F6F4EF`, white and ink `#121417`, with coral `#F04E23` as the one signal colour (about 10%, never a large background). Satoshi 500 for headings, 400 for text; 700 belongs to the logo. Everything rounded. Phosphor icons, regular weight. No stock photos, robots, AI brains, glows, glossy 3D or aviation and military imagery; the Captain's cap is the only nautical touch.
 11. **Sample calls.** Our sample calls are AI talking to AI about fictional businesses. Wherever one appears, quote its disclosure from the facts file word for word, and never present it as a customer call.
 12. **Honest demos.** Product screens use `product-ui-kit/` and show only what the facts file says the product does. Made-up data is labelled Sample, simulated actions Demo mode.
-13. **Data and trust.** Use the data wording in the facts file. Never say where the team works. Never claim UK-only processing, certifications we don't hold, or that we comply with or are certified for a law: "UK GDPR applies".
+13. **Data and trust.** Describe how data is handled only with the data sentences in the facts file, and make no other claim about where people or data are. Never claim UK-only processing, certifications we don't hold, or that we comply with or are certified for a law: "UK GDPR applies".
 14. **Fonts.** Satoshi is licensed from Fontshare and is never committed to this repo or sent to anyone. Templates load it from the Fontshare API; PDFs may embed it.
 15. **People send.** Agents prepare drafts. A person reviews, decides and sends, posts or publishes.
 16. **Check your work** before you hand it over: `writing/review.md` for text, the audit in the stage you're running for everything else, and `node tools/check.mjs` before any commit.
@@ -88,7 +88,6 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | /about headline: "We build AI agents that own the conversation and move it to an outcome" | `src/content/about.ts:7` | https://talkcaptain.com/about |
 | Company line: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne." | `src/content/about.ts:14` | https://talkcaptain.com/about |
 | Footer: "© 2026 Softechinfra Limited. All rights reserved." | `src/lib/config.ts:11` | https://talkcaptain.com/ (every page) |
-| Company number: `[NEEDED: company number, not published yet]` | none | none |
 | Postal address (footer label "UK address"): Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts:19-24` | https://talkcaptain.com/ (footer) |
 | Contact email: contact@talkcaptain.com | `src/lib/config.ts:13` | https://talkcaptain.com/ (footer) |
 | The only person we name: Vivek Kumar, "Co-founder" (shown as "Co-founder, TalkCaptain") | `src/content/team.ts:56-57` | https://talkcaptain.com/team/vivek-kumar |
@@ -151,7 +150,6 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | Testing: "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too." | `src/content/productPageEntries.ts:104` | https://talkcaptain.com/product/testing |
 | "With test calls between agents. One agent plays your business and another plays a caller from a written persona. A person reviews the result." | `src/content/productPageEntries.ts:121` | https://talkcaptain.com/product/testing |
 | Languages: "Agents speak English and major Indian languages, including Hinglish when the agent is written for it. Other languages are on request, and we test each one before callers hear it." | `src/content/programmes.ts:1292` | https://talkcaptain.com/partners/call-centres |
-| Languages on UK pages: `[NEEDED: the UK pages make no language claim]` | none | none |
 | "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point." | `src/content/marketPages/uk.ts:86` | https://talkcaptain.com/uk |
 | Hours: "Your agent answers whenever you choose: all day, evenings, weekends and bank holidays, or only when nobody else can. We set the hours with you." | `src/content/marketPages/ukInfo.ts:166` | https://talkcaptain.com/uk/about |
 
@@ -245,7 +243,7 @@ Only the clients in this section may be named. Every figure carries its label ex
 - Names of the AI models, AI providers or cloud vendors behind the product. The telephony and tool names in section 3 are fine.
 - Competitor names in buyer-facing material.
 - Any person other than Vivek Kumar, including the personas in sample calls and demos.
-- Legal details beyond the company line and the address: no company number yet.
+- Legal details beyond the company line and the address.
 
 ---
 
@@ -364,7 +362,7 @@ Plain, confident, fast, intelligent and human. We talk to a busy owner or manage
 6. **Confident, not loud.** No superlatives, no hype, no exclamation marks. Let the specifics carry the weight.
 7. **No AI vendor names.** Never name the AI models, AI providers or cloud vendors behind the product. Telephony and CRM names that `facts.md` lists are fine.
 8. **No aviation or military metaphors.** Not `on board`, `take off`, `co-pilot`, `at the helm`, `navigate`, `mission`, `fleet`, `launch pad`, `cockpit`, `squadron`, `autopilot` or `deploy the troops`. The Captain is a friendly character, not a rank.
-9. **Never say where the team works,** in any wording. Data wording covers only what `facts.md` says: where the agent runs, that some AI providers process data outside the UK, and "UK GDPR applies". Never claim UK-only processing, a certification we don't hold, or that we comply with or are certified for a law.
+9. **Data sentences come from `facts.md` only,** with no other claim about where people or data are. They cover: where the agent runs, that some AI providers process data outside the UK, and "UK GDPR applies". Never claim UK-only processing, a certification we don't hold, or that we comply with or are certified for a law.
 10. **No prices in anything public, and no competitor names in anything a buyer sees.** No rates, "from" prices or savings in money. A proposal shows prices only when a person gives them for it.
 11. **Sample calls are labelled.** Our sample calls are AI talking to AI about fictional businesses. Wherever one appears (a page, a post, a video, a deck), put its disclosure from `facts.md` next to it, word for word, and never present it as a customer's call.
 12. **Demos are labelled.** Made-up data in a product screen is labelled Sample; simulated actions are labelled Demo mode.
@@ -597,7 +595,7 @@ These come from [AGENTS.md](../AGENTS.md) rules 3, 5 and 13 and voice rule 9; `l
 
 - **Data and law:** only the data wording in facts.md, sections 3 and 5. "UK GDPR applies" is the wording; never claim compliance, a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
 - **Certificates:** we hold none. Bad: `ISO 27001 certified.` Good, and only when asked: We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned.
-- **Where the team works:** never, in any wording. There is no good version of this sentence; leave it out.
+- **Location claims:** only the company line and the data sentences in facts.md. Anything else about where people or offices are stays out.
 - **The company:** the company line from AGENTS.md, exactly, with the address in facts.md. No other legal detail, and never `Private Limited` or its short form.
 - **Prices:** none in anything public. Bad: `Plans from £[amount] a month.` Good: We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call.
 - **People and clients:** the only person we name is Vivek Kumar. Clients only as facts.md lists them, presented as our work. No invented quote, review, rating or result, not even as a placeholder.
@@ -754,7 +752,7 @@ No errors allowed. Read each warning: change the text, or keep it and say why in
 | Prices | None in anything public; a proposal shows prices only when a person gave them |
 | Names | TalkCaptain spelled right; only Vivek Kumar named; clients only as facts.md lists them |
 | Vendors | No AI model, AI provider or cloud vendor named |
-| The team | Nothing, in any wording, about where the team works |
+| Location | Only the company line and the data sentences in facts.md |
 | The company | The company line exactly as AGENTS.md writes it, and no other legal detail |
 | Shapes | Read aloud, it has none of the shapes listed in [no slop](no-slop.md) |
 | Next step | A single action, named once, in words that say what happens when they take it |

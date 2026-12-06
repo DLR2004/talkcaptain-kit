@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 <p>
   <img src="design-system/logo/full-logo/talkcaptain-logo-color.svg" alt="TalkCaptain" width="240">
 </p>
@@ -20,7 +21,7 @@ TalkCaptain builds AI voice and chat agents, and the automation behind them, for
 | **Documents** | A4 templates for letters, proposals, one-pagers, case studies, agent specs, user guides and release notes; one command to a PDF | [`design-system/documents/`](design-system/documents/README.md) |
 | **Writing** | No slop, mechanics, channel guides (web, articles, LinkedIn, X, email, case studies, product copy, video scripts), what AI agents say on calls and in chats, before-and-after examples, a review checklist and a linter | [`writing/`](writing/CONTEXT.md) |
 | **Documentation** | How our agent specs, call flows, test plans, guides, help articles, release notes, runbooks and handovers work; a diagram style; 14 templates | [`documentation/`](documentation/CONTEXT.md) |
-| **Product UI** | React 19 + Tailwind 4 parts for the agent studio, call records, transcripts, the live test call and the website chat, with honest-demo labels and sample screens | [`product-ui-kit/`](product-ui-kit/README.md) · [visual guide](product-ui-kit/index.html) |
+| **Product UI** | React 19 + Tailwind 4 parts for product and demo screens: call records, transcripts, the live test call and the website chat, with honest-demo labels and sample screens | [`product-ui-kit/`](product-ui-kit/README.md) · [visual guide](product-ui-kit/index.html) |
 | **Video** | An HTML-to-MP4 renderer, the kit film, and title, lower-third, transcript, stat, logo-sting, Captain and end-card compositions | [`video/`](video/README.md) |
 | **Workspaces** | Staged pipelines for writing, documents, agent conversations, video, demos and design, each stage with its inputs, checkpoints and checks | [`workspaces/`](workspaces/CONTEXT.md) |
 | **Agents** | Setup for ChatGPT, Claude, Codex, Cursor and others; a paste-in system prompt; the kit as six knowledge files; prompt recipes | [`agents/`](agents/CONTEXT.md) |

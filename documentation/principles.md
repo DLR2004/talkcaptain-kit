@@ -46,7 +46,7 @@ Most of our documents describe an agent that talks to people. These rules keep t
 - **State the limits plainly,** in the words of `facts.md` (live transfer, records after the call, no client sign-in yet, documents loaded by us). Never "fully autonomous", "never misses" or "100%".
 <!-- lint:on -->
 - **Outcomes, not machinery.** Say what the caller and the team get. Never name the AI models, AI providers or cloud vendors behind the product; the phone systems and tools `facts.md` lists are fine.
-- **Data in the words of `facts.md` only:** where the agent runs, that some providers process data outside the UK, and "UK GDPR applies". Never claim a certification, UK-only processing or compliance with a law, and never say where the team works.
+- **Data in the words of `facts.md` only:** where the agent runs, that some providers process data outside the UK, and "UK GDPR applies". Never claim a certification, UK-only processing or compliance with a law, and make no other claim about where people or data are.
 - **Names.** The only person a document names is Vivek Kumar, co-founder. Everyone else is a role: "the practice manager", "the on-call engineer". Amy, Jack and Zoe are our own demo agents; a client's agent goes by the name the client chose.
 - **Prices** appear only in a proposal, and only when a person gives them to you for it.
 

@@ -16,7 +16,6 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | /about headline: "We build AI agents that own the conversation and move it to an outcome" | `src/content/about.ts:7` | https://talkcaptain.com/about |
 | Company line: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne." | `src/content/about.ts:14` | https://talkcaptain.com/about |
 | Footer: "© 2026 Softechinfra Limited. All rights reserved." | `src/lib/config.ts:11` | https://talkcaptain.com/ (every page) |
-| Company number: `[NEEDED: company number, not published yet]` | none | none |
 | Postal address (footer label "UK address"): Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts:19-24` | https://talkcaptain.com/ (footer) |
 | Contact email: contact@talkcaptain.com | `src/lib/config.ts:13` | https://talkcaptain.com/ (footer) |
 | The only person we name: Vivek Kumar, "Co-founder" (shown as "Co-founder, TalkCaptain") | `src/content/team.ts:56-57` | https://talkcaptain.com/team/vivek-kumar |
@@ -79,7 +78,6 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | Testing: "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too." | `src/content/productPageEntries.ts:104` | https://talkcaptain.com/product/testing |
 | "With test calls between agents. One agent plays your business and another plays a caller from a written persona. A person reviews the result." | `src/content/productPageEntries.ts:121` | https://talkcaptain.com/product/testing |
 | Languages: "Agents speak English and major Indian languages, including Hinglish when the agent is written for it. Other languages are on request, and we test each one before callers hear it." | `src/content/programmes.ts:1292` | https://talkcaptain.com/partners/call-centres |
-| Languages on UK pages: `[NEEDED: the UK pages make no language claim]` | none | none |
 | "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point." | `src/content/marketPages/uk.ts:86` | https://talkcaptain.com/uk |
 | Hours: "Your agent answers whenever you choose: all day, evenings, weekends and bank holidays, or only when nobody else can. We set the hours with you." | `src/content/marketPages/ukInfo.ts:166` | https://talkcaptain.com/uk/about |
 
@@ -173,4 +171,4 @@ Only the clients in this section may be named. Every figure carries its label ex
 - Names of the AI models, AI providers or cloud vendors behind the product. The telephony and tool names in section 3 are fine.
 - Competitor names in buyer-facing material.
 - Any person other than Vivek Kumar, including the personas in sample calls and demos.
-- Legal details beyond the company line and the address: no company number yet.
+- Legal details beyond the company line and the address.

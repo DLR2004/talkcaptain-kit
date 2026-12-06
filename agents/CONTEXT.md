@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 # Agents
 
 How to use this kit with ChatGPT, Claude, Codex, Cursor, Gemini and any other assistant.

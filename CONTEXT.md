@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 # Where to go
 
 Find your task, open the file it points to, and load only what that file names. Every area has its own `CONTEXT.md` that routes further.
@@ -36,4 +37,4 @@ Find your task, open the file it points to, and load only what that file names. 
 ## Brand or product kit?
 
 - **The brand** (`design-system/`) dresses everything that goes out under the TalkCaptain name: the website, documents, decks, emails, social posts and videos.
-- **The product UI kit** (`product-ui-kit/`) is every screen inside the product: the agent studio, call records, the chat and call widgets. It uses the same tokens, more compactly.
+- **The product UI kit** (`product-ui-kit/`) is every screen inside the product and its demos: call records, transcripts, the chat and call widgets. It uses the same tokens, more compactly.

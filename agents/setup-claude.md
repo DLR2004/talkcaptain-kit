@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 # Claude
 
 ## Claude Code (best: it can run the linter, render PDFs and videos)

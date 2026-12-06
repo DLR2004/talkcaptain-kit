@@ -161,7 +161,7 @@ These come from [AGENTS.md](../AGENTS.md) rules 3, 5 and 13 and voice rule 9; `l
 
 - **Data and law:** only the data wording in facts.md, sections 3 and 5. "UK GDPR applies" is the wording; never claim compliance, a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
 - **Certificates:** we hold none. Bad: `ISO 27001 certified.` Good, and only when asked: We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned.
-- **Where the team works:** never, in any wording. There is no good version of this sentence; leave it out.
+- **Location claims:** only the company line and the data sentences in facts.md. Anything else about where people or offices are stays out.
 - **The company:** the company line from AGENTS.md, exactly, with the address in facts.md. No other legal detail, and never `Private Limited` or its short form.
 - **Prices:** none in anything public. Bad: `Plans from £[amount] a month.` Good: We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call.
 - **People and clients:** the only person we name is Vivek Kumar. Clients only as facts.md lists them, presented as our work. No invented quote, review, rating or result, not even as a placeholder.

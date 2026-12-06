@@ -27,7 +27,7 @@ No errors allowed. Read each warning: change the text, or keep it and say why in
 | Prices | None in anything public; a proposal shows prices only when a person gave them |
 | Names | TalkCaptain spelled right; only Vivek Kumar named; clients only as facts.md lists them |
 | Vendors | No AI model, AI provider or cloud vendor named |
-| The team | Nothing, in any wording, about where the team works |
+| Location | Only the company line and the data sentences in facts.md |
 | The company | The company line exactly as AGENTS.md writes it, and no other legal detail |
 | Shapes | Read aloud, it has none of the shapes listed in [no slop](no-slop.md) |
 | Next step | A single action, named once, in words that say what happens when they take it |

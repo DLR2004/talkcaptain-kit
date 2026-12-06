@@ -28,9 +28,13 @@ const today = new Date().toISOString().slice(0, 10);
 if (/\.(md|html|txt)$/i.test(src)) {
   let text = readFileSync(src, "utf8").replaceAll("YYYY-MM-DD", today);
   if (src.endsWith(".html")) {
-    // Point relative asset links (href="../x", src="./x", url(../x)) back at the template's folder
+    // Point every relative link (href="print.css", src="../logo/x.svg", url(./x)) back at the
+    // template's folder; leave absolute URLs, data URIs, anchors and root paths alone
     const back = relative(dirname(dest), dirname(src)) || ".";
-    text = text.replace(/((?:href|src)=["']|url\(["']?)(\.{1,2}\/[^"')]+)/g, (_, pre, path) => `${pre}${back}/${path}`);
+    const rel = /^(?![a-z][a-z0-9+.-]*:|#|\/|\$\{)/i;
+    text = text.replace(/((?:href|src)=["']|url\(["']?)([^"')\s]+)/g, (all, pre, path) =>
+      rel.test(path) ? `${pre}${back}/${path.replace(/^\.\//, "")}` : all,
+    );
   }
   writeFileSync(dest, text);
 } else {

@@ -94,12 +94,12 @@ const COMPLIANCE = [
 ]
 const LOCATION = [
   P(/\bour\s+(?:team|teams|people|staff|engineers|developers|designers|founders?|office|offices|studio|studios|headquarters|HQ)\b(?:\s+(?:is|are|works?|sits?|operates?|lives?))?(?:\s+(?:based|located|working|remotely))?\s+(?:in|from|out of|across)\b(?!\s+(?:the\s+)?(?:first|start|day|beginning|outset|your))/giu,
-    'says where the team works. Never say it, in any wording (AGENTS.md rule 13)'),
-  P(new RegExp(`\\b(?:we${APOS}re|we are|I${APOS}m|I am)\\s+(?:based|located|headquartered)\\b`, 'giu'), 'says where the team works. Never say it (AGENTS.md rule 13)'),
+    'location claim: use only the company line and the data sentences in facts.md (AGENTS.md rule 13)'),
+  P(new RegExp(`\\b(?:we${APOS}re|we are|I${APOS}m|I am)\\s+(?:based|located|headquartered)\\b`, 'giu'), 'location claim: use only the company line and the data sentences in facts.md (AGENTS.md rule 13)'),
   P(/\b(?:headquartered|offshore|nearshore|onshore)\b|\b(?:head office|our HQ|development cent(?:re|er)|delivery cent(?:re|er))\b/giu,
-    'says where the team works. Never say it (AGENTS.md rule 13)'),
+    'location claim: use only the company line and the data sentences in facts.md (AGENTS.md rule 13)'),
   P(/(?<!\b(?:your|for|whose|with)\s)\b(?:Indian|India-based|British|UK|London|Newcastle|remote|distributed)\s+(?:team|teams|developers|engineers|staff|office)\b/giu,
-    'says where the team works. Never say it (AGENTS.md rule 13)'),
+    'location claim: use only the company line and the data sentences in facts.md (AGENTS.md rule 13)'),
 ]
 const COMPANY = [P(/\bPvt\b\.?(?:\s*Ltd\b\.?)?|\bPrivate\s+Limited\b/giu, 'use the company line exactly: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne."')]
 const NAME = [/\bTalk\s+Captain\b/giu, /\b(?:Talkcaptain|TALKCAPTAIN|talkCaptain)\b/gu]

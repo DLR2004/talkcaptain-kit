@@ -1,3 +1,4 @@
+<!-- lint:allow vendor -->
 # ChatGPT
 
 Set up a custom GPT (or a ChatGPT Project) that writes, designs and documents in the TalkCaptain brand.
