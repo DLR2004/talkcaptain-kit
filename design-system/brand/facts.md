@@ -15,8 +15,9 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | "TalkCaptain designs, builds and runs AI voice and chat agents for growing businesses: agents that answer every call, call every lead back, book the next step and hand warm conversations to your team." | `src/content/about.ts:9` | https://talkcaptain.com/about |
 | /about headline: "We build AI agents that own the conversation and move it to an outcome" | `src/content/about.ts:7` | https://talkcaptain.com/about |
 | Company line: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne." | `src/content/about.ts:14` | https://talkcaptain.com/about |
-| Footer: "© 2026 Softechinfra Limited. All rights reserved." | `src/lib/config.ts:11` | https://talkcaptain.com/ (every page) |
-| Postal address (footer label "UK address"): Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts:19-24` | https://talkcaptain.com/ (footer) |
+| Registration: Softechinfra Limited, registered in England and Wales, company number 17624263 (incorporated on 8 December 2026) | `src/lib/config.ts` (`company`, `companyNumber`, `registeredIn`) | https://talkcaptain.com/privacy |
+| Footer: "© 2026 Softechinfra Limited. Registered in England and Wales, company number 17624263." | `src/layouts/main/Footer.tsx` | https://talkcaptain.com/ (every page) |
+| Registered office (footer label "Registered office"): 23 Riverside Studios, Amethyst Road, Newcastle Business Park, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts` (`address`) | https://talkcaptain.com/ (footer) |
 | Contact email: contact@talkcaptain.com | `src/lib/config.ts:13` | https://talkcaptain.com/ (footer) |
 | The only person we name: Vivek Kumar, "Co-founder" (shown as "Co-founder, TalkCaptain") | `src/content/team.ts:56-57` | https://talkcaptain.com/team/vivek-kumar |
 | How we work, four principles: "Built with you", "Honest about AI", "Inside your tools", "Improved after launch" | `src/content/about.ts:22-35` | https://talkcaptain.com/about |

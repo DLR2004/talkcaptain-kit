@@ -18,7 +18,7 @@ Read this file first. Then go to `CONTEXT.md` to find the files for your task, a
 
 1. **Facts.** Only the facts in `design-system/brand/facts.md`, word for word. Never invent a number, client, quote, testimonial, review, rating, award, feature or result, not even as a placeholder. If you need a fact that isn't there, leave a visible gap (`[NEEDED: …]`) and ask.
 2. **People.** The only person you may name is Vivek Kumar, co-founder. Articles are bylined to him or to one of our AI agents, labelled as an AI agent.
-3. **The company.** Write it exactly as "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne", with the address in the facts file. Add no other legal detail. TalkDrill and Softechinfra are technology partners; TalkDrill is also a client.
+3. **The company.** Write it exactly as "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne". Where legal details belong (document and email footers, legal pages), use the registration and the registered office from the facts file, word for word. Nothing else from the company's filing. TalkDrill and Softechinfra are technology partners; TalkDrill is also a client.
 4. **Clients.** Only the clients listed in the facts file, each presented as our work, with only the numbers listed there. Client stories belong on the website, in proposals and in decks.
 5. **Prices.** None in anything public. A proposal states prices only when a person gives them to you for it.
 6. **Voice.** Plain, confident, fast, intelligent, human. British English, sentence case, the buyer's result first, honest about limits: the agent handles the first conversation and people close. Canonical rules: `design-system/brand/voice-and-copy.md`.
@@ -87,8 +87,9 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | "TalkCaptain designs, builds and runs AI voice and chat agents for growing businesses: agents that answer every call, call every lead back, book the next step and hand warm conversations to your team." | `src/content/about.ts:9` | https://talkcaptain.com/about |
 | /about headline: "We build AI agents that own the conversation and move it to an outcome" | `src/content/about.ts:7` | https://talkcaptain.com/about |
 | Company line: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne." | `src/content/about.ts:14` | https://talkcaptain.com/about |
-| Footer: "© 2026 Softechinfra Limited. All rights reserved." | `src/lib/config.ts:11` | https://talkcaptain.com/ (every page) |
-| Postal address (footer label "UK address"): Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts:19-24` | https://talkcaptain.com/ (footer) |
+| Registration: Softechinfra Limited, registered in England and Wales, company number 17624263 (incorporated on 8 December 2026) | `src/lib/config.ts` (`company`, `companyNumber`, `registeredIn`) | https://talkcaptain.com/privacy |
+| Footer: "© 2026 Softechinfra Limited. Registered in England and Wales, company number 17624263." | `src/layouts/main/Footer.tsx` | https://talkcaptain.com/ (every page) |
+| Registered office (footer label "Registered office"): 23 Riverside Studios, Amethyst Road, Newcastle Business Park, Newcastle upon Tyne NE4 7YL, United Kingdom | `src/lib/config.ts` (`address`) | https://talkcaptain.com/ (footer) |
 | Contact email: contact@talkcaptain.com | `src/lib/config.ts:13` | https://talkcaptain.com/ (footer) |
 | The only person we name: Vivek Kumar, "Co-founder" (shown as "Co-founder, TalkCaptain") | `src/content/team.ts:56-57` | https://talkcaptain.com/team/vivek-kumar |
 | How we work, four principles: "Built with you", "Honest about AI", "Inside your tools", "Improved after launch" | `src/content/about.ts:22-35` | https://talkcaptain.com/about |

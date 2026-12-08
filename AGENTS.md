@@ -8,7 +8,7 @@ Read this file first. Then go to `CONTEXT.md` to find the files for your task, a
 
 1. **Facts.** Only the facts in `design-system/brand/facts.md`, word for word. Never invent a number, client, quote, testimonial, review, rating, award, feature or result, not even as a placeholder. If you need a fact that isn't there, leave a visible gap (`[NEEDED: …]`) and ask.
 2. **People.** The only person you may name is Vivek Kumar, co-founder. Articles are bylined to him or to one of our AI agents, labelled as an AI agent.
-3. **The company.** Write it exactly as "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne", with the address in the facts file. Add no other legal detail. TalkDrill and Softechinfra are technology partners; TalkDrill is also a client.
+3. **The company.** Write it exactly as "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne". Where legal details belong (document and email footers, legal pages), use the registration and the registered office from the facts file, word for word. Nothing else from the company's filing. TalkDrill and Softechinfra are technology partners; TalkDrill is also a client.
 4. **Clients.** Only the clients listed in the facts file, each presented as our work, with only the numbers listed there. Client stories belong on the website, in proposals and in decks.
 5. **Prices.** None in anything public. A proposal states prices only when a person gives them to you for it.
 6. **Voice.** Plain, confident, fast, intelligent, human. British English, sentence case, the buyer's result first, honest about limits: the agent handles the first conversation and people close. Canonical rules: `design-system/brand/voice-and-copy.md`.

@@ -47,7 +47,7 @@ To re-render every sample after changing `print.css`: `sh design-system/document
 | Paper | A4, 210 × 297 mm |
 | Margins | 26 mm top, 24 mm bottom, 20 mm sides. Covers are full bleed; the letter and the one-pager have no running header |
 | Running header | The mark (`../logo/single-logo/talkcaptain-mark-color.svg`) at 12 mm, its smallest print size, top left; the document's label top right |
-| Footer | "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne." bottom left, page and page count bottom right. Letters and proposals add the postal address from `facts.md` on a second line |
+| Footer | "TalkCaptain is run by Softechinfra Limited, registered in England and Wales, company number 17624263." bottom left, page and page count bottom right. Letters and proposals add the registered office from `facts.md` under it, as UK law asks of business letters. |
 | Font | Satoshi from the Fontshare API: 500 for headings, labels and figures, 400 for text. Never 700 (the logo's only), never italics |
 | Sizes | Cover title 38 pt, H1 27 pt, H2 17 pt, H3 11.5 pt, lead 12.5 pt, body 10 pt on 1.55, small 8.5 pt, eyebrows 7.5 pt uppercase at `+0.08em` |
 | Colour | Ink `#121417` headings, ink soft `#4A4F57` text, ink faint `#8A8F97` page furniture, canvas `#F6F4EF` covers and tiles, `#E3DFD6` hairlines. Coral `#F04E23` only for eyebrows, the one highlighted item and the one main action; ink for the one closing band |

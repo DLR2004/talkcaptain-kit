@@ -20,3 +20,8 @@ The first release of TalkCaptain's kit: the brand, the writing system, the docum
 - Data rules written as allowlists; facts.md lists no open gaps.
 - The product UI kit is described as product and demo screens.
 - `copy-template.mjs` rewrites same-folder links, so copied documents keep their stylesheet.
+
+## 1.0.2 (8 December 2026)
+
+- Softechinfra Limited is registered (England and Wales, company number 17624263): `facts.md` has the registration, the footer line and the registered office as Companies House records it ("23 Riverside Studios, Amethyst Road").
+- Document and email footers carry the registration and the registered office, as UK law asks of business letters and emails. Sample PDFs and email previews re-rendered.

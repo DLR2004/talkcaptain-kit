@@ -64,7 +64,7 @@
     color: #8A8F97;
   }
   @bottom-left {
-    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.";
+    content: "TalkCaptain is run by Softechinfra Limited, registered in England and Wales, company number 17624263.";
     width: 150mm;
     vertical-align: top;
     padding-top: 8mm;
@@ -82,10 +82,10 @@
   }
 }
 
-/* Letters and proposals carry the postal address under the company line (facts.md, section 1) */
+/* Letters and proposals carry the registered office under the registration (facts.md, section 1; UK law asks business letters for both) */
 @page address {
   @bottom-left {
-    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.\A Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom";
+    content: "TalkCaptain is run by Softechinfra Limited, registered in England and Wales, company number 17624263.\A Registered office: 23 Riverside Studios, Amethyst Road, Newcastle Business Park, Newcastle upon Tyne NE4 7YL, United Kingdom";
   }
 }
 
@@ -95,7 +95,7 @@
   @top-left { content: none; background: none; }
   @top-right { content: none; }
   @bottom-left {
-    content: "TalkCaptain is run by Softechinfra Limited, a UK company in Newcastle upon Tyne.\A Riverside Studios, Newcastle Business Park, 23 Amethyst Road, Newcastle upon Tyne NE4 7YL, United Kingdom";
+    content: "TalkCaptain is run by Softechinfra Limited, registered in England and Wales, company number 17624263.\A Registered office: 23 Riverside Studios, Amethyst Road, Newcastle Business Park, Newcastle upon Tyne NE4 7YL, United Kingdom";
   }
 }
 
