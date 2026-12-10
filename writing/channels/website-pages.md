@@ -27,7 +27,7 @@ If you can't fill them in from facts.md, the page isn't ready. Leave `[NEEDED: â
 2. **The problem:** what the buyer loses today, said plainly. Two or three sentences, no statistics unless facts.md has them.
 3. **What the agent does:** the steps in order, the outcome first. Show it working: a sample call with its disclosure, a transcript, or a product screen labelled Sample.
 4. **How it fits:** the phone system, the tools (from facts.md's integrations list), the handover to a person, the hours.
-5. **The limits:** where buyers decide, say what it can't do yet, as facts.md says it (no client sign-in to browse calls yet, documents loaded for you, the call-transfer limits).
+5. **The limits:** where buyers decide, say what it can't do yet, as facts.md says it (documents loaded for you, the call-transfer limits).
 6. **Proof:** only what facts.md holds: client stories, the reach line, sample calls. There are no testimonials, ratings or awards to show.
 7. **Questions:** the ones buyers ask on calls, answered from facts.md.
 8. **Closing band:** "Talk to an AI automation expert." with **Book a free call**.

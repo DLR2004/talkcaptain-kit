@@ -23,14 +23,14 @@ Each pair says one thing twice: first the way slop says it, then ours. Every "af
 ### 4. Product page, call records
 
 - **Before:** `Watch every conversation in real time from your dashboard.`
-- **After:** There's no client sign-in to browse your calls yet. Records reach you through your own tools.
-- **Why:** honest about a limit instead of inventing a feature.
+- **After:** Each client gets a dashboard with every call's recording, transcript and summary, under your brand if you're a partner.
+- **Why:** says what the dashboard holds, without promising to watch calls live.
 
 ### 5. Data, for UK buyers
 
 - **Before:** `UK-based and fully GDPR compliant. Your data never leaves the UK.`
-- **After:** Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
-- **Why:** three claims we can't make become the data wording in facts.md.
+- **After:** We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you.
+- **Why:** "UK-based", "fully GDPR compliant" and "never leaves the UK" become the data wording in facts.md.
 
 ### 6. Security question
 

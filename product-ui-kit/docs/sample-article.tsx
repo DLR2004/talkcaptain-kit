@@ -141,8 +141,8 @@ export function SampleHelpArticle({ logoSrc = "/brand/talkcaptain-logo-color.svg
 
         <Callout tone="note" title="For UK businesses">
           <p>
-            Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which
-            process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
+            We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK
+            and the EU. We follow UK GDPR, and we go through it with you.
           </p>
         </Callout>
 

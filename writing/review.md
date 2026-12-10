@@ -23,7 +23,7 @@ No errors allowed. Read each warning: change the text, or keep it and say why in
 | Honest limits | The agent handles the first conversation and people close; handovers and limits read as facts.md words them |
 | Samples and demos | Sample calls carry their disclosure word for word; made-up data says Sample; simulated actions say Demo mode |
 | AI is AI | Every agent opens by saying it's an AI; nothing suggests an agent is a person |
-| Data and law | Only facts.md's data wording; "UK GDPR applies"; no compliance or certificate claims; "This isn't legal advice." beside UK rules |
+| Data and law | Only facts.md's data wording; "We follow UK GDPR"; no "GDPR compliant" or certificate claims; "This isn't legal advice." beside UK rules |
 | Prices | None in anything public; a proposal shows prices only when a person gave them |
 | Names | TalkCaptain spelled right; only Vivek Kumar named; clients only as facts.md lists them |
 | Vendors | No AI model, AI provider or cloud vendor named |

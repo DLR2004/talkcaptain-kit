@@ -43,10 +43,10 @@ Most of our documents describe an agent that talks to people. These rules keep t
 - **It says it's an AI.** Any document that shows a greeting shows the disclosure too. The fact to quote: "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point."
 - **Every flow names where a person steps in.** A call flow without a handover is unfinished.
 <!-- lint:off -->
-- **State the limits plainly,** in the words of `facts.md` (live transfer, records after the call, no client sign-in yet, documents loaded by us). Never "fully autonomous", "never misses" or "100%".
+- **State the limits plainly,** in the words of `facts.md` (live transfer, records after the call, documents loaded by us). Never "fully autonomous", "never misses" or "100%".
 <!-- lint:on -->
 - **Outcomes, not machinery.** Say what the caller and the team get. Never name the AI models, AI providers or cloud vendors behind the product; the phone systems and tools `facts.md` lists are fine.
-- **Data in the words of `facts.md` only:** where the agent runs, that some providers process data outside the UK, and "UK GDPR applies". Never claim a certification, UK-only processing or compliance with a law, and make no other claim about where people or data are.
+- **Data in the words of `facts.md` only:** we process each client's data in their region (the UK and the EU for UK and EU clients), and "We follow UK GDPR". Never claim a certification, UK-only processing or "GDPR compliant", and make no other claim about where people or data are.
 - **Names.** The only person a document names is Vivek Kumar, co-founder. Everyone else is a role: "the practice manager", "the on-call engineer". Amy, Jack and Zoe are our own demo agents; a client's agent goes by the name the client chose.
 - **Prices** appear only in a proposal, and only when a person gives them to you for it.
 
@@ -59,7 +59,7 @@ Most of our documents describe an agent that talks to people. These rules keep t
 
 ## Screens and figures
 
-- Product screens come from `../product-ui-kit/` and show only what `facts.md` says the product does. There's no client sign-in yet, so a client document never shows one.
+- Product screens come from `../product-ui-kit/` and show only what `facts.md` says the product does. Each client gets a dashboard (facts.md), so a client document may point to it, but its screens come from the kit's product and demo screens, labelled as such.
 - Crop a screen to the part the text is about. Mark steps with numbered markers, never hand-drawn arrows or red boxes.
 - Every figure has a numbered caption ("Figure 2") that says what it shows, and alt text.
 - Diagrams follow `diagrams.md`. Re-draw or re-capture when the thing changes; an outdated figure is a wrong instruction.

@@ -135,7 +135,7 @@ Jack answers only from facts.md and books the free call. Patterns:
 | How much does it cost? | "We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call. Shall I book one?" |
 | Are you a person? | "No, I'm an AI agent. Our agents say they're AI, hand over when a person should step in, and never pretend to be something they're not." |
 | Does it work with my CRM? | "Common tools work out of the box. Anything else with an API or webhook can be connected as part of your setup." |
-| Where does my data go? (UK) | "Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you." |
+| Where does my data go? (UK) | "We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you." |
 | Something not in facts.md | "I don't know that one, and I won't guess. The team can answer it on a free call. Shall I book one?" |
 
 ## Writing the agent's instructions

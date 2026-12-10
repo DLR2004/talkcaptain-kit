@@ -159,7 +159,7 @@ Never name the AI models, AI providers or cloud vendors behind the product, in a
 
 These come from [AGENTS.md](../AGENTS.md) rules 3, 5 and 13 and voice rule 9; `lint.mjs` checks the common wordings.
 
-- **Data and law:** only the data wording in facts.md, sections 3 and 5. "UK GDPR applies" is the wording; never claim compliance, a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
+- **Data and law:** only the data wording in facts.md, sections 3 and 5. "We follow UK GDPR" is the wording; never "GDPR compliant", a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you.
 - **Certificates:** we hold none. Bad: `ISO 27001 certified.` Good, and only when asked: We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned.
 - **Location claims:** only the company line and the data sentences in facts.md. Anything else about where people or offices are stays out.
 - **The company:** the company line from AGENTS.md, exactly, with the address in facts.md. No other legal detail, and never `Private Limited` or its short form.

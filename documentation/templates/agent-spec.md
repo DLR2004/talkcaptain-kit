@@ -32,7 +32,7 @@ last_checked: "[NEEDED: date, as 6 Dec 2026]"
 | Which calls reach it | [NEEDED: every call, only when you're closed, or only the ones your team can't get to] |
 | Hours | [NEEDED: as agreed] |
 | Languages | [NEEDED: each one tested before callers hear it] |
-| Runs in | [NEEDED: London for a UK client, Mumbai for an Indian client] |
+| Data region | [NEEDED: the UK and the EU for a UK or EU client, the US for a US client, India for a client in India] |
 | Go-live | [NEEDED: date] |
 
 ## 2. Purpose
@@ -122,7 +122,7 @@ File types: "PDF, Word (DOCX), plain text, Markdown, CSV, HTML and JSON files, u
 
 ## 10. Data
 
-[NEEDED: for a UK business, the three sentences in facts.md, section 5, starting "Your agent runs on our servers in London, UK."; for an Indian business, the platform sentence in facts.md's security table.]
+[NEEDED: for a UK or EU business, the sentences in facts.md, section 5, starting "We process your data in your region."; for a business in India, the India sentence in facts.md's security table.]
 
 ## 11. Tests and go-live
 

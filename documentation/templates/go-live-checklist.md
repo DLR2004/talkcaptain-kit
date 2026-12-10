@@ -53,7 +53,7 @@ Go-live: [NEEDED: date and time]. Agent spec: [NEEDED: path]. Test plan: [NEEDED
 
 ## Data
 
-- [ ] UK: we went through UK GDPR duties with the client, including how data sent outside the UK is protected.
+- [ ] UK: we went through UK GDPR duties with the client, and signed the data processing agreement.
 - [ ] The client knows how to ask us to delete a caller's recording, transcript and call traces.
 - [ ] Outbound only: everyone on the list is someone the business is allowed to call for that purpose. UK sales calls to lists are planned with the client first (PECR and the TPS).
 

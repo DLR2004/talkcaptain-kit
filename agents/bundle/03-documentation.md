@@ -117,10 +117,10 @@ Most of our documents describe an agent that talks to people. These rules keep t
 - **It says it's an AI.** Any document that shows a greeting shows the disclosure too. The fact to quote: "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point."
 - **Every flow names where a person steps in.** A call flow without a handover is unfinished.
 <!-- lint:off -->
-- **State the limits plainly,** in the words of `facts.md` (live transfer, records after the call, no client sign-in yet, documents loaded by us). Never "fully autonomous", "never misses" or "100%".
+- **State the limits plainly,** in the words of `facts.md` (live transfer, records after the call, documents loaded by us). Never "fully autonomous", "never misses" or "100%".
 <!-- lint:on -->
 - **Outcomes, not machinery.** Say what the caller and the team get. Never name the AI models, AI providers or cloud vendors behind the product; the phone systems and tools `facts.md` lists are fine.
-- **Data in the words of `facts.md` only:** where the agent runs, that some providers process data outside the UK, and "UK GDPR applies". Never claim a certification, UK-only processing or compliance with a law, and make no other claim about where people or data are.
+- **Data in the words of `facts.md` only:** we process each client's data in their region (the UK and the EU for UK and EU clients), and "We follow UK GDPR". Never claim a certification, UK-only processing or "GDPR compliant", and make no other claim about where people or data are.
 - **Names.** The only person a document names is Vivek Kumar, co-founder. Everyone else is a role: "the practice manager", "the on-call engineer". Amy, Jack and Zoe are our own demo agents; a client's agent goes by the name the client chose.
 - **Prices** appear only in a proposal, and only when a person gives them to you for it.
 
@@ -133,7 +133,7 @@ Most of our documents describe an agent that talks to people. These rules keep t
 
 ## Screens and figures
 
-- Product screens come from `../product-ui-kit/` and show only what `facts.md` says the product does. There's no client sign-in yet, so a client document never shows one.
+- Product screens come from `../product-ui-kit/` and show only what `facts.md` says the product does. Each client gets a dashboard (facts.md), so a client document may point to it, but its screens come from the kit's product and demo screens, labelled as such.
 - Crop a screen to the part the text is about. Mark steps with numbered markers, never hand-drawn arrows or red boxes.
 - Every figure has a numbered caption ("Figure 2") that says what it shows, and alt text.
 - Diagrams follow `diagrams.md`. Re-draw or re-capture when the thing changes; an outdated figure is a wrong instruction.
@@ -535,7 +535,7 @@ last_checked: "[NEEDED: date, as 6 Dec 2026]"
 | Which calls reach it | [NEEDED: every call, only when you're closed, or only the ones your team can't get to] |
 | Hours | [NEEDED: as agreed] |
 | Languages | [NEEDED: each one tested before callers hear it] |
-| Runs in | [NEEDED: London for a UK client, Mumbai for an Indian client] |
+| Data region | [NEEDED: the UK and the EU for a UK or EU client, the US for a US client, India for a client in India] |
 | Go-live | [NEEDED: date] |
 
 ## 2. Purpose
@@ -625,7 +625,7 @@ File types: "PDF, Word (DOCX), plain text, Markdown, CSV, HTML and JSON files, u
 
 ## 10. Data
 
-[NEEDED: for a UK business, the three sentences in facts.md, section 5, starting "Your agent runs on our servers in London, UK."; for an Indian business, the platform sentence in facts.md's security table.]
+[NEEDED: for a UK or EU business, the sentences in facts.md, section 5, starting "We process your data in your region."; for a business in India, the India sentence in facts.md's security table.]
 
 ## 11. Tests and go-live
 
@@ -983,7 +983,7 @@ Go-live: [NEEDED: date and time]. Agent spec: [NEEDED: path]. Test plan: [NEEDED
 
 ## Data
 
-- [ ] UK: we went through UK GDPR duties with the client, including how data sent outside the UK is protected.
+- [ ] UK: we went through UK GDPR duties with the client, and signed the data processing agreement.
 - [ ] The client knows how to ask us to delete a caller's recording, transcript and call traces.
 - [ ] Outbound only: everyone on the list is someone the business is allowed to call for that purpose. UK sales calls to lists are planned with the client first (PECR and the TPS).
 
@@ -1072,7 +1072,7 @@ Handed over on [NEEDED: date] by [NEEDED: role] to [NEEDED: roles on the client'
 | Issue | What it means for callers or the team | Workaround |
 |---|---|---|
 | "The recording, transcript and summary reach your team after the call, not during it." | [NEEDED] | [NEEDED] |
-| "There's no client sign-in to browse your calls yet." | Records arrive in the team's own tools | [NEEDED] |
+| "Each client gets a dashboard with every call's recording, transcript and summary." | Where the team sees its calls: the dashboard and its own tools | [NEEDED] |
 | [NEEDED: anything found in testing] | [NEEDED] | [NEEDED] |
 
 ## Handover checklist
@@ -1258,9 +1258,9 @@ The agent handles the first conversation. Your team takes it from there.
 - **It keeps a record.** "Two things are kept for every call, whatever the agent is built to do." A recording and a written transcript.
 - **It's tested first.** "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too."
 
-**What it can't do yet:** the limits in facts.md, section 3 ("Limits"), and "There's no client sign-in to browse your calls yet. Records reach you through your own tools."
+**What it can't do yet:** the limits in facts.md, section 3 ("Limits").
 
-**Your callers' data:** [NEEDED: for a UK business, the three sentences in facts.md, section 5, starting "Your agent runs on our servers in London, UK."]
+**Your callers' data:** [NEEDED: for a UK business, the sentences in facts.md, section 5, starting "We process your data in your region."]
 
 ## 04 Timeline
 
@@ -1513,8 +1513,8 @@ last_checked: "[NEEDED: date, as 6 Dec 2026]"
 
 <!-- User guide for a client's team: what the agent does, when it hands a caller to them, what reaches them
      after every call, and how to ask for changes.
-     - There's no client sign-in yet, so there are no screens to describe. Write about calls, handovers and
-       the team's own tools.
+     - Each client gets a dashboard (facts.md). Describe only what facts.md says it holds, and write mostly
+       about calls, handovers and the team's own tools.
      - Lines in quotation marks are from design-system/brand/facts.md: keep them word for word.
      - Steps: one action each, ending with what the reader will see. Roles, not names.
      - A4 version: design-system/documents/user-guide.html. -->
@@ -1570,7 +1570,7 @@ For the team at [NEEDED: business name]: what [NEEDED: agent name] does, when it
 | Alerts | [NEEDED: who gets them, and where] |
 
 > [!NOTE]
-> "There's no client sign-in to browse your calls yet. Records reach you through your own tools." "Recordings are private, and links to them expire: after 30 days for the links sent to your tools"
+> "Each client gets a dashboard with every call's recording, transcript and summary, under your brand if you're a partner." "Recordings are private, and links to them expire: after 30 days for the links sent to your tools"
 
 ## 4. Keeping its answers right
 

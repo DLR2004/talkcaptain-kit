@@ -28,7 +28,7 @@ Read this file first. Then go to `CONTEXT.md` to find the files for your task, a
 10. **Look.** Canvas `#F6F4EF`, white and ink `#121417`, with coral `#F04E23` as the one signal colour (about 10%, never a large background). Satoshi 500 for headings, 400 for text; 700 belongs to the logo. Everything rounded. Phosphor icons, regular weight. No stock photos, robots, AI brains, glows, glossy 3D or aviation and military imagery; the Captain's cap is the only nautical touch.
 11. **Sample calls.** Our sample calls are AI talking to AI about fictional businesses. Wherever one appears, quote its disclosure from the facts file word for word, and never present it as a customer call.
 12. **Honest demos.** Product screens use `product-ui-kit/` and show only what the facts file says the product does. Made-up data is labelled Sample, simulated actions Demo mode.
-13. **Data and trust.** Describe how data is handled only with the data sentences in the facts file, and make no other claim about where people or data are. Never claim UK-only processing, certifications we don't hold, or that we comply with or are certified for a law: "UK GDPR applies".
+13. **Data and trust.** Describe how data is handled only with the data sentences in the facts file, and make no other claim about where people or data are. Never claim UK-only processing (UK and EU clients' data is in the UK and the EU), certifications we don't hold, or "GDPR compliant": the wording is "We follow UK GDPR".
 14. **Fonts.** Satoshi is licensed from Fontshare and is never committed to this repo or sent to anyone. Templates load it from the Fontshare API; PDFs may embed it.
 15. **People send.** Agents prepare drafts. A person reviews, decides and sends, posts or publishes.
 16. **Check your work** before you hand it over: `writing/review.md` for text, the audit in the stage you're running for everything else, and `node tools/check.mjs` before any commit.
@@ -72,11 +72,11 @@ Source: `design-system/brand/facts.md`
 
 # Facts we can state
 
-Use these word for word. Every row was checked against talkcaptain.com on 6 Dec 2026.
+Use these word for word. Every row was checked against talkcaptain.com on 10 Dec 2026.
 If a fact isn't here, leave a visible gap `[NEEDED: …]` and ask.
 One figure everywhere, never rounded up.
 
-Sources are paths in the website repo, relative to `site/`, with line numbers from the version live on 6 Dec 2026. Quoted text is verbatim, including its apostrophes; text outside quotes is a plain-words note, not copy.
+Sources are paths in the website repo, relative to `site/`, with line numbers from the version live on 10 Dec 2026. Quoted text is verbatim, including its apostrophes; text outside quotes is a plain-words note, not copy.
 
 ## 1. Who we are
 
@@ -105,12 +105,12 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | "AI agents that pick up every call, ring new leads back within a minute, answer their questions and book the meeting, then hand warm conversations to your team." | `src/content/home.ts:7` | https://talkcaptain.com/ |
 | "One team of AI agents for every first conversation." | `src/content/home.ts:20` | https://talkcaptain.com/ |
 | "Voice, chat and automation working together, so no lead waits and no call goes unanswered." | `src/content/home.ts:22` | https://talkcaptain.com/ |
-| Call to action: "Talk to an AI automation expert." | `src/content/home.ts:65` | https://talkcaptain.com/ |
-| UK headline: "AI receptionist for UK businesses" | `src/content/marketPages/uk.ts:23` | https://talkcaptain.com/uk |
-| India headline: "AI calling agent for Indian businesses" | `src/content/marketPages/india.ts:22` | https://talkcaptain.com/in |
-| Amy, "Receptionist": "Answers every call, handles questions and books appointments." | `src/content/agents.ts:21-23` | https://talkcaptain.com/ |
-| Jack, "Sales qualifier": "Calls new leads back in seconds, qualifies them and books the meeting." Jack is the featured middle card. | `src/content/agents.ts:28-30` | https://talkcaptain.com/ |
-| Zoe, "Customer support": "Resolves routine questions, tracks orders and hands tricky cases to a person." | `src/content/agents.ts:35-37` | https://talkcaptain.com/ |
+| Call to action: "Talk to an AI automation expert." | `src/content/home.ts:70` | https://talkcaptain.com/ |
+| UK headline: "AI receptionist for UK businesses" | `src/content/marketPages/uk.ts:17` | https://talkcaptain.com/uk |
+| India headline: "AI calling agent for Indian businesses" | `src/content/marketPages/india.ts:23` | https://talkcaptain.com/in |
+| Amy, "Receptionist": "Answers every call, handles questions and books appointments." | `src/content/agents.ts:22-24` | https://talkcaptain.com/ |
+| Jack, "Sales qualifier": "Calls new leads back in seconds, qualifies them and books the meeting." Jack is the featured middle card. | `src/content/agents.ts:29-31` | https://talkcaptain.com/ |
+| Zoe, "Customer support": "Resolves routine questions, tracks orders and hands tricky cases to a person." | `src/content/agents.ts:36-38` | https://talkcaptain.com/ |
 | Card order: Amy, Jack, Zoe. Jack is also the site guide, on the "Ask Jack" pill on every page. | `src/content/agentNames.ts:8-12` | https://talkcaptain.com/ |
 | "Live demo agents. Uses your microphone, no sign-up needed." | `src/content/home.ts:11` | https://talkcaptain.com/ |
 
@@ -124,81 +124,81 @@ Sources are paths in the website repo, relative to `site/`, with line numbers fr
 | "The same knowledge and personality on your website chat, with a person one tap away when it matters." | `src/content/capabilities.ts:124` | https://talkcaptain.com/ |
 | Website chat: "visitors ask in their own words, by chat or voice, and get a straight answer, the right page and a booking, without hunting through menus." | `src/content/solutions.ts:410` | https://talkcaptain.com/solutions/website-chat |
 | "A clean summary, an updated CRM, a booked slot and an alert to the right person, the moment the call ends." | `src/content/capabilities.ts:137` | https://talkcaptain.com/ |
-| Numbers: "Forward calls from the number your customers already know, or take a new one. The agent works with your existing phone provider or SIP trunk, and client calls are live in the UK today." | `src/content/marketPages/uk.ts:35` | https://talkcaptain.com/uk |
-| India: "The agent works with your existing phone provider or SIP trunk, or with new numbers, and client calls are live in India today." | `src/content/marketPages/india.ts:40` | https://talkcaptain.com/in |
-| "You choose which calls reach the agent: every call, only when you're closed, or only the ones your team can't get to." | `src/content/marketPages/uk.ts:40` | https://talkcaptain.com/uk |
-| Handover: "The agent puts the caller through to the right person where your phone system allows a live transfer. Where it doesn't, or when nobody picks up, it books a callback and sends your team the details." | `src/content/productPageEntries.ts:186` | https://talkcaptain.com/product/call-transfer |
-| "A live transfer works on Twilio, Telnyx, Plivo, Cloudonix and Asterisk phone systems." | `src/content/productPageEntries.ts:192` | https://talkcaptain.com/product/call-transfer |
-| "A transfer that fails comes back to the agent. It tells the caller, takes their details and books a callback, so the call isn't lost." | `src/content/productPageEntries.ts:209` | https://talkcaptain.com/product/call-transfer |
-| "On other phone systems, or out of hours, the agent books a callback and sends your team the caller's details through the tools you use." | `src/content/productPageEntries.ts:216` | https://talkcaptain.com/product/call-transfer |
-| Limits: "The agent can't brief your colleague in private before the caller joins. On Twilio it can say a short introduction that both people hear." | `src/content/productPageEntries.ts:224` | https://talkcaptain.com/product/call-transfer |
-| Limits: "Once a call is with your team, your colleague can't pass it back to the agent." and "The recording, transcript and summary reach your team after the call, not during it." | `src/content/productPageEntries.ts:225-226` | https://talkcaptain.com/product/call-transfer |
+| Numbers: "Forward calls from the number your customers already know, or take a new one. The agent works with your existing phone provider or SIP trunk, and client calls are live in the UK today." | `src/content/marketPages/uk.ts:34` | https://talkcaptain.com/uk |
+| India: "The agent works with your existing phone provider or SIP trunk, or with new numbers, and client calls are live in India today." | `src/content/marketPages/india.ts:41` | https://talkcaptain.com/in |
+| "You choose which calls reach the agent: every call, only when you're closed, or only the ones your team can't get to." | `src/content/marketPages/uk.ts:39` | https://talkcaptain.com/uk |
+| Handover: "The agent puts the caller through to the right person where your phone system allows a live transfer. Where it doesn't, or when nobody picks up, it books a callback and sends your team the details." | `src/content/productPageEntries.ts:199` | https://talkcaptain.com/product/call-transfer |
+| "A live transfer works on Twilio, Telnyx, Plivo, Cloudonix and Asterisk phone systems." | `src/content/productPageEntries.ts:205` | https://talkcaptain.com/product/call-transfer |
+| "A transfer that fails comes back to the agent. It tells the caller, takes their details and books a callback, so the call isn't lost." | `src/content/productPageEntries.ts:222` | https://talkcaptain.com/product/call-transfer |
+| "On other phone systems, or out of hours, the agent books a callback and sends your team the caller's details through the tools you use." | `src/content/productPageEntries.ts:229` | https://talkcaptain.com/product/call-transfer |
+| Limits: "The agent can't brief your colleague in private before the caller joins. On Twilio it can say a short introduction that both people hear." | `src/content/productPageEntries.ts:237` | https://talkcaptain.com/product/call-transfer |
+| Limits: "Once a call is with your team, your colleague can't pass it back to the agent." and "The recording, transcript and summary reach your team after the call, not during it." | `src/content/productPageEntries.ts:238-239` | https://talkcaptain.com/product/call-transfer |
 | Outbound: "An AI calling agent that works through your own lists: old leads to win back, renewals coming up, payments and appointments to follow up, open days and admissions to chase, and leads to qualify. It calls in the hours you set, tries again for the people it missed and books interested people in with your team." | `src/content/solutions.ts:317` | https://talkcaptain.com/solutions/outbound-calls |
 | "Lead callback rings each new enquiry within a minute of it arriving. Outbound calling works through a list you choose, on a schedule: old leads, renewals, follow-ups and invitations." | `src/content/solutions.ts:343` | https://talkcaptain.com/solutions/outbound-calls |
 | Who outbound calls: "People you're allowed to call for that purpose: your own customers about their own accounts, and people who agreed to hear from you." | `src/content/solutions.ts:353` | https://talkcaptain.com/solutions/outbound-calls |
 | Integrations: "They read from and write to your CRM, calendars, sheets and team tools, so every conversation turns into action, and your teams stay in sync." | `src/content/home.ts:31` | https://talkcaptain.com/ |
 | "Anything with an API or webhook can be connected, including your own internal tools." | `src/content/home.ts:33` | https://talkcaptain.com/ |
 | "Common tools work out of the box. Anything else with an API or webhook can be connected as part of your setup." | `src/content/integrations.ts:79` | https://talkcaptain.com/integrations |
-| How they connect: "We connect the agent to your CRM, calendar or team chat through their APIs, so the record lands where your team already works." | `src/content/productPageEntries.ts:290` | https://talkcaptain.com/product/call-records |
+| How they connect: "We connect the agent to your CRM, calendar or team chat through their APIs, so the record lands where your team already works." | `src/content/productPageEntries.ts:418` | https://talkcaptain.com/product/call-records |
 | Tools shown as logos on /integrations: HubSpot, Salesforce, Google Calendar, Google Sheets, Calendly, Zendesk, Intercom, Slack, WhatsApp, Shopify, Stripe, Twilio, Zapier, n8n | `src/content/integrations.ts:60-71` | https://talkcaptain.com/integrations |
-| Records: "Two things are kept for every call, whatever the agent is built to do." "A recording of the call" and "A written transcript of what both sides said" | `src/content/productPageEntries.ts:273-274` | https://talkcaptain.com/product/call-records |
-| Summaries: "A review step runs after the call. We add it when you want summaries, and it skips very short calls and voicemail." It gives "A short summary of the call", the details you ask for and the outcome. | `src/content/productPageEntries.ts:279-284` | https://talkcaptain.com/product/call-records |
-| "A summary is written only for agents with the review step, and never for calls under 15 seconds or voicemail." | `src/content/productPageEntries.ts:306` | https://talkcaptain.com/product/call-records |
-| "There's no client sign-in to browse your calls yet. Records reach you through your own tools." | `src/content/productPageEntries.ts:305` | https://talkcaptain.com/product/call-records |
-| Knowledge base: "When the answer isn't there, it doesn't make one up: it takes the caller's details and hands over to your team." | `src/content/productPageEntries.ts:22` | https://talkcaptain.com/product/knowledge-base |
-| File types: "PDF, Word (DOCX), plain text, Markdown, CSV, HTML and JSON files, up to 5 MB each" | `src/content/productPageEntries.ts:31` | https://talkcaptain.com/product/knowledge-base |
-| "You can't upload documents yourself yet. We load them for you." | `src/content/productPageEntries.ts:61` | https://talkcaptain.com/product/knowledge-base |
-| Testing: "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too." | `src/content/productPageEntries.ts:104` | https://talkcaptain.com/product/testing |
-| "With test calls between agents. One agent plays your business and another plays a caller from a written persona. A person reviews the result." | `src/content/productPageEntries.ts:121` | https://talkcaptain.com/product/testing |
-| Languages: "Agents speak English and major Indian languages, including Hinglish when the agent is written for it. Other languages are on request, and we test each one before callers hear it." | `src/content/programmes.ts:1292` | https://talkcaptain.com/partners/call-centres |
-| "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point." | `src/content/marketPages/uk.ts:86` | https://talkcaptain.com/uk |
+| Records: "Two things are kept for every call, whatever the agent is built to do." "A recording of the call" and "A written transcript of what both sides said" | `src/content/productPageEntries.ts:401-402` | https://talkcaptain.com/product/call-records |
+| Summaries: "A review step runs after the call. We add it when you want summaries, and it skips very short calls and voicemail." It gives "A short summary of the call", the details you ask for and the outcome. | `src/content/productPageEntries.ts:407-412` | https://talkcaptain.com/product/call-records |
+| "A summary is written only for agents with the review step, and never for calls under 15 seconds or voicemail." | `src/content/productPageEntries.ts:434` | https://talkcaptain.com/product/call-records |
+| "Each client gets a dashboard with every call's recording, transcript and summary, under your brand if you're a partner." | `src/content/productPageEntries.ts:433` | https://talkcaptain.com/product/call-records |
+| Knowledge base: "When the answer isn't there, it doesn't make one up: it takes the caller's details and hands over to your team." | `src/content/productPageEntries.ts:35` | https://talkcaptain.com/product/knowledge-base |
+| File types: "PDF, Word (DOCX), plain text, Markdown, CSV, HTML and JSON files, up to 5 MB each" | `src/content/productPageEntries.ts:44` | https://talkcaptain.com/product/knowledge-base |
+| "You can't upload documents yourself yet. We load them for you." | `src/content/productPageEntries.ts:74` | https://talkcaptain.com/product/knowledge-base |
+| Product name: "TalkCaptain Call Desk", always in full, never "CallDesk" or "Call Desk" alone. Its page's heading: "TalkCaptain Call Desk: an AI dispatcher for plumbing and heating" | `src/content/productPageEntries.ts:18` | https://talkcaptain.com/product/ai-dispatcher |
+| Testing: "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too." | `src/content/productPageEntries.ts:117` | https://talkcaptain.com/product/testing |
+| "With test calls between agents. One agent plays your business and another plays a caller from a written persona. A person reviews the result." | `src/content/productPageEntries.ts:134` | https://talkcaptain.com/product/testing |
+| Languages: "Agents speak English, with other languages on request, including major Indian languages. We test each one before callers hear it." | `src/content/programmes.ts:1342` | https://talkcaptain.com/partners/call-centres |
+| "The agent introduces itself as an AI assistant for your business, and any caller can ask for a person at any point." | `src/content/marketPages/uk.ts:85` | https://talkcaptain.com/uk |
 | Hours: "Your agent answers whenever you choose: all day, evenings, weekends and bank holidays, or only when nobody else can. We set the hours with you." | `src/content/marketPages/ukInfo.ts:166` | https://talkcaptain.com/uk/about |
 
 ### Security and data (/security)
 
 | Fact | Source | Live page |
 |---|---|---|
-| "Our agent platform runs on cloud servers in two places: London, in the UK, and Mumbai, in India. New UK clients' agents run in London, and Indian clients' agents in Mumbai." | `src/content/productPageEntries.ts:353` | https://talkcaptain.com/security |
-| "To hold a conversation, what the caller says is processed by our AI speech and language providers. Some of them are based in, or use servers in, other countries, including the United States." | `src/content/productPageEntries.ts:354` | https://talkcaptain.com/security |
-| Encryption: "Data travels encrypted between our website, our agent platform and our automation" and "The platform stores its access credentials encrypted" | `src/content/productPageEntries.ts:362-363` | https://talkcaptain.com/security |
-| "Recordings are private, and links to them expire: after 30 days for the links sent to your tools" | `src/content/productPageEntries.ts:364` | https://talkcaptain.com/security |
-| "We back up the platform's data and test that we can restore it" | `src/content/productPageEntries.ts:365` | https://talkcaptain.com/security |
-| "Only team members who need to can open recordings and transcripts. Admin access to our agent platform needs two-step verification." | `src/content/productPageEntries.ts:371` | https://talkcaptain.com/security |
-| "Our agents say they're an AI at the start of a call. We don't build agents that pretend to be a person." | `src/content/productPageEntries.ts:378` | https://talkcaptain.com/security |
-| Certifications: "We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned." | `src/content/productPageEntries.ts:386` | https://talkcaptain.com/security |
-| "We don't promise that a call's data stays in one country. If a server doesn't answer, a call may be handled by the other one, and some providers process data abroad." | `src/content/productPageEntries.ts:387` | https://talkcaptain.com/security |
-| "Tell us which caller and we delete their recording, transcript and call traces from our platform. Copies in our encrypted backups go as those backups expire, within about six months." | `src/content/productPageEntries.ts:410` | https://talkcaptain.com/security |
+| "We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. For US clients, it's processed in the US. For clients in India, it's processed in India." | `src/content/productPageEntries.ts:481` | https://talkcaptain.com/security |
+| "We follow UK GDPR (and EU GDPR for EU clients). Where we process personal data for you, we sign a data processing agreement. We agree with you how long recordings and transcripts are kept, and we delete them when you ask." | `src/content/dataRegion.ts:23` | https://talkcaptain.com/security |
+| Encryption: "Data travels encrypted between our website, our agent platform and our automation" and "The platform stores its access credentials encrypted" | `src/content/productPageEntries.ts:490-491` | https://talkcaptain.com/security |
+| "Recordings are private, and links to them expire: after 30 days for the links sent to your tools" | `src/content/productPageEntries.ts:492` | https://talkcaptain.com/security |
+| "We back up the platform's data and test that we can restore it" | `src/content/productPageEntries.ts:493` | https://talkcaptain.com/security |
+| "Only team members who need to can open recordings and transcripts. Admin access to our agent platform needs two-step verification." | `src/content/productPageEntries.ts:499` | https://talkcaptain.com/security |
+| "Our agents say they're an AI at the start of a call. We don't build agents that pretend to be a person." | `src/content/productPageEntries.ts:506` | https://talkcaptain.com/security |
+| Certifications: "We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned." | `src/content/productPageEntries.ts:514` | https://talkcaptain.com/security |
+| "Tell us which caller and we delete their recording, transcript and call traces from our platform. Copies in our encrypted backups go as those backups expire, within about six months." | `src/content/productPageEntries.ts:456` | https://talkcaptain.com/security |
 
 ## 4. Pricing (no figures)
 
 | Fact | Source | Live page |
 |---|---|---|
-| "We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call." | `src/content/productPageEntries.ts:434` | https://talkcaptain.com/pricing |
-| What shapes a quote: "The jobs the agent does: answering, callbacks, bookings, reminders"; "How many calls it takes and how long they run"; "Your phone numbers and the phone system they're on"; "The tools it connects to, such as a CRM or a calendar"; "The languages your callers speak" | `src/content/productPageEntries.ts:441-445` | https://talkcaptain.com/pricing |
-| "After the call we send a proposal for your business: what we'll build and what it costs." | `src/content/productPageEntries.ts:451` | https://talkcaptain.com/pricing |
+| "We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call." | `src/content/productPageEntries.ts:561` | https://talkcaptain.com/pricing |
+| What shapes a quote: "The jobs the agent does: answering, callbacks, bookings, reminders"; "How many calls it takes and how long they run"; "Your phone numbers and the phone system they're on"; "The tools it connects to, such as a CRM or a calendar"; "The languages your callers speak" | `src/content/productPageEntries.ts:568-572` | https://talkcaptain.com/pricing |
+| "After the call we send a proposal for your business: what we'll build and what it costs." | `src/content/productPageEntries.ts:578` | https://talkcaptain.com/pricing |
 
 ## 5. Data handling for UK buyers
 
 | Fact | Source | Live page |
 |---|---|---|
-| "Your agent runs on our servers in London, UK." | `src/content/marketPages/ukInfo.ts:177` | https://talkcaptain.com/uk/about |
-| "To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US." | `src/content/marketPages/ukInfo.ts:177` | https://talkcaptain.com/uk/about |
-| "UK GDPR applies, and we go through it with you." | `src/content/marketPages/ukInfo.ts:177` | https://talkcaptain.com/uk/about |
-| "UK GDPR applies to your callers' data, and we go through your duties and ours with you before go-live, including how data sent outside the UK is protected." | `src/content/marketPages/ukInfo.ts:207` | https://talkcaptain.com/uk/about |
-| "We write the greeting with you, so callers hear that the call is recorded before the conversation starts." | `src/content/marketPages/uk.ts:91` | https://talkcaptain.com/uk |
-| "Callbacks go to people who made an enquiry, and reminders to your own customers about their own bookings. Sales calls to lists are a different matter under PECR and the TPS, so we'd plan those with you first." | `src/content/marketPages/uk.ts:96` | https://talkcaptain.com/uk |
+| "We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU." | `src/content/marketPages/ukInfo.ts:111` | https://talkcaptain.com/uk/about |
+| "We follow UK GDPR, and we go through it with you." | `src/content/marketPages/ukInfo.ts:111` | https://talkcaptain.com/uk/about |
+| "We follow UK GDPR (and EU GDPR for EU clients). Where we process personal data for you, we sign a data processing agreement. We agree with you how long recordings and transcripts are kept, and we delete them when you ask." | `src/content/marketPages/ukInfo.ts:135` | https://talkcaptain.com/uk/about |
+| "We write the greeting with you, so callers hear that the call is recorded before the conversation starts." | `src/content/marketPages/uk.ts:90` | https://talkcaptain.com/uk |
+| "Callbacks go to people who made an enquiry, and reminders to your own customers about their own bookings. Sales calls to lists are a different matter under PECR and the TPS, so we'd plan those with you first." | `src/content/marketPages/uk.ts:95` | https://talkcaptain.com/uk |
 | "Ask to see, correct or delete your data at contact@talkcaptain.com. We acknowledge a UK complaint within 30 days, and you can also complain to the Information Commissioner's Office." | `src/content/marketPages/ukInfo.ts:183` | https://talkcaptain.com/uk/about |
-| The UK pages' data and calling rules come with: "This isn't legal advice." | `src/content/marketPages/uk.ts:81` | https://talkcaptain.com/uk |
+| The UK pages' data and calling rules come with: "This isn't legal advice." | `src/content/marketPages/uk.ts:80` | https://talkcaptain.com/uk |
 
 ## 6. Markets
 
 | Fact | Source | Live page |
 |---|---|---|
 | Market order on every page's switcher: "UK", "India", "Global" | `src/content/markets.ts:96-97, 102, 121, 141` | https://talkcaptain.com/ |
+| Where we sell (structured data and llms.txt): "United Kingdom", "Europe", "United States", "India" | `src/lib/config.ts:39` | https://talkcaptain.com/llms.txt |
 | "Running a business in the UK or India? See our" AI receptionist for UK businesses "or" AI calling agent for Indian businesses. | `src/content/home.ts:16` | https://talkcaptain.com/ |
-| UK: "TalkCaptain sets up and runs AI receptionists for UK businesses, from estate agents and trades to dental and private clinics." | `src/content/marketPages/uk.ts:25` | https://talkcaptain.com/uk |
+| UK: "TalkCaptain sets up and runs AI receptionists for UK businesses, from estate agents and trades to dental and private clinics." | `src/content/marketPages/uk.ts:24` | https://talkcaptain.com/uk |
 | UK: "We design, build and run AI voice and chat agents for UK estate and letting agents, trades, dental and private clinics, and schools." | `src/content/marketPages/ukInfo.ts:156` | https://talkcaptain.com/uk/about |
-| India: "TalkCaptain builds and runs AI calling agents for Indian businesses, from real estate and admissions teams to insurers, lenders and clinics." | `src/content/marketPages/india.ts:24` | https://talkcaptain.com/in |
+| India: "TalkCaptain builds and runs AI calling agents for Indian businesses, from real estate and admissions teams to insurers, lenders and clinics." | `src/content/marketPages/india.ts:25` | https://talkcaptain.com/in |
 | Client reach: "Trusted by teams across the US, UK, Europe, the Middle East and India" | `src/content/work.ts:896` | https://talkcaptain.com/work |
 | The site is in British English. | `src/lib/config.ts:26` | https://talkcaptain.com/llms.txt |
 
@@ -363,7 +363,7 @@ Plain, confident, fast, intelligent and human. We talk to a busy owner or manage
 6. **Confident, not loud.** No superlatives, no hype, no exclamation marks. Let the specifics carry the weight.
 7. **No AI vendor names.** Never name the AI models, AI providers or cloud vendors behind the product. Telephony and CRM names that `facts.md` lists are fine.
 8. **No aviation or military metaphors.** Not `on board`, `take off`, `co-pilot`, `at the helm`, `navigate`, `mission`, `fleet`, `launch pad`, `cockpit`, `squadron`, `autopilot` or `deploy the troops`. The Captain is a friendly character, not a rank.
-9. **Data sentences come from `facts.md` only,** with no other claim about where people or data are. They cover: where the agent runs, that some AI providers process data outside the UK, and "UK GDPR applies". Never claim UK-only processing, a certification we don't hold, or that we comply with or are certified for a law.
+9. **Data sentences come from `facts.md` only,** with no other claim about where people or data are. They cover: that we process each client's data in their region (the UK and the EU for UK and EU clients, the US for US clients, India for clients in India), and "We follow UK GDPR". Never claim UK-only processing, a certification we don't hold, or "GDPR compliant".
 10. **No prices in anything public, and no competitor names in anything a buyer sees.** No rates, "from" prices or savings in money. A proposal shows prices only when a person gives them for it.
 11. **Sample calls are labelled.** Our sample calls are AI talking to AI about fictional businesses. Wherever one appears (a page, a post, a video, a deck), put its disclosure from `facts.md` next to it, word for word, and never present it as a customer's call.
 12. **Demos are labelled.** Made-up data in a product screen is labelled Sample; simulated actions are labelled Demo mode.
@@ -594,7 +594,7 @@ Never name the AI models, AI providers or cloud vendors behind the product, in a
 
 These come from [AGENTS.md](../AGENTS.md) rules 3, 5 and 13 and voice rule 9; `lint.mjs` checks the common wordings.
 
-- **Data and law:** only the data wording in facts.md, sections 3 and 5. "UK GDPR applies" is the wording; never claim compliance, a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
+- **Data and law:** only the data wording in facts.md, sections 3 and 5. "We follow UK GDPR" is the wording; never "GDPR compliant", a certificate or UK-only processing. Bad: `UK-based, fully GDPR compliant, and your data never leaves the UK.` Good: We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you.
 - **Certificates:** we hold none. Bad: `ISO 27001 certified.` Good, and only when asked: We don't hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won't show a badge we haven't earned.
 - **Location claims:** only the company line and the data sentences in facts.md. Anything else about where people or offices are stays out.
 - **The company:** the company line from AGENTS.md, exactly, with the address in facts.md. No other legal detail, and never `Private Limited` or its short form.
@@ -749,7 +749,7 @@ No errors allowed. Read each warning: change the text, or keep it and say why in
 | Honest limits | The agent handles the first conversation and people close; handovers and limits read as facts.md words them |
 | Samples and demos | Sample calls carry their disclosure word for word; made-up data says Sample; simulated actions say Demo mode |
 | AI is AI | Every agent opens by saying it's an AI; nothing suggests an agent is a person |
-| Data and law | Only facts.md's data wording; "UK GDPR applies"; no compliance or certificate claims; "This isn't legal advice." beside UK rules |
+| Data and law | Only facts.md's data wording; "We follow UK GDPR"; no "GDPR compliant" or certificate claims; "This isn't legal advice." beside UK rules |
 | Prices | None in anything public; a proposal shows prices only when a person gave them |
 | Names | TalkCaptain spelled right; only Vivek Kumar named; clients only as facts.md lists them |
 | Vendors | No AI model, AI provider or cloud vendor named |

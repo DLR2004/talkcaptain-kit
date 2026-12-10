@@ -25,3 +25,10 @@ The first release of TalkCaptain's kit: the brand, the writing system, the docum
 
 - Softechinfra Limited is registered (England and Wales, company number 17624263): `facts.md` has the registration, the footer line and the registered office as Companies House records it ("23 Riverside Studios, Amethyst Road").
 - Document and email footers carry the registration and the registered office, as UK law asks of business letters and emails. Sample PDFs and email previews re-rendered.
+
+## 1.0.3 (10 December 2026)
+
+- Where data is processed, as talkcaptain.com now says it: "We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU." US clients' data is processed in the US, and data for clients in India in India. The wording is "We follow UK GDPR", never "GDPR compliant". `facts.md`, the writing rules, the linter's advice, the document templates and the samples all use it; the London, Mumbai and "EU or the US" lines are gone, and so is the /security line about calls moving between servers.
+- Each client gets a dashboard with every call's recording, transcript and summary, under the partner's brand for a partner's clients. The "no client sign-in yet" line is gone from `facts.md`, the templates, the writing guides and the product UI kit's demo rule, which now says to label samples as product and demo screens.
+- New facts: the product name "TalkCaptain Call Desk" (always in full) and where we sell (the UK, Europe, the US and India). The languages line leads with English.
+- Every source line number in `facts.md` points at the site as live on 10 December 2026. Sample PDFs for the proposal, agent spec and user guide re-rendered; the agent bundle and `llms.txt` rebuilt.

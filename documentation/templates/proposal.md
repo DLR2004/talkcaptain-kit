@@ -70,9 +70,9 @@ The agent handles the first conversation. Your team takes it from there.
 - **It keeps a record.** "Two things are kept for every call, whatever the agent is built to do." A recording and a written transcript.
 - **It's tested first.** "Before go-live we run test calls on the moments that break agents: names, interruptions, the way people really talk, handovers and the end of the call. A person reviews every one, and you can listen too."
 
-**What it can't do yet:** the limits in facts.md, section 3 ("Limits"), and "There's no client sign-in to browse your calls yet. Records reach you through your own tools."
+**What it can't do yet:** the limits in facts.md, section 3 ("Limits").
 
-**Your callers' data:** [NEEDED: for a UK business, the three sentences in facts.md, section 5, starting "Your agent runs on our servers in London, UK."]
+**Your callers' data:** [NEEDED: for a UK business, the sentences in facts.md, section 5, starting "We process your data in your region."]
 
 ## 04 Timeline
 

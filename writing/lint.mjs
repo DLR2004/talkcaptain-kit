@@ -80,9 +80,9 @@ export const VENDORS = [
 const P = (re, fix, neg = true) => ({ re, fix, neg })
 const COMPLIANCE = [
   P(/\b(?:UK[- ]GDPR|GDPR|DPDP|HIPAA|PCI(?:[- ]DSS)?|ISO\s?27001|SOC\s?2|Cyber Essentials(?: Plus)?|PECR)[- ](?:compliant|compliance|certified|accredited|approved|ready)\b/giu,
-    'claims compliance or a certificate. Write "UK GDPR applies" and the data wording in facts.md'),
-  P(/\b(?:fully|100%|completely)\s+compliant\b|\bcompliant\s+with\b|\bcomplies\s+with\b/giu, 'claims compliance. Write "UK GDPR applies, and we go through it with you"'),
-  P(/\b(?:we|TalkCaptain|our (?:agents?|platform))\s+(?:fully\s+)?compl(?:y|ies)\b/giu, 'claims compliance. Write "UK GDPR applies, and we go through it with you"'),
+    'claims compliance or a certificate. Write "We follow UK GDPR" and the data wording in facts.md'),
+  P(/\b(?:fully|100%|completely)\s+compliant\b|\bcompliant\s+with\b|\bcomplies\s+with\b/giu, 'claims compliance. Write "We follow UK GDPR, and we go through it with you"'),
+  P(/\b(?:we|TalkCaptain|our (?:agents?|platform))\s+(?:fully\s+)?compl(?:y|ies)\b/giu, 'claims compliance. Write "We follow UK GDPR, and we go through it with you"'),
   P(new RegExp(`\\b(?:we${APOS}re|we are|TalkCaptain is|our (?:agents?|platform) (?:is|are))\\s+(?:fully\\s+)?(?:certified|accredited|compliant)\\b`, 'giu'),
     'claims a certificate or compliance we don\'t hold (facts.md, "Certifications")'),
   P(/\b(?:certified|accredited)\s+(?:for|to|under|by)\b/giu, 'claims a certificate we don\'t hold (facts.md, "Certifications")'),

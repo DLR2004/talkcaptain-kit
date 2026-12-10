@@ -59,7 +59,7 @@ Past tense and specific: what happened and where. "Booking sent to your calendar
 
 - **Made-up data** is labelled Sample; **simulated actions** are labelled Demo mode (AGENTS.md rule 12). The honest-demo parts are in `product-ui-kit/`.
 - **Sample calls** carry their badge and disclosure from facts.md, section 8.
-- **Show only what the product does,** as facts.md says it. There's no client sign-in to browse calls yet, so no screen implies one is live.
+- **Show only what the product does,** as facts.md says it. Each client gets a dashboard, but no screen shows a real client's account: label samples as demo screens.
 
 ## Numbers, dates and times
 

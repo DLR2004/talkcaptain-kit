@@ -112,7 +112,7 @@ export default function CallRecord() {
               ))}
             </ul>
             <p className="mt-4 border-t border-line pt-4 t-note text-ink-soft">
-              There&apos;s no client sign-in to browse your calls yet. Records reach you through your own tools.
+              Each client sees this in their dashboard, and records also reach your own tools.
             </p>
           </Card>
         </div>

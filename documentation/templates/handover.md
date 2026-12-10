@@ -59,7 +59,7 @@ Handed over on [NEEDED: date] by [NEEDED: role] to [NEEDED: roles on the client'
 | Issue | What it means for callers or the team | Workaround |
 |---|---|---|
 | "The recording, transcript and summary reach your team after the call, not during it." | [NEEDED] | [NEEDED] |
-| "There's no client sign-in to browse your calls yet." | Records arrive in the team's own tools | [NEEDED] |
+| "Each client gets a dashboard with every call's recording, transcript and summary." | Where the team sees its calls: the dashboard and its own tools | [NEEDED] |
 | [NEEDED: anything found in testing] | [NEEDED] | [NEEDED] |
 
 ## Handover checklist

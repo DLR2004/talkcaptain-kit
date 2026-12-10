@@ -208,7 +208,7 @@ Jack answers only from facts.md and books the free call. Patterns:
 | How much does it cost? | "We don't publish a price list, because we build each agent around one business's calls and tools, and a list price would be wrong for most of them. You get a written proposal after a free 30-minute call. Shall I book one?" |
 | Are you a person? | "No, I'm an AI agent. Our agents say they're AI, hand over when a person should step in, and never pretend to be something they're not." |
 | Does it work with my CRM? | "Common tools work out of the box. Anything else with an API or webhook can be connected as part of your setup." |
-| Where does my data go? (UK) | "Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you." |
+| Where does my data go? (UK) | "We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you." |
 | Something not in facts.md | "I don't know that one, and I won't guess. The team can answer it on a free call. Shall I book one?" |
 
 ## Writing the agent's instructions
@@ -599,7 +599,7 @@ Past tense and specific: what happened and where. "Booking sent to your calendar
 
 - **Made-up data** is labelled Sample; **simulated actions** are labelled Demo mode (AGENTS.md rule 12). The honest-demo parts are in `product-ui-kit/`.
 - **Sample calls** carry their badge and disclosure from facts.md, section 8.
-- **Show only what the product does,** as facts.md says it. There's no client sign-in to browse calls yet, so no screen implies one is live.
+- **Show only what the product does,** as facts.md says it. Each client gets a dashboard, but no screen shows a real client's account: label samples as demo screens.
 
 ## Numbers, dates and times
 
@@ -720,7 +720,7 @@ If you can't fill them in from facts.md, the page isn't ready. Leave `[NEEDED: â
 2. **The problem:** what the buyer loses today, said plainly. Two or three sentences, no statistics unless facts.md has them.
 3. **What the agent does:** the steps in order, the outcome first. Show it working: a sample call with its disclosure, a transcript, or a product screen labelled Sample.
 4. **How it fits:** the phone system, the tools (from facts.md's integrations list), the handover to a person, the hours.
-5. **The limits:** where buyers decide, say what it can't do yet, as facts.md says it (no client sign-in to browse calls yet, documents loaded for you, the call-transfer limits).
+5. **The limits:** where buyers decide, say what it can't do yet, as facts.md says it (documents loaded for you, the call-transfer limits).
 6. **Proof:** only what facts.md holds: client stories, the reach line, sample calls. There are no testimonials, ratings or awards to show.
 7. **Questions:** the ones buyers ask on calls, answered from facts.md.
 8. **Closing band:** "Talk to an AI automation expert." with **Book a free call**.
@@ -821,14 +821,14 @@ Each pair says one thing twice: first the way slop says it, then ours. Every "af
 ### 4. Product page, call records
 
 - **Before:** `Watch every conversation in real time from your dashboard.`
-- **After:** There's no client sign-in to browse your calls yet. Records reach you through your own tools.
-- **Why:** honest about a limit instead of inventing a feature.
+- **After:** Each client gets a dashboard with every call's recording, transcript and summary, under your brand if you're a partner.
+- **Why:** says what the dashboard holds, without promising to watch calls live.
 
 ### 5. Data, for UK buyers
 
 - **Before:** `UK-based and fully GDPR compliant. Your data never leaves the UK.`
-- **After:** Your agent runs on our servers in London, UK. To understand and answer callers, it sends what they say to AI providers, some of which process it outside the UK, for example in the EU or the US. UK GDPR applies, and we go through it with you.
-- **Why:** three claims we can't make become the data wording in facts.md.
+- **After:** We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU. We follow UK GDPR, and we go through it with you.
+- **Why:** "UK-based", "fully GDPR compliant" and "never leaves the UK" become the data wording in facts.md.
 
 ### 6. Security question
 

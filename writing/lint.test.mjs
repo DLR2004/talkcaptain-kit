@@ -73,6 +73,8 @@ test('compliance, certificate and data-location claims', () => {
   has('A UK-based service.', 'compliance')
   has('Your data never leaves the UK.', 'compliance')
   clean('UK GDPR applies, and we go through it with you.')
+  clean('We follow UK GDPR, and we go through it with you.')
+  clean('We process your data in your region. For UK and EU clients, calls, recordings and transcripts are processed and stored in the UK and the EU.')
   clean('We don’t hold ISO 27001, SOC 2 or Cyber Essentials certificates today, and we won’t show a badge we haven’t earned.')
   clean('Never claim UK-only processing.')
 })

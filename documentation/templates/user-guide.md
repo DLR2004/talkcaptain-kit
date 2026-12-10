@@ -11,8 +11,8 @@ last_checked: "[NEEDED: date, as 6 Dec 2026]"
 
 <!-- User guide for a client's team: what the agent does, when it hands a caller to them, what reaches them
      after every call, and how to ask for changes.
-     - There's no client sign-in yet, so there are no screens to describe. Write about calls, handovers and
-       the team's own tools.
+     - Each client gets a dashboard (facts.md). Describe only what facts.md says it holds, and write mostly
+       about calls, handovers and the team's own tools.
      - Lines in quotation marks are from design-system/brand/facts.md: keep them word for word.
      - Steps: one action each, ending with what the reader will see. Roles, not names.
      - A4 version: design-system/documents/user-guide.html. -->
@@ -68,7 +68,7 @@ For the team at [NEEDED: business name]: what [NEEDED: agent name] does, when it
 | Alerts | [NEEDED: who gets them, and where] |
 
 > [!NOTE]
-> "There's no client sign-in to browse your calls yet. Records reach you through your own tools." "Recordings are private, and links to them expire: after 30 days for the links sent to your tools"
+> "Each client gets a dashboard with every call's recording, transcript and summary, under your brand if you're a partner." "Recordings are private, and links to them expire: after 30 days for the links sent to your tools"
 
 ## 4. Keeping its answers right
 
