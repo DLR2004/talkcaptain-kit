@@ -25,6 +25,7 @@ All of them are the Captain on coral soft `#FCE3D9`, centred with room for the p
 | `linkedin-banner-2256x382.png` | 2256 × 382 | LinkedIn page cover, sharper | The same at 2×: upload this one where the platform allows |
 | `x-header-1500x500.png` | 1500 × 500 | X header | The full logo and the voice-bar motif on canvas |
 | `facebook-cover-1702x630.png` | 1702 × 630 | Facebook page cover | The logo, the home headline and the Captain on coral soft. All of it sits inside the centre 1120 px that phones show |
+| `facebook-cover-full-1702x988.png` | 1702 × 988 | Facebook page cover, taller | The same design with room above and below, for uploads that Facebook crops to the middle |
 | `youtube-banner-2560x1440.png` | 2560 × 1440 | YouTube channel banner | The logo sits inside the 1546 × 423 centre area that every device shows |
 
 Profile pictures overlap the left third of most banners, so the logo always sits clear of it (only the voice-bar motif reaches there). If you make a new banner from a template, keep the left third free of anything that matters.
