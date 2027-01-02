@@ -18,6 +18,9 @@ import { dirname, extname, join, relative, resolve, sep } from "node:path";
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
 const SKIP_DIRS = new Set([".git", "node_modules", ".next", "out", "output-cache"]);
+// Third-party skills, copied in under their own licence. They use "evergreen" in its ordinary sense and
+// keep their own file lengths; every other check still applies to them.
+const VENDORED = /^\.claude\/skills\/(product-marketing|social|copywriting|copy-editing)\//;
 const TEXT = /\.(md|mdx|txt|html|htm|css|js|mjs|cjs|ts|tsx|json|svg|xml|yml|yaml|sh|csv)$/i;
 const FONT = /\.(woff2?|ttf|otf|eot)$/i;
 
@@ -95,6 +98,7 @@ for (const { path, size } of walk(ROOT)) {
   for (const hit of privateHits(text)) fail(file, `a private word or phrase (${hit})`);
   for (const [re, why] of PATTERNS) {
     if (!isText && re.source.includes("our team")) continue;
+    if (VENDORED.test(file) && why.startsWith("another brand's kit")) continue;
     if (re.test(text)) fail(file, why);
   }
   if (isText) {
@@ -107,7 +111,7 @@ for (const { path, size } of walk(ROOT)) {
   if (extname(file).toLowerCase() === ".md") {
     const lines = text.split("\n").length;
     if (file.endsWith("CONTEXT.md") && lines > 80) fail(file, `a routing file has ${lines} lines (80 max)`);
-    else if (lines > 200 && !/(^|\/)(CHANGELOG|LICENSE)\.md$/.test(file) && !file.startsWith("agents/bundle/"))
+    else if (lines > 200 && !/(^|\/)(CHANGELOG|LICENSE)\.md$/.test(file) && !file.startsWith("agents/bundle/") && !VENDORED.test(file))
       warn(file, `${lines} lines (reference files aim for 200 or fewer)`);
     // Relative links must point at something that exists (the bundle is generated from files in
     // other folders, so its links are left as they were in the sources)

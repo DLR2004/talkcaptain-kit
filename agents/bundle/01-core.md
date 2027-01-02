@@ -41,6 +41,7 @@ talkcaptain-kit/
 ├── CLAUDE.md          loads this file for Claude Code
 ├── CONTEXT.md         task routing: which files to load
 ├── SKILL.md           makes the repo a Claude Code skill
+├── .claude/skills/    writing skills for Claude Code; the kit's rules come first (KIT-RULES.md)
 ├── design-system/     the brand: facts, voice, logo, Captain, colour, type, tokens, layout, components, motion, web kit, templates, A4 documents
 ├── writing/           the writing system: no slop, mechanics, channel guides, agent conversations, examples, review, the linter
 ├── documentation/     the documentation system: principles, document types, formats, diagrams, templates
