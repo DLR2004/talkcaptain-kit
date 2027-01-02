@@ -8,6 +8,7 @@ Find your task, open the file it points to, and load only what that file names. 
 | You need | Go to |
 |---|---|
 | A web page, article, LinkedIn post, email, case study, product copy, video script | `writing/CONTEXT.md`, or the pipeline `workspaces/write/CONTEXT.md` |
+| A skill for social posts, page copy, editing or product marketing | `.claude/skills/KIT-RULES.md`, then the skill's `SKILL.md` |
 | What an AI agent says on a call or in a chat: greetings, disclosures, handovers, prompts | `writing/channels/agent-conversations.md` |
 | A proposal, letter, user guide, release notes, runbook, handover, agent spec, README | `documentation/CONTEXT.md`, or the pipeline `workspaces/document/CONTEXT.md` |
 | A PDF in the brand | `design-system/documents/README.md` |

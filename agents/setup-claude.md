@@ -10,6 +10,8 @@ git clone https://github.com/DLR2004/talkcaptain-kit.git
 cd talkcaptain-kit && claude
 ```
 
+The repo also carries five skills in `.claude/skills/`, which Claude Code loads when you open the repo: `social-opus56` (social posts), `social`, `copywriting`, `copy-editing` and `product-marketing`. Call one by name, such as `/social-opus56`, or describe the job. The kit's rules come before theirs: see `.claude/skills/KIT-RULES.md`.
+
 **From any folder, as a skill:** clone it into your skills folder. Claude Code then loads it whenever a task is about TalkCaptain (the description in `SKILL.md` says when).
 
 ```bash

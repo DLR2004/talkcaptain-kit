@@ -32,3 +32,8 @@ The first release of TalkCaptain's kit: the brand, the writing system, the docum
 - Each client gets a dashboard with every call's recording, transcript and summary, under the partner's brand for a partner's clients. The "no client sign-in yet" line is gone from `facts.md`, the templates, the writing guides and the product UI kit's demo rule, which now says to label samples as product and demo screens.
 - New facts: the product name "TalkCaptain Call Desk" (always in full) and where we sell (the UK, Europe, the US and India). The languages line leads with English.
 - Every source line number in `facts.md` points at the site as live on 10 December 2026. Sample PDFs for the proposal, agent spec and user guide re-rendered; the agent bundle and `llms.txt` rebuilt.
+
+## 1.0.4 (2 January 2027)
+
+- Five skills for Claude Code in `.claude/skills/`: `social-opus56`, TalkCaptain's own social post writer, and `product-marketing`, `social`, `copywriting` and `copy-editing` from Corey Haines's marketing skills (MIT). `KIT-RULES.md` puts the kit's facts, voice and posting rules ahead of all five.
+- `check.mjs` lets the four copied skills use the ordinary word that is also the name of a sister brand's colour, and keep their own file lengths. Every other check still covers them.
